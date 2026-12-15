@@ -180,7 +180,7 @@ func main() {
 		return
 	}
 	defer release()
-	studioLog("Go engine 0.14.1 starting")
+	studioLog("Go engine 0.14.2-dev starting")
 	b, srv, e := startBridge()
 	if e != nil {
 		report(e.Error())
