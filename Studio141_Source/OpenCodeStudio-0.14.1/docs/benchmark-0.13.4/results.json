@@ -1,0 +1,194 @@
+{
+  "version": "0.13.4",
+  "baseline": "0.13.3",
+  "method": "synthetic ranking corpus and actual Go runtime with deterministic local HTTP model adapter; no real LLM or Windows execution",
+  "ranking": {
+    "cases": [
+      {
+        "query": "settle invoice",
+        "graph_rank_at_10": 0,
+        "hybrid_rank_at_10": 1
+      },
+      {
+        "query": "calculate rebate",
+        "graph_rank_at_10": 0,
+        "hybrid_rank_at_10": 1
+      },
+      {
+        "query": "normalize hospital",
+        "graph_rank_at_10": 0,
+        "hybrid_rank_at_10": 1
+      },
+      {
+        "query": "refresh cache",
+        "graph_rank_at_10": 0,
+        "hybrid_rank_at_10": 1
+      },
+      {
+        "query": "build report",
+        "graph_rank_at_10": 0,
+        "hybrid_rank_at_10": 1
+      },
+      {
+        "query": "load config",
+        "graph_rank_at_10": 0,
+        "hybrid_rank_at_10": 1
+      }
+    ],
+    "graph_recall_at_3": 0,
+    "hybrid_recall_at_3": 1,
+    "graph_mrr_at_10": 0,
+    "hybrid_mrr_at_10": 1,
+    "note": "0 rank means not in top 10; deliberate adversarial fixtures, not independent benchmark"
+  },
+  "impact_runtime": {
+    "requests": 5,
+    "estimated_input_tokens": 27080,
+    "artifact_oracle": "pass"
+  },
+  "retrieval_runtime_regression": {
+    "goal": {
+      "requests": 6,
+      "estimated_input_tokens": 31830
+    },
+    "goal_targeted": {
+      "requests": 5,
+      "estimated_input_tokens": 25671
+    },
+    "auto": {
+      "requests": 5,
+      "estimated_input_tokens": 26844
+    }
+  },
+  "tool_benchmark_181_files": {
+    "graph": {
+      "runs": [
+        {
+          "iterations": 9,
+          "ns_per_op": 23865835,
+          "bytes_per_op": 18718528,
+          "allocs_per_op": 90934
+        },
+        {
+          "iterations": 9,
+          "ns_per_op": 24595917,
+          "bytes_per_op": 18731460,
+          "allocs_per_op": 92070
+        },
+        {
+          "iterations": 8,
+          "ns_per_op": 25056213,
+          "bytes_per_op": 18778438,
+          "allocs_per_op": 95109
+        }
+      ],
+      "median_ns_per_op": 24595917,
+      "median_bytes_per_op": 18731460,
+      "median_allocs_per_op": 92070
+    },
+    "hybrid": {
+      "runs": [
+        {
+          "iterations": 7,
+          "ns_per_op": 30471231,
+          "bytes_per_op": 20920704,
+          "allocs_per_op": 196643
+        },
+        {
+          "iterations": 7,
+          "ns_per_op": 36779350,
+          "bytes_per_op": 20878001,
+          "allocs_per_op": 193656
+        },
+        {
+          "iterations": 6,
+          "ns_per_op": 41137790,
+          "bytes_per_op": 20834358,
+          "allocs_per_op": 192112
+        }
+      ],
+      "median_ns_per_op": 36779350,
+      "median_bytes_per_op": 20878001,
+      "median_allocs_per_op": 193656
+    },
+    "impact": {
+      "runs": [
+        {
+          "iterations": 68,
+          "ns_per_op": 3541025,
+          "bytes_per_op": 3360013,
+          "allocs_per_op": 6796
+        },
+        {
+          "iterations": 64,
+          "ns_per_op": 4035329,
+          "bytes_per_op": 3360511,
+          "allocs_per_op": 6796
+        },
+        {
+          "iterations": 63,
+          "ns_per_op": 3873236,
+          "bytes_per_op": 3359075,
+          "allocs_per_op": 6795
+        }
+      ],
+      "median_ns_per_op": 3873236,
+      "median_bytes_per_op": 3360013,
+      "median_allocs_per_op": 6796
+    }
+  },
+  "go_regression": {
+    "top_level": 260,
+    "unique_passed_nodes": 489,
+    "failed_nodes": 0,
+    "packages": [
+      "opencode-studio",
+      "opencode-studio/internal/eventbus",
+      "opencode-studio/internal/jobs",
+      "opencode-studio/internal/message",
+      "opencode-studio/internal/permission",
+      "opencode-studio/internal/planexecute",
+      "opencode-studio/internal/providerretry",
+      "opencode-studio/internal/repomap",
+      "opencode-studio/internal/runcontrol",
+      "opencode-studio/internal/session",
+      "opencode-studio/internal/spreadsheet",
+      "opencode-studio/internal/storage",
+      "opencode-studio/internal/taskrouter",
+      "opencode-studio/internal/taskstate",
+      "opencode-studio/internal/toolengine"
+    ],
+    "audit_passed": 36,
+    "method": "interrupted first run plus successful run of remaining 23 root tests; deduplicated union"
+  },
+  "checks": {
+    "benchmark-build": true,
+    "frontend": true,
+    "race": true,
+    "vet": true,
+    "windows-build": true,
+    "remaining-test": true,
+    "bench": true
+  },
+  "files": {
+    "OpenCodeStudio_0.13.4.exe": {
+      "bytes": 10188288,
+      "sha256": "e85674ba249b5fe485a8b33dde40f27319e44a19d851b07bcf051414768eff7a",
+      "embedded_loader_exact": true
+    },
+    "StudioBenchmark_0134.exe": {
+      "bytes": 10188288,
+      "sha256": "9d8941263f83be19f5e46dba82259f32c8a547a13e32fb5ed0eb047b6d6f11f8",
+      "embedded_loader_exact": true
+    }
+  },
+  "limits": [
+    "not real Qwen or GPT-6.2 inference",
+    "no official benchmark or Windows live run",
+    "no full race detector",
+    "impact is name occurrence candidate list, not type-resolved call graph",
+    "first full test interrupted, results combined across runs",
+    "no additional runtime dependencies",
+    "hybrid opt-in"
+  ]
+}

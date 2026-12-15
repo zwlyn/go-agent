@@ -1,0 +1,16 @@
+=== RUN   TestRecovery128Harness
+=== RUN   TestRecovery128Harness/schema_loop
+    recovery128_test.go:96: RECOVERY_JSON {"artifact_pass":false,"case":"schema_loop","estimated_input_tokens":21890,"expected_complete":false,"requests":4,"state":"failed","warned":true}
+=== RUN   TestRecovery128Harness/missing_program_loop
+    recovery128_test.go:96: RECOVERY_JSON {"artifact_pass":false,"case":"missing_program_loop","estimated_input_tokens":21962,"expected_complete":false,"requests":4,"state":"failed","warned":true}
+=== RUN   TestRecovery128Harness/correct_after_warning
+    recovery128_test.go:96: RECOVERY_JSON {"artifact_pass":true,"case":"correct_after_warning","estimated_input_tokens":21578,"expected_complete":true,"requests":4,"state":"succeeded","warned":true}
+=== RUN   TestRecovery128Harness/workspace_progress
+    recovery128_test.go:96: RECOVERY_JSON {"artifact_pass":true,"case":"workspace_progress","estimated_input_tokens":33612,"expected_complete":true,"requests":6,"state":"succeeded","warned":false}
+--- PASS: TestRecovery128Harness (0.20s)
+    --- PASS: TestRecovery128Harness/schema_loop (0.05s)
+    --- PASS: TestRecovery128Harness/missing_program_loop (0.05s)
+    --- PASS: TestRecovery128Harness/correct_after_warning (0.04s)
+    --- PASS: TestRecovery128Harness/workspace_progress (0.06s)
+PASS
+ok  	opencode-studio	0.208s

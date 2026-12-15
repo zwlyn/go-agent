@@ -1,0 +1,28 @@
+Windows PE x64: OK
+EXE size: 9324544 bytes
+EXE SHA256: 9efa7d45e0d9ac5a98affe07424a8e2024c13f731baaafa8c79f55f09a331202
+Embedded exact bytes: web/app.js (46188) OK
+Embedded exact bytes: web/extensions.js (3265) OK
+Embedded exact bytes: web/index.html (35292) OK
+Embedded exact bytes: web/management.js (22566) OK
+Embedded exact bytes: web/markdown.js (5258) OK
+Embedded exact bytes: web/message_actions.js (3743) OK
+Embedded exact bytes: web/notices.txt (69437) OK
+Embedded exact bytes: web/provider-catalog.json (10023) OK
+Embedded exact bytes: web/stream.js (779) OK
+Embedded exact bytes: web/studio-tools.css (5556) OK
+Embedded exact bytes: web/studio-tools.js (28958) OK
+Embedded exact bytes: web/style.css (26374) OK
+Embedded exact bytes: web/terminal-browser.css (3321) OK
+Embedded exact bytes: web/terminal-browser.js (14079) OK
+Embedded exact bytes: web/terminal-vt.js (7881) OK
+Embedded exact bytes: web/workbench.css (12886) OK
+Embedded exact bytes: web/workbench.js (11757) OK
+Embedded exact bytes: web/workspace.js (25184) OK
+Embedded exact bytes: third_party/webview2/WebView2Loader.dll (160320) OK
+Embedded exact bytes: internal/spreadsheet/gbk-map.bin (47880) OK
+final exit: 0
+vet exit: 0
+build exit: 0
+wintest exit: 0
+js exit: 0

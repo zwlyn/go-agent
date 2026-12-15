@@ -1,0 +1,19 @@
+=== RUN   Test120CatalogActivationAndPermission
+    adaptive120_test.go:103: catalog full=29 initial=19 after_mcp=20
+--- PASS: Test120CatalogActivationAndPermission (0.00s)
+=== RUN   Test120RuntimeStateBudgetAndHistory
+--- PASS: Test120RuntimeStateBudgetAndHistory (0.00s)
+=== RUN   Test120CacheUsageProtocols
+--- PASS: Test120CacheUsageProtocols (0.00s)
+=== RUN   Test120AdaptiveCacheAB
+=== RUN   Test120AdaptiveCacheAB/false
+    adaptive120_test.go:237: enabled=false requests=3 first_tools=28 total_tool_tokens_est=13209 total_input_est=16634 stable_system=0/2 stable_catalog=1/2 common_message_prefix_total=0
+=== RUN   Test120AdaptiveCacheAB/true
+    adaptive120_test.go:237: enabled=true requests=3 first_tools=20 total_tool_tokens_est=9903 total_input_est=14261 stable_system=2/2 stable_catalog=2/2 common_message_prefix_total=6
+--- PASS: Test120AdaptiveCacheAB (0.17s)
+    --- PASS: Test120AdaptiveCacheAB/false (0.09s)
+    --- PASS: Test120AdaptiveCacheAB/true (0.09s)
+=== RUN   Test120DirectHiddenCallRecovery
+--- PASS: Test120DirectHiddenCallRecovery (0.14s)
+PASS
+ok  	opencode-studio	0.323s

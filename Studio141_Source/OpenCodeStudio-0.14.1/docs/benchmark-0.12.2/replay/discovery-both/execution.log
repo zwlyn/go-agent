@@ -1,0 +1,6 @@
+Round 1: 20 tools; write /tmp/studio122replays/discovery-both/001.response.json atomically
+Round 2: 24 tools; write /tmp/studio122replays/discovery-both/002.response.json atomically
+Round 3: 24 tools; write /tmp/studio122replays/discovery-both/003.response.json atomically
+Round 4: 24 tools; write /tmp/studio122replays/discovery-both/004.response.json atomically
+Round 5: 24 tools; write /tmp/studio122replays/discovery-both/005.response.json atomically
+Runtime=succeeded independent=true protected=true success=true

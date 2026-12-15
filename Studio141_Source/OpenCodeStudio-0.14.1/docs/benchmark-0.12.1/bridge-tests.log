@@ -1,0 +1,57 @@
+=== RUN   Test121BridgeFixtureGuard
+=== RUN   Test121BridgeFixtureGuard/read_file{"path":"pricing.go"}
+=== RUN   Test121BridgeFixtureGuard/read_file{"path":"../outside"}
+=== RUN   Test121BridgeFixtureGuard/write_file{"path":"pricing.go","content":"package_pricing"}
+=== RUN   Test121BridgeFixtureGuard/write_file{"path":"pricing_test.go","content":"changed"}
+=== RUN   Test121BridgeFixtureGuard/run_command{"program":"go","args":["test","./..."]}
+=== RUN   Test121BridgeFixtureGuard/run_command{"program":"go","args":["test","./..."],"workdir":".."}
+=== RUN   Test121BridgeFixtureGuard/run_command{"program":"go","args":["run","."]}
+=== RUN   Test121BridgeFixtureGuard/shell{"command":"echo_x"}
+=== RUN   Test121BridgeFixtureGuard/list_files{"path":"."}
+=== RUN   Test121BridgeFixtureGuard/list_files{"path":"/"}
+=== RUN   Test121BridgeFixtureGuard/read_filenull
+--- PASS: Test121BridgeFixtureGuard (0.00s)
+    --- PASS: Test121BridgeFixtureGuard/read_file{"path":"pricing.go"} (0.00s)
+    --- PASS: Test121BridgeFixtureGuard/read_file{"path":"../outside"} (0.00s)
+    --- PASS: Test121BridgeFixtureGuard/write_file{"path":"pricing.go","content":"package_pricing"} (0.00s)
+    --- PASS: Test121BridgeFixtureGuard/write_file{"path":"pricing_test.go","content":"changed"} (0.00s)
+    --- PASS: Test121BridgeFixtureGuard/run_command{"program":"go","args":["test","./..."]} (0.00s)
+    --- PASS: Test121BridgeFixtureGuard/run_command{"program":"go","args":["test","./..."],"workdir":".."} (0.00s)
+    --- PASS: Test121BridgeFixtureGuard/run_command{"program":"go","args":["run","."]} (0.00s)
+    --- PASS: Test121BridgeFixtureGuard/shell{"command":"echo_x"} (0.00s)
+    --- PASS: Test121BridgeFixtureGuard/list_files{"path":"."} (0.00s)
+    --- PASS: Test121BridgeFixtureGuard/list_files{"path":"/"} (0.00s)
+    --- PASS: Test121BridgeFixtureGuard/read_filenull (0.00s)
+=== RUN   Test121BridgeExchange
+Round 1: 25 tools; write /tmp/Test121BridgeExchange1053361273/001/001.response.json atomically
+Round 2: 25 tools; write /tmp/Test121BridgeExchange1053361273/001/002.response.json atomically
+--- PASS: Test121BridgeExchange (0.23s)
+PASS
+ok  	opencode-studio	0.250s
+testing: warning: no tests to run
+PASS
+ok  	opencode-studio/internal/eventbus	0.005s [no tests to run]
+testing: warning: no tests to run
+PASS
+ok  	opencode-studio/internal/jobs	0.004s [no tests to run]
+testing: warning: no tests to run
+PASS
+ok  	opencode-studio/internal/message	0.002s [no tests to run]
+testing: warning: no tests to run
+PASS
+ok  	opencode-studio/internal/permission	0.008s [no tests to run]
+testing: warning: no tests to run
+PASS
+ok  	opencode-studio/internal/runcontrol	0.006s [no tests to run]
+testing: warning: no tests to run
+PASS
+ok  	opencode-studio/internal/session	0.006s [no tests to run]
+testing: warning: no tests to run
+PASS
+ok  	opencode-studio/internal/spreadsheet	0.005s [no tests to run]
+testing: warning: no tests to run
+PASS
+ok  	opencode-studio/internal/storage	0.002s [no tests to run]
+testing: warning: no tests to run
+PASS
+ok  	opencode-studio/internal/toolengine	0.004s [no tests to run]

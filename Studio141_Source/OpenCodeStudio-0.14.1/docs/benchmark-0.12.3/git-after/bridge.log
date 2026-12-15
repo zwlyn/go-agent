@@ -1,0 +1,4 @@
+Round 1: 23 tools; write /tmp/bench123/git-after/001.response.json atomically
+Round 2: 23 tools; write /tmp/bench123/git-after/002.response.json atomically
+Round 3: 23 tools; write /tmp/bench123/git-after/003.response.json atomically
+Runtime=succeeded independent=true protected=true success=true

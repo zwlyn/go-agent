@@ -1,0 +1,7 @@
+Round 1: 20 tools; write /tmp/studio122replays/ledger-adaptive/001.response.json atomically
+Round 2: 20 tools; write /tmp/studio122replays/ledger-adaptive/002.response.json atomically
+Round 3: 20 tools; write /tmp/studio122replays/ledger-adaptive/003.response.json atomically
+Round 4: 20 tools; write /tmp/studio122replays/ledger-adaptive/004.response.json atomically
+Round 5: 20 tools; write /tmp/studio122replays/ledger-adaptive/005.response.json atomically
+Round 6: 20 tools; write /tmp/studio122replays/ledger-adaptive/006.response.json atomically
+Runtime=succeeded independent=true protected=true success=true

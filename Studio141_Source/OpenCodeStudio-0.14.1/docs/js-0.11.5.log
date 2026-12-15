@@ -1,0 +1,12 @@
+--- tests/browser-diagnostics.test.js
+PASS: local diagnostics filters, paging, safe text, close and stale-response protection
+--- tests/jobs-regression.test.js
+PASS: obsolete and cross-chat job responses ignored
+--- tests/markdown.test.js
+PASS: Markdown DOM contract, code copy, partial fence, HTML/URL safety
+--- tests/studio-tools.test.js
+PASS: model search/group/select, editor drafts/tabs/find/save, Git line numbering/revert, graphical MCP create and argument boundaries
+--- tests/terminal-vt.test.js
+VT renderer tests passed
+--- tests/workbench.test.js
+PASS: workbench DOM contract — keyed reuse, open state, scroll anchor, follow, message lookup, tool state, context meter, activity, layout save

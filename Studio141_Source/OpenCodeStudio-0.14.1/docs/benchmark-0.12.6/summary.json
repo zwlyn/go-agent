@@ -1,0 +1,36 @@
+{
+  "version": "0.12.6",
+  "method": "controlled simulated model; real Runtime and file operations; exact same decision rule; no live Qwen",
+  "scenario": "14K three-file exact identifier recovery",
+  "baseline": {
+    "version": "0.12.5",
+    "main_requests": 7,
+    "summary_requests": 2,
+    "main_input_est": 51990,
+    "summary_input_est": 1927,
+    "total_input_est": 53917,
+    "explicit_history_recall": 1,
+    "validated": true
+  },
+  "new": {
+    "version": "0.12.6",
+    "main_requests": 6,
+    "summary_requests": 2,
+    "main_input_est": 43557,
+    "summary_input_est": 1927,
+    "total_input_est": 45484,
+    "explicit_history_recall": 0,
+    "validated": true
+  },
+  "input_est_reduction_pct": 15.6407,
+  "tests": {
+    "full": 0,
+    "race": 0,
+    "race-target": 0,
+    "vet": 0,
+    "js": 0,
+    "windows-build": 0,
+    "benchmark-build": 0,
+    "linux-build": 0
+  }
+}

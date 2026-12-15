@@ -1,0 +1,5 @@
+=== RUN   Test123SmallWindowHistory
+    stress123_test.go:180: main=5 summaries=2 checkpoint=5 exact=true
+--- PASS: Test123SmallWindowHistory (0.09s)
+PASS
+ok  	opencode-studio	0.102s

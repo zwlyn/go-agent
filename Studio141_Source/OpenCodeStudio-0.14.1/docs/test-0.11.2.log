@@ -1,0 +1,450 @@
+=== RUN   TestAnalyticsGroupJoinReconcileExport
+--- PASS: TestAnalyticsGroupJoinReconcileExport (0.06s)
+=== RUN   TestLosslessTableCompression
+--- PASS: TestLosslessTableCompression (0.01s)
+=== RUN   TestCompactionCheckpointPreservesOriginal
+--- PASS: TestCompactionCheckpointPreservesOriginal (0.03s)
+=== RUN   TestSpreadsheetCSVFormulaProtection
+--- PASS: TestSpreadsheetCSVFormulaProtection (0.00s)
+=== RUN   TestMultiRowHeaderAndDisplay
+--- PASS: TestMultiRowHeaderAndDisplay (0.00s)
+=== RUN   TestArchitectureLeafPackages
+--- PASS: TestArchitectureLeafPackages (0.00s)
+=== RUN   TestArchitectureToolAdapterPorts
+--- PASS: TestArchitectureToolAdapterPorts (0.00s)
+=== RUN   TestBasicFileToolParity
+--- PASS: TestBasicFileToolParity (0.01s)
+=== RUN   TestBasicPatchMultiFileAndApproval
+--- PASS: TestBasicPatchMultiFileAndApproval (0.04s)
+=== RUN   TestBasicQuestionRoundTrip
+--- PASS: TestBasicQuestionRoundTrip (0.05s)
+=== RUN   TestBasicShellAndNativeMedia
+--- PASS: TestBasicShellAndNativeMedia (0.11s)
+=== RUN   TestBasicGitWorktreeAndMove
+--- PASS: TestBasicGitWorktreeAndMove (0.13s)
+=== RUN   TestBasicWebMarkdownAndToolVisibility
+--- PASS: TestBasicWebMarkdownAndToolVisibility (0.02s)
+=== RUN   TestBrowserAccessibilitySnapshotPrivacyAndBound
+--- PASS: TestBrowserAccessibilitySnapshotPrivacyAndBound (0.02s)
+=== RUN   TestBrowserSnapshotClickFillAndStaleRefs
+--- PASS: TestBrowserSnapshotClickFillAndStaleRefs (0.00s)
+=== RUN   TestBrowserNavigationScrollScreenshot
+--- PASS: TestBrowserNavigationScrollScreenshot (0.76s)
+=== RUN   TestBrowserPipeCancellationDoesNotReplay
+--- PASS: TestBrowserPipeCancellationDoesNotReplay (0.00s)
+=== RUN   TestBrowserToolApprovalIsolationAndNativeImage
+--- PASS: TestBrowserToolApprovalIsolationAndNativeImage (0.06s)
+=== RUN   TestBrowserDiagnosticsLifecyclePrivacy
+--- PASS: TestBrowserDiagnosticsLifecyclePrivacy (0.15s)
+=== RUN   TestBrowserWaitAndDiagnosticsWithoutReady
+--- PASS: TestBrowserWaitAndDiagnosticsWithoutReady (0.35s)
+=== RUN   TestBrowserSnapshotControlState
+--- PASS: TestBrowserSnapshotControlState (0.00s)
+=== RUN   TestBrowserDiagnosticsUserRouteIsolation
+--- PASS: TestBrowserDiagnosticsUserRouteIsolation (0.00s)
+=== RUN   TestBrowserFullPageScreenshotBudget
+--- PASS: TestBrowserFullPageScreenshotBudget (0.00s)
+=== RUN   TestBundledLoader
+--- PASS: TestBundledLoader (0.01s)
+=== RUN   TestAgentEndToEnd
+--- PASS: TestAgentEndToEnd (0.04s)
+=== RUN   TestPathEscape
+--- PASS: TestPathEscape (0.00s)
+=== RUN   TestRejectAndCancel
+--- PASS: TestRejectAndCancel (0.03s)
+=== RUN   TestBridgeAuth
+--- PASS: TestBridgeAuth (0.00s)
+=== RUN   TestCommandHelper
+studio-command-output--- PASS: TestCommandHelper (0.00s)
+=== RUN   TestApprovedCommand
+--- PASS: TestApprovedCommand (1.05s)
+=== RUN   TestRememberKeyAndRestartRealRequest
+--- PASS: TestRememberKeyAndRestartRealRequest (0.04s)
+=== RUN   TestRememberKeyEndpointIsolation
+--- PASS: TestRememberKeyEndpointIsolation (0.01s)
+=== RUN   TestDirectoryValidationAndTaskCreation
+--- PASS: TestDirectoryValidationAndTaskCreation (0.01s)
+=== RUN   TestDirectoryPickerContractAndConcurrency
+--- PASS: TestDirectoryPickerContractAndConcurrency (0.00s)
+=== RUN   TestDirectoryRouteAuthentication
+--- PASS: TestDirectoryRouteAuthentication (0.00s)
+=== RUN   TestRecentProjectOrdering
+--- PASS: TestRecentProjectOrdering (0.01s)
+=== RUN   TestSingleFileDistributionNotices
+--- PASS: TestSingleFileDistributionNotices (0.00s)
+=== RUN   TestContextDropsWholeTurns
+--- PASS: TestContextDropsWholeTurns (0.00s)
+=== RUN   TestContextPreservesToolPair
+--- PASS: TestContextPreservesToolPair (0.01s)
+=== RUN   TestContextOversizedActivePrompt
+--- PASS: TestContextOversizedActivePrompt (0.00s)
+=== RUN   TestSearchProject
+--- PASS: TestSearchProject (0.00s)
+=== RUN   TestExactReplacementAmbiguity
+--- PASS: TestExactReplacementAmbiguity (0.00s)
+=== RUN   TestEditApprovedAndConflict
+--- PASS: TestEditApprovedAndConflict (0.02s)
+=== RUN   TestContextBudgetAccounting
+--- PASS: TestContextBudgetAccounting (0.01s)
+=== RUN   TestMCPHelperProcess
+--- PASS: TestMCPHelperProcess (0.00s)
+=== RUN   TestMCPStdioPersistentProcessAndCatalog
+--- PASS: TestMCPStdioPersistentProcessAndCatalog (0.02s)
+=== RUN   TestMCPHTTPDiscoveryApprovalAndPairedResults
+--- PASS: TestMCPHTTPDiscoveryApprovalAndPairedResults (0.03s)
+=== RUN   TestMCPProviderRoundTrip
+--- PASS: TestMCPProviderRoundTrip (0.08s)
+=== RUN   TestBackgroundShellRealOutputCancelAndRestore
+--- PASS: TestBackgroundShellRealOutputCancelAndRestore (0.40s)
+=== RUN   TestBackgroundSubagentIsolatedAndReadOnly
+--- PASS: TestBackgroundSubagentIsolatedAndReadOnly (0.05s)
+=== RUN   TestInterruptedBackgroundJobNeverReplayed
+--- PASS: TestInterruptedBackgroundJobNeverReplayed (0.01s)
+=== RUN   TestFrontendBindingsAndPermissionControl
+--- PASS: TestFrontendBindingsAndPermissionControl (0.05s)
+=== RUN   TestVisionSettingsBindings
+--- PASS: TestVisionSettingsBindings (0.00s)
+=== RUN   TestRuntimeFrontendBindings
+--- PASS: TestRuntimeFrontendBindings (0.00s)
+=== RUN   TestProviderFrontendBindings
+--- PASS: TestProviderFrontendBindings (0.00s)
+=== RUN   TestRangeEditLargeCRLFAndConflict
+--- PASS: TestRangeEditLargeCRLFAndConflict (0.14s)
+=== RUN   TestAdvertisedToolValidation
+--- PASS: TestAdvertisedToolValidation (0.03s)
+=== RUN   TestToolLogSpillAndIsolation
+--- PASS: TestToolLogSpillAndIsolation (0.01s)
+=== RUN   TestVerificationRealCommandAndReview
+=== RUN   TestVerificationRealCommandAndReview/pass
+=== RUN   TestVerificationRealCommandAndReview/forged
+=== RUN   TestVerificationRealCommandAndReview/no_command
+=== RUN   TestVerificationRealCommandAndReview/repair
+--- PASS: TestVerificationRealCommandAndReview (4.53s)
+    --- PASS: TestVerificationRealCommandAndReview/pass (1.12s)
+    --- PASS: TestVerificationRealCommandAndReview/forged (1.13s)
+    --- PASS: TestVerificationRealCommandAndReview/no_command (0.10s)
+    --- PASS: TestVerificationRealCommandAndReview/repair (2.18s)
+=== RUN   TestVerificationGateInvalidation
+--- PASS: TestVerificationGateInvalidation (0.00s)
+=== RUN   TestStartupReadinessAndPageHandoff
+--- PASS: TestStartupReadinessAndPageHandoff (0.06s)
+=== RUN   TestPageTimeoutAndRefresh
+--- PASS: TestPageTimeoutAndRefresh (0.02s)
+=== RUN   TestLoaderRejectsInvalidPackage
+--- PASS: TestLoaderRejectsInvalidPackage (0.00s)
+=== RUN   TestProjectAndChatManagement
+--- PASS: TestProjectAndChatManagement (0.02s)
+=== RUN   TestSearchChatContentAndArchive
+--- PASS: TestSearchChatContentAndArchive (0.01s)
+=== RUN   TestSearchFilesContentPreviewAndExclusions
+--- PASS: TestSearchFilesContentPreviewAndExclusions (0.01s)
+=== RUN   TestGlobScopeAndRawHistory
+--- PASS: TestGlobScopeAndRawHistory (0.01s)
+=== RUN   TestPreferencesApplyToNewSession
+--- PASS: TestPreferencesApplyToNewSession (0.01s)
+=== RUN   TestUILayoutPersistenceAndPreferenceIsolation
+--- PASS: TestUILayoutPersistenceAndPreferenceIsolation (0.01s)
+=== RUN   TestImageValidationAndBudget
+--- PASS: TestImageValidationAndBudget (0.24s)
+=== RUN   TestImageProviderBothProtocolsAndRetry
+=== RUN   TestImageProviderBothProtocolsAndRetry/chat_completions
+=== RUN   TestImageProviderBothProtocolsAndRetry/responses
+--- PASS: TestImageProviderBothProtocolsAndRetry (0.17s)
+    --- PASS: TestImageProviderBothProtocolsAndRetry/chat_completions (0.07s)
+    --- PASS: TestImageProviderBothProtocolsAndRetry/responses (0.10s)
+=== RUN   TestRetryBoundaryAndNoSideEffectReplay
+--- PASS: TestRetryBoundaryAndNoSideEffectReplay (0.00s)
+=== RUN   TestImageHistoryBudgetAndPersistence
+--- PASS: TestImageHistoryBudgetAndPersistence (0.05s)
+=== RUN   TestNativePDFBothProtocols
+=== RUN   TestNativePDFBothProtocols/chat_completions/enabled
+=== RUN   TestNativePDFBothProtocols/chat_completions/disabled
+=== RUN   TestNativePDFBothProtocols/responses/enabled
+=== RUN   TestNativePDFBothProtocols/responses/disabled
+--- PASS: TestNativePDFBothProtocols (0.01s)
+    --- PASS: TestNativePDFBothProtocols/chat_completions/enabled (0.00s)
+    --- PASS: TestNativePDFBothProtocols/chat_completions/disabled (0.00s)
+    --- PASS: TestNativePDFBothProtocols/responses/enabled (0.00s)
+    --- PASS: TestNativePDFBothProtocols/responses/disabled (0.00s)
+=== RUN   TestNativePDFValidationAndProjectHash
+--- PASS: TestNativePDFValidationAndProjectHash (0.00s)
+=== RUN   TestNativePDFHistoryPersistenceAndRetry
+--- PASS: TestNativePDFHistoryPersistenceAndRetry (0.03s)
+=== RUN   TestNetworkPublicURLs
+--- PASS: TestNetworkPublicURLs (0.00s)
+=== RUN   TestNetworkFetchApprovalAndRedirect
+--- PASS: TestNetworkFetchApprovalAndRedirect (0.00s)
+=== RUN   TestNetworkExaJSONAndSSE
+--- PASS: TestNetworkExaJSONAndSSE (0.00s)
+=== RUN   TestNetworkWeatherDisambiguation
+--- PASS: TestNetworkWeatherDisambiguation (0.00s)
+=== RUN   TestNetworkDisabledAndDenied
+--- PASS: TestNetworkDisabledAndDenied (0.02s)
+=== RUN   TestNetworkResponsesWeatherLoop
+--- PASS: TestNetworkResponsesWeatherLoop (0.09s)
+=== RUN   TestOverflowClassification
+=== RUN   TestOverflowClassification/400{"error":{"code":"context_length_exceeded","message":"too_long"}}
+=== RUN   TestOverflowClassification/400{"error":{"type":"exceed_context_size_error","message":"request_too_big"}}
+=== RUN   TestOverflowClassification/400{"error":{"type":"invalid_request_error","message":"prompt_is_too_long:_100000_tokens_>_64000_maximum"}}
+=== RUN   TestOverflowClassification/422{"error":{"message":"input_length_exceeds_limit"}}
+=== RUN   TestOverflowClassification/500{"error":{"code":"context_length_exceeded","message":"overflow"}}
+=== RUN   TestOverflowClassification/413<html>Request_Entity_Too_Large</html>
+=== RUN   TestOverflowClassification/401{"error":{"message":"maximum_context_length"}}
+=== RUN   TestOverflowClassification/429{"error":{"message":"maximum_context_length"}}
+=== RUN   TestOverflowClassification/400{"error":{"message":"invalid_API_parameter_max_tokens"}}
+--- PASS: TestOverflowClassification (0.00s)
+    --- PASS: TestOverflowClassification/400{"error":{"code":"context_length_exceeded","message":"too_long"}} (0.00s)
+    --- PASS: TestOverflowClassification/400{"error":{"type":"exceed_context_size_error","message":"request_too_big"}} (0.00s)
+    --- PASS: TestOverflowClassification/400{"error":{"type":"invalid_request_error","message":"prompt_is_too_long:_100000_tokens_>_64000_maximum"}} (0.00s)
+    --- PASS: TestOverflowClassification/422{"error":{"message":"input_length_exceeds_limit"}} (0.00s)
+    --- PASS: TestOverflowClassification/500{"error":{"code":"context_length_exceeded","message":"overflow"}} (0.00s)
+    --- PASS: TestOverflowClassification/413<html>Request_Entity_Too_Large</html> (0.00s)
+    --- PASS: TestOverflowClassification/401{"error":{"message":"maximum_context_length"}} (0.00s)
+    --- PASS: TestOverflowClassification/429{"error":{"message":"maximum_context_length"}} (0.00s)
+    --- PASS: TestOverflowClassification/400{"error":{"message":"invalid_API_parameter_max_tokens"}} (0.00s)
+=== RUN   TestOverflowWireProtocols
+=== RUN   TestOverflowWireProtocols/chat_completions/false/true
+=== RUN   TestOverflowWireProtocols/chat_completions/true/true
+=== RUN   TestOverflowWireProtocols/responses/false/true
+=== RUN   TestOverflowWireProtocols/responses/true/true
+=== RUN   TestOverflowWireProtocols/anthropic_messages/false/true
+=== RUN   TestOverflowWireProtocols/anthropic_messages/true/true
+=== RUN   TestOverflowWireProtocols/chat_completions/false/false
+=== RUN   TestOverflowWireProtocols/responses/true/false
+--- PASS: TestOverflowWireProtocols (0.01s)
+    --- PASS: TestOverflowWireProtocols/chat_completions/false/true (0.00s)
+    --- PASS: TestOverflowWireProtocols/chat_completions/true/true (0.00s)
+    --- PASS: TestOverflowWireProtocols/responses/false/true (0.00s)
+    --- PASS: TestOverflowWireProtocols/responses/true/true (0.00s)
+    --- PASS: TestOverflowWireProtocols/anthropic_messages/false/true (0.00s)
+    --- PASS: TestOverflowWireProtocols/anthropic_messages/true/true (0.00s)
+    --- PASS: TestOverflowWireProtocols/chat_completions/false/false (0.00s)
+    --- PASS: TestOverflowWireProtocols/responses/true/false (0.00s)
+=== RUN   TestOverflowRecoveryEndToEnd
+--- PASS: TestOverflowRecoveryEndToEnd (0.08s)
+=== RUN   TestOverflowWithinToolTurnNoReplay
+--- PASS: TestOverflowWithinToolTurnNoReplay (0.11s)
+=== RUN   TestOverflowStopsWhenDisabledOrStillRejected
+=== RUN   TestOverflowStopsWhenDisabledOrStillRejected/true
+=== RUN   TestOverflowStopsWhenDisabledOrStillRejected/false
+--- PASS: TestOverflowStopsWhenDisabledOrStillRejected (0.10s)
+    --- PASS: TestOverflowStopsWhenDisabledOrStillRejected/true (0.03s)
+    --- PASS: TestOverflowStopsWhenDisabledOrStillRejected/false (0.07s)
+=== RUN   TestOverflowSummaryRetryAndFailure
+=== RUN   TestOverflowSummaryRetryAndFailure/false
+=== RUN   TestOverflowSummaryRetryAndFailure/true
+--- PASS: TestOverflowSummaryRetryAndFailure (0.11s)
+    --- PASS: TestOverflowSummaryRetryAndFailure/false (0.06s)
+    --- PASS: TestOverflowSummaryRetryAndFailure/true (0.04s)
+=== RUN   TestOverflowCancellationAndAttachment
+--- PASS: TestOverflowCancellationAndAttachment (0.15s)
+=== RUN   TestOverflowNativeProtocolRecovery
+=== RUN   TestOverflowNativeProtocolRecovery/responses
+=== RUN   TestOverflowNativeProtocolRecovery/anthropic_messages
+--- PASS: TestOverflowNativeProtocolRecovery (0.31s)
+    --- PASS: TestOverflowNativeProtocolRecovery/responses (0.23s)
+    --- PASS: TestOverflowNativeProtocolRecovery/anthropic_messages (0.08s)
+=== RUN   TestProjectContextDiscovery
+--- PASS: TestProjectContextDiscovery (0.01s)
+=== RUN   TestProjectContextRejectsExternalLinks
+--- PASS: TestProjectContextRejectsExternalLinks (0.00s)
+=== RUN   TestPlanAndTodoEndToEnd
+--- PASS: TestPlanAndTodoEndToEnd (0.05s)
+=== RUN   TestTodoValidation
+--- PASS: TestTodoValidation (0.00s)
+=== RUN   TestProviderRegistryOfficialValidation
+--- PASS: TestProviderRegistryOfficialValidation (0.00s)
+=== RUN   TestOpenAIProviderReasoningRoundTrip
+--- PASS: TestOpenAIProviderReasoningRoundTrip (0.00s)
+=== RUN   TestDeepSeekProviderReasoningToolRoundTrip
+--- PASS: TestDeepSeekProviderReasoningToolRoundTrip (0.00s)
+=== RUN   TestAnthropicProviderNativeStreamAndMedia
+--- PASS: TestAnthropicProviderNativeStreamAndMedia (0.08s)
+=== RUN   TestAnthropicIncompleteToolRejected
+--- PASS: TestAnthropicIncompleteToolRejected (0.00s)
+=== RUN   TestGeminiCompatibleSignatureRoundTrip
+--- PASS: TestGeminiCompatibleSignatureRoundTrip (0.00s)
+=== RUN   TestProviderToolProbeAndCatalogDiscovery
+--- PASS: TestProviderToolProbeAndCatalogDiscovery (0.01s)
+=== RUN   TestOpenAIChatOutputField
+--- PASS: TestOpenAIChatOutputField (0.00s)
+=== RUN   TestProviderNormalize
+--- PASS: TestProviderNormalize (0.00s)
+=== RUN   TestProbeResponsesAndModelDiscovery
+--- PASS: TestProbeResponsesAndModelDiscovery (0.01s)
+=== RUN   TestProvider404AndMissingKey
+--- PASS: TestProvider404AndMissingKey (0.00s)
+=== RUN   TestResponsesNonStreaming
+--- PASS: TestResponsesNonStreaming (0.01s)
+=== RUN   TestResponsesToolLoop
+--- PASS: TestResponsesToolLoop (0.07s)
+=== RUN   TestIncompleteResponsesDoesNotExecute
+--- PASS: TestIncompleteResponsesDoesNotExecute (0.01s)
+=== RUN   TestReadLoopGuard
+--- PASS: TestReadLoopGuard (0.00s)
+=== RUN   TestRunReadLoopStopAndChange
+=== RUN   TestRunReadLoopStopAndChange/false
+=== RUN   TestRunReadLoopStopAndChange/true
+--- PASS: TestRunReadLoopStopAndChange (0.21s)
+    --- PASS: TestRunReadLoopStopAndChange/false (0.12s)
+    --- PASS: TestRunReadLoopStopAndChange/true (0.10s)
+=== RUN   TestModelWaitProtocols
+=== RUN   TestModelWaitProtocols/chat_completionsfalse
+=== RUN   TestModelWaitProtocols/chat_completionstrue
+=== RUN   TestModelWaitProtocols/responsesfalse
+=== RUN   TestModelWaitProtocols/responsestrue
+=== RUN   TestModelWaitProtocols/anthropic_messagesfalse
+=== RUN   TestModelWaitProtocols/anthropic_messagestrue
+--- PASS: TestModelWaitProtocols (1.22s)
+    --- PASS: TestModelWaitProtocols/chat_completionsfalse (0.25s)
+    --- PASS: TestModelWaitProtocols/chat_completionstrue (0.21s)
+    --- PASS: TestModelWaitProtocols/responsesfalse (0.25s)
+    --- PASS: TestModelWaitProtocols/responsestrue (0.12s)
+    --- PASS: TestModelWaitProtocols/anthropic_messagesfalse (0.25s)
+    --- PASS: TestModelWaitProtocols/anthropic_messagestrue (0.12s)
+=== RUN   TestModelWaitProgressAndCancel
+--- PASS: TestModelWaitProgressAndCancel (0.18s)
+=== RUN   TestSSEToolWithoutFinishRejected
+--- PASS: TestSSEToolWithoutFinishRejected (0.00s)
+=== RUN   TestDataDirExclusiveProcess
+--- PASS: TestDataDirExclusiveProcess (1.05s)
+=== RUN   TestModelWaitConfig
+--- PASS: TestModelWaitConfig (0.01s)
+=== RUN   TestHistoryReaderCompactionAndIsolation
+--- PASS: TestHistoryReaderCompactionAndIsolation (0.01s)
+=== RUN   TestRuntimeLongLoopAndBudget
+--- PASS: TestRuntimeLongLoopAndBudget (0.55s)
+=== RUN   TestRuntimeGoalContinuationAndStagnation
+=== RUN   TestRuntimeGoalContinuationAndStagnation/true
+=== RUN   TestRuntimeGoalContinuationAndStagnation/false
+--- PASS: TestRuntimeGoalContinuationAndStagnation (0.14s)
+    --- PASS: TestRuntimeGoalContinuationAndStagnation/true (0.08s)
+    --- PASS: TestRuntimeGoalContinuationAndStagnation/false (0.06s)
+=== RUN   TestRuntimeRetryAndTruncatedTool
+=== RUN   TestRuntimeRetryAndTruncatedTool/503
+=== RUN   TestRuntimeRetryAndTruncatedTool/401
+=== RUN   TestRuntimeRetryAndTruncatedTool/200
+--- PASS: TestRuntimeRetryAndTruncatedTool (1.10s)
+    --- PASS: TestRuntimeRetryAndTruncatedTool/503 (1.03s)
+    --- PASS: TestRuntimeRetryAndTruncatedTool/401 (0.03s)
+    --- PASS: TestRuntimeRetryAndTruncatedTool/200 (0.03s)
+=== RUN   TestRuntimeCheckpointAndSteering
+--- PASS: TestRuntimeCheckpointAndSteering (0.09s)
+=== RUN   TestRuntimePagedReadAndSSEOverflow
+--- PASS: TestRuntimePagedReadAndSSEOverflow (0.11s)
+=== RUN   TestRuntimeTruncatedSSEDoesNotExecute
+--- PASS: TestRuntimeTruncatedSSEDoesNotExecute (0.04s)
+=== RUN   TestRuntimeInvalidToolBatchNotExecuted
+--- PASS: TestRuntimeInvalidToolBatchNotExecuted (0.03s)
+=== RUN   TestTableToolScopePersistenceAndDecimal
+--- PASS: TestTableToolScopePersistenceAndDecimal (0.02s)
+=== RUN   TestTableAgentActualRequests
+=== RUN   TestTableAgentActualRequests/chat_completions
+=== RUN   TestTableAgentActualRequests/responses
+--- PASS: TestTableAgentActualRequests (0.20s)
+    --- PASS: TestTableAgentActualRequests/chat_completions (0.12s)
+    --- PASS: TestTableAgentActualRequests/responses (0.08s)
+=== RUN   TestNoAttachmentConfirmAndTableBindings
+--- PASS: TestNoAttachmentConfirmAndTableBindings (0.00s)
+=== RUN   TestProjectSpreadsheetAndDraftCleanup
+--- PASS: TestProjectSpreadsheetAndDraftCleanup (0.03s)
+=== RUN   TestStudioGitRealIndexAndWorktree
+--- PASS: TestStudioGitRealIndexAndWorktree (0.15s)
+=== RUN   TestStudioEditorLargeFileAndBackgroundLock
+--- PASS: TestStudioEditorLargeFileAndBackgroundLock (0.39s)
+=== RUN   TestStudioModelPickerPersistsValidIDs
+--- PASS: TestStudioModelPickerPersistsValidIDs (0.01s)
+=== RUN   TestStudioMCPConfigKeepsUnchangedConnection
+--- PASS: TestStudioMCPConfigKeepsUnchangedConnection (0.03s)
+=== RUN   TestStudioGitOutputHardLimit
+--- PASS: TestStudioGitOutputHardLimit (0.00s)
+=== RUN   TestTerminalByteCursorAndRetention
+--- PASS: TestTerminalByteCursorAndRetention (0.06s)
+=== RUN   TestBrowserAddressIsolation
+--- PASS: TestBrowserAddressIsolation (0.00s)
+=== RUN   TestInteractivePTYRealSession
+--- PASS: TestInteractivePTYRealSession (0.03s)
+=== RUN   TestInteractivePTYStop
+--- PASS: TestInteractivePTYStop (0.12s)
+=== RUN   TestAgentPTYApprovalAndIsolation
+--- PASS: TestAgentPTYApprovalAndIsolation (0.23s)
+=== RUN   TestToolCatalogCompatibility112
+--- PASS: TestToolCatalogCompatibility112 (0.74s)
+=== RUN   TestToolRegistryChildAndOptionalTools112
+--- PASS: TestToolRegistryChildAndOptionalTools112 (0.00s)
+=== RUN   TestToolAdapterTypedReadAndIndependentScope112
+--- PASS: TestToolAdapterTypedReadAndIndependentScope112 (0.00s)
+=== RUN   TestMCPDirectToolConnectionBinding112
+--- PASS: TestMCPDirectToolConnectionBinding112 (0.00s)
+=== RUN   TestLegacyModelImageModeMigration
+=== RUN   TestLegacyModelImageModeMigration/chat_completions
+=== RUN   TestLegacyModelImageModeMigration/responses
+--- PASS: TestLegacyModelImageModeMigration (0.11s)
+    --- PASS: TestLegacyModelImageModeMigration/chat_completions (0.03s)
+    --- PASS: TestLegacyModelImageModeMigration/responses (0.07s)
+=== RUN   TestVisionProbeChecksActualPixels
+=== RUN   TestVisionProbeChecksActualPixels/chat_completions
+=== RUN   TestVisionProbeChecksActualPixels/responses
+--- PASS: TestVisionProbeChecksActualPixels (0.31s)
+    --- PASS: TestVisionProbeChecksActualPixels/chat_completions (0.16s)
+    --- PASS: TestVisionProbeChecksActualPixels/responses (0.14s)
+=== RUN   TestPermissionModes
+--- PASS: TestPermissionModes (0.03s)
+=== RUN   TestQueueLifecycleAndApprovalStatus
+--- PASS: TestQueueLifecycleAndApprovalStatus (0.08s)
+=== RUN   TestInterruptedQueuePaused
+--- PASS: TestInterruptedQueuePaused (0.07s)
+=== RUN   TestWorkspaceTreeAndSnapshot
+--- PASS: TestWorkspaceTreeAndSnapshot (0.00s)
+=== RUN   TestAttachmentValidationAndBudget
+--- PASS: TestAttachmentValidationAndBudget (0.00s)
+=== RUN   TestWorkspaceCreateEditConflict
+--- PASS: TestWorkspaceCreateEditConflict (0.01s)
+=== RUN   TestAttachmentBothProviderProtocols
+=== RUN   TestAttachmentBothProviderProtocols/responses
+=== RUN   TestAttachmentBothProviderProtocols/chat_completions
+--- PASS: TestAttachmentBothProviderProtocols (0.06s)
+    --- PASS: TestAttachmentBothProviderProtocols/responses (0.02s)
+    --- PASS: TestAttachmentBothProviderProtocols/chat_completions (0.04s)
+=== RUN   TestQueuedAttachmentSnapshot
+--- PASS: TestQueuedAttachmentSnapshot (0.05s)
+PASS
+ok  	opencode-studio	18.807s
+=== RUN   TestOverflowIsolatedAndClose
+--- PASS: TestOverflowIsolatedAndClose (0.00s)
+=== RUN   TestConcurrentPublishUnsubscribeClose
+--- PASS: TestConcurrentPublishUnsubscribeClose (0.00s)
+PASS
+ok  	opencode-studio/internal/eventbus	1.019s
+=== RUN   TestGuardWindowAndCancellation
+--- PASS: TestGuardWindowAndCancellation (0.00s)
+PASS
+ok  	opencode-studio/internal/runcontrol	1.033s
+=== RUN   TestIndependentAnalysisAndExport
+--- PASS: TestIndependentAnalysisAndExport (0.02s)
+=== RUN   TestCSVInputChineseAndQuotedFields
+--- PASS: TestCSVInputChineseAndQuotedFields (0.00s)
+=== RUN   TestXLSXStructureAndFormula
+--- PASS: TestXLSXStructureAndFormula (0.01s)
+=== RUN   TestLegacyXLSBIFF8
+--- PASS: TestLegacyXLSBIFF8 (0.00s)
+=== RUN   TestXLSSharedStringContinuation
+--- PASS: TestXLSSharedStringContinuation (0.00s)
+=== RUN   TestXLSMiniStream
+--- PASS: TestXLSMiniStream (0.00s)
+PASS
+ok  	opencode-studio/internal/spreadsheet	1.044s
+=== RUN   TestWriteJSONReplacementAndFailure
+--- PASS: TestWriteJSONReplacementAndFailure (0.01s)
+PASS
+ok  	opencode-studio/internal/storage	1.032s
+=== RUN   TestRegistryDuplicateMissingAndImmutable
+--- PASS: TestRegistryDuplicateMissingAndImmutable (0.00s)
+=== RUN   TestRegistryGateMiddlewareAndDynamic
+--- PASS: TestRegistryGateMiddlewareAndDynamic (0.00s)
+=== RUN   TestRegistryConcurrentCalls
+--- PASS: TestRegistryConcurrentCalls (0.00s)
+=== RUN   TestValidateCallContract
+--- PASS: TestValidateCallContract (0.00s)
+PASS
+ok  	opencode-studio/internal/toolengine	1.017s

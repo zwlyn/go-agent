@@ -1,0 +1,56 @@
+=== RUN   TestArchitectureLeafPackages
+--- PASS: TestArchitectureLeafPackages (0.00s)
+=== RUN   TestArchitectureToolAdapterPorts
+--- PASS: TestArchitectureToolAdapterPorts (0.00s)
+=== RUN   TestArchitectureDomainBoundaries
+--- PASS: TestArchitectureDomainBoundaries (0.00s)
+=== RUN   TestSingleFileDistributionNotices
+--- PASS: TestSingleFileDistributionNotices (0.00s)
+=== RUN   TestPlanExecute131NativeProtocols
+=== RUN   TestPlanExecute131NativeProtocols/responses
+    planexecute131_protocol_test.go:120: PLAN131_WIRE protocol=responses requests=4 projection_errors=0 artifact_pass=true
+=== RUN   TestPlanExecute131NativeProtocols/anthropic_messages
+    planexecute131_protocol_test.go:120: PLAN131_WIRE protocol=anthropic_messages requests=4 projection_errors=0 artifact_pass=true
+--- PASS: TestPlanExecute131NativeProtocols (0.07s)
+    --- PASS: TestPlanExecute131NativeProtocols/responses (0.03s)
+    --- PASS: TestPlanExecute131NativeProtocols/anthropic_messages (0.04s)
+=== RUN   TestPlanExecute131Harness
+=== RUN   TestPlanExecute131Harness/goal_baseline
+    planexecute131_test.go:234: PLAN131_JSON {"aborted_steps":0,"artifact_pass":true,"case":"goal_baseline","estimated_input_tokens":15379,"executed_steps":0,"expected_complete":true,"fast_advances":0,"phase":"","projection_errors":0,"requests":3,"state":"succeeded"}
+=== RUN   TestPlanExecute131Harness/planned_success
+    planexecute131_test.go:234: PLAN131_JSON {"aborted_steps":0,"artifact_pass":true,"case":"planned_success","estimated_input_tokens":23501,"executed_steps":2,"expected_complete":true,"fast_advances":0,"phase":"final","projection_errors":0,"requests":6,"state":"succeeded"}
+=== RUN   TestPlanExecute131Harness/replan_recovery
+    planexecute131_test.go:234: PLAN131_JSON {"aborted_steps":0,"artifact_pass":true,"case":"replan_recovery","estimated_input_tokens":26243,"executed_steps":2,"expected_complete":true,"fast_advances":0,"phase":"final","projection_errors":0,"requests":7,"state":"succeeded"}
+=== RUN   TestPlanExecute131Harness/no_evidence_recovery
+    planexecute131_test.go:234: PLAN131_JSON {"aborted_steps":0,"artifact_pass":true,"case":"no_evidence_recovery","estimated_input_tokens":29608,"executed_steps":2,"expected_complete":true,"fast_advances":0,"phase":"final","projection_errors":0,"requests":7,"state":"succeeded"}
+=== RUN   TestPlanExecute131Harness/planner_side_effect
+    planexecute131_test.go:234: PLAN131_JSON {"aborted_steps":0,"artifact_pass":false,"case":"planner_side_effect","estimated_input_tokens":5199,"executed_steps":0,"expected_complete":false,"fast_advances":0,"phase":"planning","projection_errors":0,"requests":3,"state":"failed"}
+=== RUN   TestPlanExecute131Harness/no_replan
+    planexecute131_test.go:234: PLAN131_JSON {"aborted_steps":0,"artifact_pass":true,"case":"no_replan","estimated_input_tokens":22879,"executed_steps":2,"expected_complete":false,"fast_advances":0,"phase":"replanning","projection_errors":0,"requests":7,"state":"failed"}
+=== RUN   TestPlanExecute131Harness/wrong_artifact
+    planexecute131_test.go:234: PLAN131_JSON {"aborted_steps":0,"artifact_pass":false,"case":"wrong_artifact","estimated_input_tokens":35688,"executed_steps":2,"expected_complete":false,"fast_advances":0,"phase":"final","projection_errors":0,"requests":8,"state":"failed"}
+=== RUN   TestPlanExecute131Harness/budget
+    planexecute131_test.go:234: PLAN131_JSON {"aborted_steps":0,"artifact_pass":false,"case":"budget","estimated_input_tokens":9221,"executed_steps":1,"expected_complete":false,"fast_advances":0,"phase":"executing","projection_errors":0,"requests":3,"state":"failed"}
+=== RUN   TestPlanExecute131Harness/batch_order_recovery
+    planexecute131_test.go:234: PLAN131_JSON {"aborted_steps":0,"artifact_pass":true,"case":"batch_order_recovery","estimated_input_tokens":28891,"executed_steps":2,"expected_complete":true,"fast_advances":0,"phase":"final","projection_errors":0,"requests":7,"state":"succeeded"}
+=== RUN   TestPlanExecute131Harness/fast_advance
+    planexecute131_test.go:234: PLAN131_JSON {"aborted_steps":0,"artifact_pass":true,"case":"fast_advance","estimated_input_tokens":20808,"executed_steps":2,"expected_complete":true,"fast_advances":1,"phase":"final","projection_errors":0,"requests":5,"state":"succeeded"}
+=== RUN   TestPlanExecute131Harness/failed_step_replan
+    planexecute131_test.go:234: PLAN131_JSON {"aborted_steps":1,"artifact_pass":true,"case":"failed_step_replan","estimated_input_tokens":30049,"executed_steps":2,"expected_complete":true,"fast_advances":1,"phase":"final","projection_errors":0,"requests":7,"state":"succeeded"}
+=== RUN   TestPlanExecute131Harness/unresolved_failure
+    planexecute131_test.go:234: PLAN131_JSON {"aborted_steps":1,"artifact_pass":true,"case":"unresolved_failure","estimated_input_tokens":43890,"executed_steps":2,"expected_complete":false,"fast_advances":1,"phase":"final","projection_errors":0,"requests":9,"state":"failed"}
+--- PASS: TestPlanExecute131Harness (0.51s)
+    --- PASS: TestPlanExecute131Harness/goal_baseline (0.03s)
+    --- PASS: TestPlanExecute131Harness/planned_success (0.04s)
+    --- PASS: TestPlanExecute131Harness/replan_recovery (0.04s)
+    --- PASS: TestPlanExecute131Harness/no_evidence_recovery (0.05s)
+    --- PASS: TestPlanExecute131Harness/planner_side_effect (0.02s)
+    --- PASS: TestPlanExecute131Harness/no_replan (0.05s)
+    --- PASS: TestPlanExecute131Harness/wrong_artifact (0.06s)
+    --- PASS: TestPlanExecute131Harness/budget (0.04s)
+    --- PASS: TestPlanExecute131Harness/batch_order_recovery (0.04s)
+    --- PASS: TestPlanExecute131Harness/fast_advance (0.04s)
+    --- PASS: TestPlanExecute131Harness/failed_step_replan (0.06s)
+    --- PASS: TestPlanExecute131Harness/unresolved_failure (0.06s)
+PASS
+ok  	opencode-studio	0.596s

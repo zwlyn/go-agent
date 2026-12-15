@@ -1,0 +1,65 @@
+{
+  "scenario": "ledger",
+  "optimized": true,
+  "adaptive": true,
+  "cache_friendly": true,
+  "checkpoint_through": 0,
+  "runtime_state": "succeeded",
+  "independent_passed": true,
+  "protected_files_unchanged": true,
+  "success": true,
+  "requests": [
+    {
+      "round": 1,
+      "tools": 20,
+      "request_bytes": 14086,
+      "estimated_input_tokens": 4723,
+      "tool_calls": 4,
+      "bridge_wait_ms": 101
+    },
+    {
+      "round": 2,
+      "tools": 20,
+      "request_bytes": 16862,
+      "estimated_input_tokens": 5709,
+      "tool_calls": 1,
+      "bridge_wait_ms": 104
+    },
+    {
+      "round": 3,
+      "tools": 20,
+      "request_bytes": 18129,
+      "estimated_input_tokens": 6159,
+      "tool_calls": 2,
+      "bridge_wait_ms": 100
+    },
+    {
+      "round": 4,
+      "tools": 20,
+      "request_bytes": 19667,
+      "estimated_input_tokens": 6717,
+      "tool_calls": 1,
+      "bridge_wait_ms": 106
+    },
+    {
+      "round": 5,
+      "tools": 20,
+      "request_bytes": 19668,
+      "estimated_input_tokens": 6745,
+      "tool_calls": 1,
+      "bridge_wait_ms": 101
+    },
+    {
+      "round": 6,
+      "tools": 20,
+      "request_bytes": 20187,
+      "estimated_input_tokens": 6942,
+      "tool_calls": 0,
+      "bridge_wait_ms": 104
+    }
+  ],
+  "request_attempts": 6,
+  "tool_calls": 9,
+  "wall_ms_including_human_bridge": 4006,
+  "verification": "ok  \tledgerfixture\t0.005s\n"
+}

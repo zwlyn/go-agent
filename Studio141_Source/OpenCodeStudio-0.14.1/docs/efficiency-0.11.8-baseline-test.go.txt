@@ -1,0 +1,77 @@
+package main
+import ("encoding/json";"fmt";"net/http";"net/http/httptest";"os";"path/filepath";"strings";"sync/atomic";"testing")
+func Test118BaselineLargeReadWorkload(t *testing.T) {
+	var main, summaries, peak atomic.Int32
+	var total atomic.Int64
+	var recovered atomic.Bool
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		var q struct {
+			Messages []ChatMessage
+			Tools    []map[string]any
+		}
+		if e := json.NewDecoder(r.Body).Decode(&q); e != nil {
+			t.Error(e)
+			w.WriteHeader(400)
+			return
+		}
+		if len(q.Tools) == 0 {
+			summaries.Add(1)
+			answer(w, "Previous file pages inspected; continue reading.")
+			return
+		}
+		cost := estimateRequestWithTools(q.Messages, q.Tools)
+		total.Add(int64(cost))
+		if int32(cost) > peak.Load() {
+			peak.Store(int32(cost))
+		}
+		if cost > 30000 {
+			t.Error("over budget", cost)
+		}
+		n := main.Add(1)
+		if n <= 6 {
+			answer(w, "", testCall(fmt.Sprint(n), "read_file", fmt.Sprintf(`{"path":"large.txt","offset":%d,"limit":150}`, 1+(n-1)*150)))
+			return
+		}
+		if n == 7 {
+			answer(w, "", testCall("recover", "read_session_history", `{"index":3,"char_offset":6000,"chars":100}`))
+			return
+		}
+		if n == 8 {
+			last := q.Messages[len(q.Messages)-1]
+			if last.Role == "tool" && strings.Contains(last.Content, "PAGE-DATA") {
+				recovered.Store(true)
+			}
+			answer(w, "done")
+			return
+		}
+		t.Error("unexpected model request", n)
+		answer(w, "done")
+	}))
+	defer srv.Close()
+	c, e := NewCore(t.TempDir())
+	if e != nil {
+		t.Fatal(e)
+	}
+	defer c.Close()
+	s := runtimeSession(t, c, srv.URL)
+	c.mu.Lock()
+	m := c.models[c.sessions[s.ID].Model.ID]
+	m.Context = 40000
+	m.MaxOutput = 10000
+	c.models[m.ID] = m
+	c.mu.Unlock()
+	var lines strings.Builder
+	for i := 1; i <= 900; i++ {
+		fmt.Fprintf(&lines, "PAGE-DATA-%04d %s\n", i, strings.Repeat("abcdef", 16))
+	}
+	if e = os.WriteFile(filepath.Join(s.Location.Directory, "large.txt"), []byte(lines.String()), 0600); e != nil {
+		t.Fatal(e)
+	}
+	request(t, c, "POST", "/api/session/"+s.ID+"/prompt", map[string]string{"text": "Read six file pages and recover early evidence."}, 200)
+	runFinished(t, c, s.ID)
+	v := c.sessions[s.ID]
+	t.Logf("main=%d summary=%d estimated_prompt_total=%d peak=%d state=%s recovered=%v", main.Load(), summaries.Load(), total.Load(), peak.Load(), v.LastState, recovered.Load())
+	if main.Load() != 8 || v.LastState != "succeeded" || !recovered.Load() || !strings.Contains(v.History[2].Content, "PAGE-DATA-0150") {
+		t.Fatal("large workload did not finish efficiently", v.LastState)
+	}
+}

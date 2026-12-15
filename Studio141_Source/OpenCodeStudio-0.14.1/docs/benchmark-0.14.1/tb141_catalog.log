@@ -1,0 +1,6 @@
+=== RUN   TestTodo141ContractMatchesValidation
+--- PASS: TestTodo141ContractMatchesValidation (0.00s)
+=== RUN   TestToolCatalogCompatibility112
+--- PASS: TestToolCatalogCompatibility112 (0.08s)
+PASS
+ok  	opencode-studio	0.082s

@@ -1,0 +1,17 @@
+=== RUN   Test124SummaryPacking
+    stress124_test.go:57: summary_requests=5 estimated_total=7032 first=true last=true
+    stress124_test.go:62: avoidable fragmented summary requests: 5
+--- FAIL: Test124SummaryPacking (0.00s)
+=== RUN   Test124CompletionHintLifecycle
+=== RUN   Test124CompletionHintLifecycle/false
+    stress124_test.go:88: stale evidence blocker or missing live checklist blocker
+    stress124_test.go:93: resolved blocker was retained
+=== RUN   Test124CompletionHintLifecycle/true
+    stress124_test.go:88: stale evidence blocker or missing live checklist blocker
+    stress124_test.go:93: resolved blocker was retained
+--- FAIL: Test124CompletionHintLifecycle (0.12s)
+    --- FAIL: Test124CompletionHintLifecycle/false (0.06s)
+    --- FAIL: Test124CompletionHintLifecycle/true (0.06s)
+FAIL
+FAIL	opencode-studio	0.133s
+FAIL

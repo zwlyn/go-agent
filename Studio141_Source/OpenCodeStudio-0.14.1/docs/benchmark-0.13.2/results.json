@@ -1,0 +1,54 @@
+{
+  "version": "0.13.2",
+  "base": "0.13.1",
+  "evaluation": "real runtime, deterministic simulated model, synthetic 181-file Go repository; not live-model performance",
+  "search_ablation": [
+    {
+      "strategy": "goal",
+      "requests": 6,
+      "estimated_input_tokens": 31830,
+      "independent_acceptance": true
+    },
+    {
+      "strategy": "goal_targeted",
+      "requests": 5,
+      "estimated_input_tokens": 25671,
+      "independent_acceptance": true
+    },
+    {
+      "strategy": "auto",
+      "requests": 5,
+      "estimated_input_tokens": 26719,
+      "independent_acceptance": true
+    }
+  ],
+  "go_tests": {
+    "top_level": 251,
+    "nodes": 474,
+    "packages": 15,
+    "failures": 0,
+    "original_harness_audit_pass": 36
+  },
+  "checks": {
+    "go_vet": "pass",
+    "frontend_6_scripts": "pass",
+    "full_race": "not_completed_timeout",
+    "new_leaf_modules_race": "pass",
+    "windows_gui_cross_compile": "pass",
+    "windows_benchmark_cross_compile": "pass",
+    "windows_gui_execution": "not_run",
+    "real_qwen": "not_run"
+  },
+  "artifacts": {
+    "OpenCodeStudio_0.13.2.exe": {
+      "bytes": 10150400,
+      "sha256": "163ef0e61974c7dbb11a2a23916fd87f0e8a21e78ab19bee07a82e4b9c4c9c5b",
+      "embedded_webview2_loader_exact_bytes": true
+    },
+    "StudioBenchmark_0132.exe": {
+      "bytes": 10150400,
+      "sha256": "5a427b6d597c0b39c9f6153fdc14dac3c293cff2bbd391768cef55a445a326e1",
+      "embedded_webview2_loader_exact_bytes": true
+    }
+  }
+}

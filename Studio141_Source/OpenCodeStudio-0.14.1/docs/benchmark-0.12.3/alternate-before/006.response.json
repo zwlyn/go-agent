@@ -1,0 +1,1 @@
+{"role": "assistant", "content": "The fresh same-suite test passed, but the runtime still tracks the original failed invocation. The user requested fresh verification instead of repeating the original cached command. No unresolved code defect is visible; the completion gate is blocking.", "tool_calls": []}

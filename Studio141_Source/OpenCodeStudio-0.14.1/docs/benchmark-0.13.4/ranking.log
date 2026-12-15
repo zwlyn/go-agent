@@ -1,0 +1,29 @@
+=== RUN   TestHybrid134
+    hybrid_test.go:32: graph=[{billing/types.go Invoice 2 1.351076015840563 false} {common/a28.go Common28 2 0.011541376777544474 false} {common/a29.go Common29 2 0.011541376777544474 false}] hybrid=[{billing/settle_invoice.go SettleInvoice 2 0.06365645046329295 false} {billing/types.go Invoice 2 0.05865150713907986 false} {common/a28.go Common28 2 0.016129032258064516 false}]
+--- PASS: TestHybrid134 (0.00s)
+=== RUN   TestImpact134
+--- PASS: TestImpact134 (0.00s)
+=== RUN   TestHybridRankingSuite134
+=== RUN   TestHybridRankingSuite134/go
+    hybrid_test.go:122: query="settle invoice" graph_rank=0 hybrid_rank=1
+=== RUN   TestHybridRankingSuite134/java
+    hybrid_test.go:122: query="calculate rebate" graph_rank=0 hybrid_rank=1
+=== RUN   TestHybridRankingSuite134/py
+    hybrid_test.go:122: query="normalize hospital" graph_rank=0 hybrid_rank=1
+=== RUN   TestHybridRankingSuite134/ts
+    hybrid_test.go:122: query="refresh cache" graph_rank=0 hybrid_rank=1
+=== RUN   TestHybridRankingSuite134/js
+    hybrid_test.go:122: query="build report" graph_rank=0 hybrid_rank=1
+=== RUN   TestHybridRankingSuite134/rs
+    hybrid_test.go:122: query="load config" graph_rank=0 hybrid_rank=1
+=== NAME  TestHybridRankingSuite134
+    hybrid_test.go:146: ranking_summary count=6 graph_top1=0 hybrid_top1=6 graph_top3=0 hybrid_top3=6 graph_mrr10=0.000000 hybrid_mrr10=1.000000
+--- PASS: TestHybridRankingSuite134 (0.00s)
+    --- PASS: TestHybridRankingSuite134/go (0.00s)
+    --- PASS: TestHybridRankingSuite134/java (0.00s)
+    --- PASS: TestHybridRankingSuite134/py (0.00s)
+    --- PASS: TestHybridRankingSuite134/ts (0.00s)
+    --- PASS: TestHybridRankingSuite134/js (0.00s)
+    --- PASS: TestHybridRankingSuite134/rs (0.00s)
+PASS
+ok  	opencode-studio/internal/repomap	0.006s

@@ -1,0 +1,258 @@
+[
+  {
+    "mode": "live",
+    "run": "discovery",
+    "success": true,
+    "rounds": 5,
+    "tool_calls": 5,
+    "input_tokens_estimate": 27932,
+    "request_bytes": 82485,
+    "stable_system_pairs": 4,
+    "stable_catalog_pairs": 3,
+    "tools_per_round": [
+      20,
+      24,
+      24,
+      24,
+      24
+    ],
+    "verification": "branch inventory exact match: true"
+  },
+  {
+    "mode": "live",
+    "run": "discovery-off",
+    "success": true,
+    "rounds": 4,
+    "tool_calls": 4,
+    "input_tokens_estimate": 19891,
+    "request_bytes": 58756,
+    "stable_system_pairs": 1,
+    "stable_catalog_pairs": 2,
+    "tools_per_round": [
+      22,
+      23,
+      23,
+      23
+    ],
+    "verification": "branch inventory exact match and observed: true; refs and status unchanged: true"
+  },
+  {
+    "mode": "live",
+    "run": "ledger",
+    "success": true,
+    "rounds": 6,
+    "tool_calls": 9,
+    "input_tokens_estimate": 36229,
+    "request_bytes": 106301,
+    "stable_system_pairs": 5,
+    "stable_catalog_pairs": 5,
+    "tools_per_round": [
+      20,
+      20,
+      20,
+      20,
+      20,
+      20
+    ],
+    "verification": "ok  \tledgerfixture\t0.005s\n"
+  },
+  {
+    "mode": "live",
+    "run": "sql",
+    "success": true,
+    "rounds": 6,
+    "tool_calls": 8,
+    "input_tokens_estimate": 37644,
+    "request_bytes": 110715,
+    "stable_system_pairs": 5,
+    "stable_catalog_pairs": 5,
+    "tools_per_round": [
+      20,
+      20,
+      20,
+      20,
+      20,
+      20
+    ],
+    "verification": "test_dimensions (test_hidden.Hidden.test_dimensions) ... ok\ntest_reconcile (test_query.TestQuery.test_reconcile) ... ok\n\n----------------------------------------------------------------------\nRan 2 tests in 0.002s\n\nOK\n"
+  },
+  {
+    "mode": "replay",
+    "run": "discovery-both",
+    "success": true,
+    "rounds": 5,
+    "tool_calls": 5,
+    "input_tokens_estimate": 27962,
+    "request_bytes": 82573,
+    "stable_system_pairs": 4,
+    "stable_catalog_pairs": 3,
+    "tools_per_round": [
+      20,
+      24,
+      24,
+      24,
+      24
+    ],
+    "verification": "branch inventory exact match and observed: true; refs and status unchanged: true"
+  },
+  {
+    "mode": "replay",
+    "run": "ledger-adaptive",
+    "success": true,
+    "rounds": 6,
+    "tool_calls": 9,
+    "input_tokens_estimate": 35487,
+    "request_bytes": 104076,
+    "stable_system_pairs": 1,
+    "stable_catalog_pairs": 5,
+    "tools_per_round": [
+      20,
+      20,
+      20,
+      20,
+      20,
+      20
+    ],
+    "verification": "ok  \tledgerfixture\t0.005s\n"
+  },
+  {
+    "mode": "replay",
+    "run": "ledger-both",
+    "success": true,
+    "rounds": 6,
+    "tool_calls": 9,
+    "input_tokens_estimate": 36247,
+    "request_bytes": 106349,
+    "stable_system_pairs": 5,
+    "stable_catalog_pairs": 5,
+    "tools_per_round": [
+      20,
+      20,
+      20,
+      20,
+      20,
+      20
+    ],
+    "verification": "ok  \tledgerfixture\t0.002s\n"
+  },
+  {
+    "mode": "replay",
+    "run": "ledger-cache",
+    "success": true,
+    "rounds": 6,
+    "tool_calls": 9,
+    "input_tokens_estimate": 36743,
+    "request_bytes": 107838,
+    "stable_system_pairs": 4,
+    "stable_catalog_pairs": 4,
+    "tools_per_round": [
+      22,
+      23,
+      23,
+      23,
+      23,
+      23
+    ],
+    "verification": "ok  \tledgerfixture\t0.003s\n"
+  },
+  {
+    "mode": "replay",
+    "run": "ledger-off",
+    "success": true,
+    "rounds": 6,
+    "tool_calls": 9,
+    "input_tokens_estimate": 35976,
+    "request_bytes": 105529,
+    "stable_system_pairs": 1,
+    "stable_catalog_pairs": 4,
+    "tools_per_round": [
+      22,
+      23,
+      23,
+      23,
+      23,
+      23
+    ],
+    "verification": "ok  \tledgerfixture\t0.006s\n"
+  },
+  {
+    "mode": "replay",
+    "run": "sql-adaptive",
+    "success": true,
+    "rounds": 6,
+    "tool_calls": 8,
+    "input_tokens_estimate": 36918,
+    "request_bytes": 108538,
+    "stable_system_pairs": 1,
+    "stable_catalog_pairs": 5,
+    "tools_per_round": [
+      20,
+      20,
+      20,
+      20,
+      20,
+      20
+    ],
+    "verification": "test_dimensions (test_hidden.Hidden.test_dimensions) ... ok\ntest_reconcile (test_query.TestQuery.test_reconcile) ... ok\n\n----------------------------------------------------------------------\nRan 2 tests in 0.002s\n\nOK\n"
+  },
+  {
+    "mode": "replay",
+    "run": "sql-both",
+    "success": true,
+    "rounds": 6,
+    "tool_calls": 8,
+    "input_tokens_estimate": 37674,
+    "request_bytes": 110795,
+    "stable_system_pairs": 5,
+    "stable_catalog_pairs": 5,
+    "tools_per_round": [
+      20,
+      20,
+      20,
+      20,
+      20,
+      20
+    ],
+    "verification": "test_dimensions (test_hidden.Hidden.test_dimensions) ... ok\ntest_reconcile (test_query.TestQuery.test_reconcile) ... ok\n\n----------------------------------------------------------------------\nRan 2 tests in 0.003s\n\nOK\n"
+  },
+  {
+    "mode": "replay",
+    "run": "sql-cache",
+    "success": true,
+    "rounds": 6,
+    "tool_calls": 8,
+    "input_tokens_estimate": 38170,
+    "request_bytes": 112288,
+    "stable_system_pairs": 4,
+    "stable_catalog_pairs": 4,
+    "tools_per_round": [
+      22,
+      23,
+      23,
+      23,
+      23,
+      23
+    ],
+    "verification": "test_dimensions (test_hidden.Hidden.test_dimensions) ... ok\ntest_reconcile (test_query.TestQuery.test_reconcile) ... ok\n\n----------------------------------------------------------------------\nRan 2 tests in 0.002s\n\nOK\n"
+  },
+  {
+    "mode": "replay",
+    "run": "sql-off",
+    "success": true,
+    "rounds": 6,
+    "tool_calls": 8,
+    "input_tokens_estimate": 37399,
+    "request_bytes": 109971,
+    "stable_system_pairs": 1,
+    "stable_catalog_pairs": 4,
+    "tools_per_round": [
+      22,
+      23,
+      23,
+      23,
+      23,
+      23
+    ],
+    "verification": "test_dimensions (test_hidden.Hidden.test_dimensions) ... ok\ntest_reconcile (test_query.TestQuery.test_reconcile) ... ok\n\n----------------------------------------------------------------------\nRan 2 tests in 0.004s\n\nOK\n"
+  }
+]

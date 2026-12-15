@@ -1,0 +1,1 @@
+{"role": "assistant", "content": "Replay extract (not live inference): preserve exact active IDs, ignore decoys, six rows in order, write result.txt and run unittest. Use current checklist and recover exact omitted source; no assumptions about work completion. Observed checklist excerpts: Record1: 00QX-17a", "tool_calls": []}

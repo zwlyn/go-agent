@@ -1,0 +1,15 @@
+goos: linux
+goarch: amd64
+pkg: opencode-studio/internal/repomap
+cpu: AMD EPYC 9V74 80-Core Processor                
+BenchmarkTagCache133/uncached-5         	      20	  19111937 ns/op	12390367 B/op	  242452 allocs/op
+BenchmarkTagCache133/uncached-5         	      16	  19620977 ns/op	12391569 B/op	  242458 allocs/op
+BenchmarkTagCache133/uncached-5         	      20	  18896329 ns/op	12390778 B/op	  242454 allocs/op
+BenchmarkTagCache133/warm-5             	     969	    389877 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTagCache133/warm-5             	     814	    376050 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTagCache133/warm-5             	     873	    382436 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTagCache133/one_changed-5      	     636	    527475 ns/op	   77207 B/op	    1558 allocs/op
+BenchmarkTagCache133/one_changed-5      	     642	    532019 ns/op	   77211 B/op	    1558 allocs/op
+BenchmarkTagCache133/one_changed-5      	     693	    514542 ns/op	   77226 B/op	    1558 allocs/op
+PASS
+ok  	opencode-studio/internal/repomap	4.186s

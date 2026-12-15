@@ -1,0 +1,10 @@
+ok  	opencode-studio	35.859s
+ok  	opencode-studio/internal/eventbus	(cached)
+ok  	opencode-studio/internal/jobs	(cached)
+ok  	opencode-studio/internal/message	(cached)
+ok  	opencode-studio/internal/permission	(cached)
+ok  	opencode-studio/internal/runcontrol	(cached)
+ok  	opencode-studio/internal/session	(cached)
+ok  	opencode-studio/internal/spreadsheet	(cached)
+ok  	opencode-studio/internal/storage	(cached)
+ok  	opencode-studio/internal/toolengine	(cached)

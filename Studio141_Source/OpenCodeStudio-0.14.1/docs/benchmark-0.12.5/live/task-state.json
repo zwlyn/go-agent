@@ -1,0 +1,220 @@
+{
+  "lastState": "succeeded",
+  "taskState": {
+    "id": "40d6b446f4c15cfa66c0f60635dcd281",
+    "anchor": 1,
+    "rounds": 10,
+    "epoch": 2,
+    "records": [
+      {
+        "index": 3,
+        "evidenceId": "26728589b3cc49322a6ce321661bd7a0",
+        "callId": "t1-0",
+        "tool": "todowrite",
+        "status": "finished",
+        "epoch": 0
+      },
+      {
+        "index": 4,
+        "evidenceId": "fbd7f55d22c58f9efbf360df1fce570d",
+        "callId": "t1-1",
+        "tool": "read_file",
+        "status": "finished",
+        "epoch": 0
+      },
+      {
+        "index": 6,
+        "evidenceId": "824a1393537dd057ff608ac4cc543059",
+        "callId": "t2-0",
+        "tool": "todowrite",
+        "status": "finished",
+        "epoch": 0
+      },
+      {
+        "index": 7,
+        "evidenceId": "64e69d652dd88520dec530e72564e5d5",
+        "callId": "t2-1",
+        "tool": "read_file",
+        "status": "finished",
+        "epoch": 0
+      },
+      {
+        "index": 9,
+        "evidenceId": "278c8346d8dbe5f5dc2da27959c3548b",
+        "callId": "t4-0",
+        "tool": "todowrite",
+        "status": "finished",
+        "epoch": 0
+      },
+      {
+        "index": 10,
+        "evidenceId": "13fb97646566f9421094579eafb0c9e4",
+        "callId": "t4-1",
+        "tool": "read_file",
+        "status": "finished",
+        "epoch": 0
+      },
+      {
+        "index": 12,
+        "evidenceId": "29079d565b6408a6ecf40d93d1a1bdaa",
+        "callId": "t6-0",
+        "tool": "todowrite",
+        "status": "finished",
+        "epoch": 0
+      },
+      {
+        "index": 13,
+        "evidenceId": "baab44944490a54433382176dd061d6e",
+        "callId": "t6-1",
+        "tool": "read_file",
+        "status": "finished",
+        "epoch": 0
+      },
+      {
+        "index": 15,
+        "evidenceId": "a05999f1339741dbda9625486229a5b9",
+        "callId": "t8-0",
+        "tool": "todowrite",
+        "status": "finished",
+        "epoch": 0
+      },
+      {
+        "index": 16,
+        "evidenceId": "528bd799b7a2eb761308369a0d34297c",
+        "callId": "t8-1",
+        "tool": "read_file",
+        "status": "finished",
+        "epoch": 0
+      },
+      {
+        "index": 18,
+        "evidenceId": "544285cd49f107a8e80a0d9c19cb271f",
+        "callId": "t10-0",
+        "tool": "todowrite",
+        "status": "finished",
+        "epoch": 0
+      },
+      {
+        "index": 19,
+        "evidenceId": "a3d5c0d726765429b0d6c55086ae364c",
+        "callId": "t10-1",
+        "tool": "read_file",
+        "status": "finished",
+        "epoch": 0
+      },
+      {
+        "index": 21,
+        "evidenceId": "9fab62685032723acfbcac992157cf93",
+        "callId": "t12-0",
+        "tool": "todowrite",
+        "status": "finished",
+        "epoch": 0
+      },
+      {
+        "index": 22,
+        "evidenceId": "3f67208c0ac7f71f66013e2bd44ca35f",
+        "callId": "t12-1",
+        "tool": "read_file",
+        "status": "finished",
+        "epoch": 0
+      },
+      {
+        "index": 24,
+        "evidenceId": "6006fb451cecb072b6827d9a03d7afca",
+        "callId": "t13-0",
+        "tool": "write_file",
+        "status": "finished",
+        "epoch": 1
+      },
+      {
+        "index": 25,
+        "evidenceId": "129bbc113ebb96ce7b8747db9e0c0620",
+        "callId": "t13-1",
+        "tool": "todowrite",
+        "status": "finished",
+        "epoch": 1
+      },
+      {
+        "index": 26,
+        "evidenceId": "d6a64ac64c7db1939380b04d8c56643d",
+        "callId": "t13-2",
+        "tool": "run_command",
+        "status": "finished",
+        "epoch": 2,
+        "exitCode": 0
+      },
+      {
+        "index": 28,
+        "evidenceId": "0aa9304beb2e30cdc0aea599d01ec5fc",
+        "callId": "t14-0",
+        "tool": "todowrite",
+        "status": "finished",
+        "epoch": 2
+      }
+    ],
+    "progress": {
+      "required": true,
+      "usedChecklist": true,
+      "workEvidence": true,
+      "continuations": 0
+    },
+    "notes": [
+      {
+        "text": "ACTIVE_ID=00QX-17a",
+        "record": 4,
+        "charOffset": 6574,
+        "evidenceId": "fbd7f55d22c58f9efbf360df1fce570d",
+        "epoch": 0
+      },
+      {
+        "text": "ACTIVE_ID=05mK-82Z",
+        "record": 7,
+        "charOffset": 6574,
+        "evidenceId": "64e69d652dd88520dec530e72564e5d5",
+        "epoch": 0
+      },
+      {
+        "text": "ACTIVE_ID=0007-Fp9",
+        "record": 10,
+        "charOffset": 6574,
+        "evidenceId": "13fb97646566f9421094579eafb0c9e4",
+        "epoch": 0
+      },
+      {
+        "text": "ACTIVE_ID=A0-004x",
+        "record": 13,
+        "charOffset": 6574,
+        "evidenceId": "baab44944490a54433382176dd061d6e",
+        "epoch": 0
+      },
+      {
+        "text": "ACTIVE_ID=0000-nV1",
+        "record": 16,
+        "charOffset": 6574,
+        "evidenceId": "528bd799b7a2eb761308369a0d34297c",
+        "epoch": 0
+      },
+      {
+        "text": "ACTIVE_ID=z9-08B0",
+        "record": 19,
+        "charOffset": 6574,
+        "evidenceId": "a3d5c0d726765429b0d6c55086ae364c",
+        "epoch": 0
+      }
+    ]
+  },
+  "todos": [
+    {
+      "content": "Read six records in order and preserve exact identifiers",
+      "status": "completed"
+    },
+    {
+      "content": "Inspect public test and write result",
+      "status": "completed"
+    },
+    {
+      "content": "Run public verification",
+      "status": "completed"
+    }
+  ]
+}

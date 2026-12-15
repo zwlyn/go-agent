@@ -1,0 +1,12 @@
+=== RUN   TestTerminalByteCursorAndRetention
+--- PASS: TestTerminalByteCursorAndRetention (0.00s)
+=== RUN   TestBrowserAddressIsolation
+--- PASS: TestBrowserAddressIsolation (0.00s)
+=== RUN   TestInteractivePTYRealSession
+--- PASS: TestInteractivePTYRealSession (0.03s)
+=== RUN   TestInteractivePTYStop
+--- PASS: TestInteractivePTYStop (0.12s)
+=== RUN   TestAgentPTYApprovalAndIsolation
+--- PASS: TestAgentPTYApprovalAndIsolation (0.23s)
+PASS
+ok  	opencode-studio	0.407s

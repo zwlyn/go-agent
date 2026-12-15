@@ -1,0 +1,62 @@
+{
+  "scenario": "sql",
+  "optimized": true,
+  "runtime_state": "succeeded",
+  "independent_passed": true,
+  "protected_files_unchanged": true,
+  "success": true,
+  "requests": [
+    {
+      "round": 1,
+      "tools": 20,
+      "request_bytes": 13839,
+      "estimated_input_tokens": 4641,
+      "tool_calls": 4,
+      "bridge_wait_ms": 18001
+    },
+    {
+      "round": 2,
+      "tools": 20,
+      "request_bytes": 16712,
+      "estimated_input_tokens": 5658,
+      "tool_calls": 1,
+      "bridge_wait_ms": 8700
+    },
+    {
+      "round": 3,
+      "tools": 20,
+      "request_bytes": 19058,
+      "estimated_input_tokens": 6468,
+      "tool_calls": 1,
+      "bridge_wait_ms": 12801
+    },
+    {
+      "round": 4,
+      "tools": 20,
+      "request_bytes": 20032,
+      "estimated_input_tokens": 6821,
+      "tool_calls": 1,
+      "bridge_wait_ms": 9600
+    },
+    {
+      "round": 5,
+      "tools": 20,
+      "request_bytes": 20279,
+      "estimated_input_tokens": 6930,
+      "tool_calls": 1,
+      "bridge_wait_ms": 9001
+    },
+    {
+      "round": 6,
+      "tools": 20,
+      "request_bytes": 20795,
+      "estimated_input_tokens": 7126,
+      "tool_calls": 0,
+      "bridge_wait_ms": 13100
+    }
+  ],
+  "request_attempts": 6,
+  "tool_calls": 8,
+  "wall_ms_including_human_bridge": 75414,
+  "verification": "test_dimensions (test_hidden.Hidden.test_dimensions) ... ok\ntest_reconcile (test_query.TestQuery.test_reconcile) ... ok\n\n----------------------------------------------------------------------\nRan 2 tests in 0.002s\n\nOK\n"
+}

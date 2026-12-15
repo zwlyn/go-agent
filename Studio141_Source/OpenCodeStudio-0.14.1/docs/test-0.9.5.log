@@ -1,0 +1,155 @@
+=== RUN   TestBundledLoader
+--- PASS: TestBundledLoader (0.00s)
+=== RUN   TestAgentEndToEnd
+--- PASS: TestAgentEndToEnd (0.05s)
+=== RUN   TestPathEscape
+--- PASS: TestPathEscape (0.00s)
+=== RUN   TestRejectAndCancel
+--- PASS: TestRejectAndCancel (0.03s)
+=== RUN   TestBridgeAuth
+--- PASS: TestBridgeAuth (0.00s)
+=== RUN   TestCommandHelper
+studio-command-output--- PASS: TestCommandHelper (0.00s)
+=== RUN   TestApprovedCommand
+--- PASS: TestApprovedCommand (0.02s)
+=== RUN   TestRememberKeyAndRestartRealRequest
+--- PASS: TestRememberKeyAndRestartRealRequest (0.04s)
+=== RUN   TestRememberKeyEndpointIsolation
+--- PASS: TestRememberKeyEndpointIsolation (0.01s)
+=== RUN   TestDirectoryValidationAndTaskCreation
+--- PASS: TestDirectoryValidationAndTaskCreation (0.02s)
+=== RUN   TestDirectoryPickerContractAndConcurrency
+--- PASS: TestDirectoryPickerContractAndConcurrency (0.01s)
+=== RUN   TestDirectoryRouteAuthentication
+--- PASS: TestDirectoryRouteAuthentication (0.00s)
+=== RUN   TestRecentProjectOrdering
+--- PASS: TestRecentProjectOrdering (0.01s)
+=== RUN   TestSingleFileDistributionNotices
+--- PASS: TestSingleFileDistributionNotices (0.00s)
+=== RUN   TestContextDropsWholeTurns
+--- PASS: TestContextDropsWholeTurns (0.00s)
+=== RUN   TestContextPreservesToolPair
+--- PASS: TestContextPreservesToolPair (0.00s)
+=== RUN   TestContextOversizedActivePrompt
+--- PASS: TestContextOversizedActivePrompt (0.00s)
+=== RUN   TestSearchProject
+--- PASS: TestSearchProject (0.00s)
+=== RUN   TestExactReplacementAmbiguity
+--- PASS: TestExactReplacementAmbiguity (0.00s)
+=== RUN   TestEditApprovedAndConflict
+--- PASS: TestEditApprovedAndConflict (0.03s)
+=== RUN   TestContextBudgetAccounting
+--- PASS: TestContextBudgetAccounting (0.00s)
+=== RUN   TestFrontendBindingsAndPermissionControl
+--- PASS: TestFrontendBindingsAndPermissionControl (0.00s)
+=== RUN   TestVisionSettingsBindings
+--- PASS: TestVisionSettingsBindings (0.00s)
+=== RUN   TestStartupReadinessAndPageHandoff
+--- PASS: TestStartupReadinessAndPageHandoff (0.05s)
+=== RUN   TestPageTimeoutAndRefresh
+--- PASS: TestPageTimeoutAndRefresh (0.02s)
+=== RUN   TestLoaderRejectsInvalidPackage
+--- PASS: TestLoaderRejectsInvalidPackage (0.00s)
+=== RUN   TestProjectAndChatManagement
+--- PASS: TestProjectAndChatManagement (0.02s)
+=== RUN   TestSearchChatContentAndArchive
+--- PASS: TestSearchChatContentAndArchive (0.01s)
+=== RUN   TestSearchFilesContentPreviewAndExclusions
+--- PASS: TestSearchFilesContentPreviewAndExclusions (0.01s)
+=== RUN   TestGlobScopeAndRawHistory
+--- PASS: TestGlobScopeAndRawHistory (0.01s)
+=== RUN   TestPreferencesApplyToNewSession
+--- PASS: TestPreferencesApplyToNewSession (0.01s)
+=== RUN   TestImageValidationAndBudget
+--- PASS: TestImageValidationAndBudget (0.03s)
+=== RUN   TestImageProviderBothProtocolsAndRetry
+=== RUN   TestImageProviderBothProtocolsAndRetry/chat_completions
+=== RUN   TestImageProviderBothProtocolsAndRetry/responses
+--- PASS: TestImageProviderBothProtocolsAndRetry (0.09s)
+    --- PASS: TestImageProviderBothProtocolsAndRetry/chat_completions (0.04s)
+    --- PASS: TestImageProviderBothProtocolsAndRetry/responses (0.05s)
+=== RUN   TestRetryBoundaryAndNoSideEffectReplay
+--- PASS: TestRetryBoundaryAndNoSideEffectReplay (0.00s)
+=== RUN   TestImageHistoryBudgetAndPersistence
+--- PASS: TestImageHistoryBudgetAndPersistence (0.03s)
+=== RUN   TestProjectContextDiscovery
+--- PASS: TestProjectContextDiscovery (0.00s)
+=== RUN   TestProjectContextRejectsExternalLinks
+--- PASS: TestProjectContextRejectsExternalLinks (0.00s)
+=== RUN   TestPlanAndTodoEndToEnd
+--- PASS: TestPlanAndTodoEndToEnd (0.03s)
+=== RUN   TestTodoValidation
+--- PASS: TestTodoValidation (0.01s)
+=== RUN   TestProviderNormalize
+--- PASS: TestProviderNormalize (0.00s)
+=== RUN   TestProbeResponsesAndModelDiscovery
+--- PASS: TestProbeResponsesAndModelDiscovery (0.01s)
+=== RUN   TestProvider404AndMissingKey
+--- PASS: TestProvider404AndMissingKey (0.01s)
+=== RUN   TestResponsesNonStreaming
+--- PASS: TestResponsesNonStreaming (0.00s)
+=== RUN   TestResponsesToolLoop
+--- PASS: TestResponsesToolLoop (0.03s)
+=== RUN   TestIncompleteResponsesDoesNotExecute
+--- PASS: TestIncompleteResponsesDoesNotExecute (0.00s)
+=== RUN   TestCSVInputChineseAndQuotedFields
+--- PASS: TestCSVInputChineseAndQuotedFields (0.00s)
+=== RUN   TestXLSXStructureAndFormula
+--- PASS: TestXLSXStructureAndFormula (0.00s)
+=== RUN   TestLegacyXLSBIFF8
+--- PASS: TestLegacyXLSBIFF8 (0.00s)
+=== RUN   TestTableToolScopePersistenceAndDecimal
+--- PASS: TestTableToolScopePersistenceAndDecimal (0.02s)
+=== RUN   TestTableAgentActualRequests
+=== RUN   TestTableAgentActualRequests/chat_completions
+=== RUN   TestTableAgentActualRequests/responses
+--- PASS: TestTableAgentActualRequests (0.07s)
+    --- PASS: TestTableAgentActualRequests/chat_completions (0.04s)
+    --- PASS: TestTableAgentActualRequests/responses (0.04s)
+=== RUN   TestNoAttachmentConfirmAndTableBindings
+--- PASS: TestNoAttachmentConfirmAndTableBindings (0.00s)
+=== RUN   TestProjectSpreadsheetAndDraftCleanup
+--- PASS: TestProjectSpreadsheetAndDraftCleanup (0.01s)
+=== RUN   TestXLSSharedStringContinuation
+--- PASS: TestXLSSharedStringContinuation (0.00s)
+=== RUN   TestXLSMiniStream
+--- PASS: TestXLSMiniStream (0.00s)
+=== RUN   TestLegacyModelImageModeMigration
+=== RUN   TestLegacyModelImageModeMigration/chat_completions
+=== RUN   TestLegacyModelImageModeMigration/responses
+--- PASS: TestLegacyModelImageModeMigration (0.06s)
+    --- PASS: TestLegacyModelImageModeMigration/chat_completions (0.03s)
+    --- PASS: TestLegacyModelImageModeMigration/responses (0.03s)
+=== RUN   TestVisionProbeChecksActualPixels
+=== RUN   TestVisionProbeChecksActualPixels/chat_completions
+=== RUN   TestVisionProbeChecksActualPixels/responses
+--- PASS: TestVisionProbeChecksActualPixels (0.05s)
+    --- PASS: TestVisionProbeChecksActualPixels/chat_completions (0.02s)
+    --- PASS: TestVisionProbeChecksActualPixels/responses (0.03s)
+=== RUN   TestPermissionModes
+--- PASS: TestPermissionModes (0.04s)
+=== RUN   TestQueueLifecycleAndApprovalStatus
+--- PASS: TestQueueLifecycleAndApprovalStatus (0.06s)
+=== RUN   TestInterruptedQueuePaused
+--- PASS: TestInterruptedQueuePaused (0.05s)
+=== RUN   TestWorkspaceTreeAndSnapshot
+--- PASS: TestWorkspaceTreeAndSnapshot (0.00s)
+=== RUN   TestAttachmentValidationAndBudget
+--- PASS: TestAttachmentValidationAndBudget (0.00s)
+=== RUN   TestWorkspaceCreateEditConflict
+--- PASS: TestWorkspaceCreateEditConflict (0.02s)
+=== RUN   TestAttachmentBothProviderProtocols
+=== RUN   TestAttachmentBothProviderProtocols/responses
+=== RUN   TestAttachmentBothProviderProtocols/chat_completions
+--- PASS: TestAttachmentBothProviderProtocols (0.06s)
+    --- PASS: TestAttachmentBothProviderProtocols/responses (0.03s)
+    --- PASS: TestAttachmentBothProviderProtocols/chat_completions (0.02s)
+=== RUN   TestQueuedAttachmentSnapshot
+--- PASS: TestQueuedAttachmentSnapshot (0.04s)
+PASS
+ok  	opencode-studio	1.125s
+ok  	opencode-studio	4.502s
+PASS: Markdown DOM contract, code copy, partial fence, HTML/URL safety
+
+Windows x64 cross compilation successful
+Browser test exit: 1; see docs/browser-0.9.5.log

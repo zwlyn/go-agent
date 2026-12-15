@@ -1,0 +1,5 @@
+=== RUN   Test118BaselineLargeReadWorkload
+    baseline_efficiency_test.go:73: main=8 summary=3 estimated_prompt_total=131560 peak=29168 state=succeeded recovered=true
+--- PASS: Test118BaselineLargeReadWorkload (1.09s)
+PASS
+ok  	opencode-studio	1.130s

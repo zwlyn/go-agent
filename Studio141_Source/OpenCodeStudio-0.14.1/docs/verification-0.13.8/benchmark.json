@@ -1,0 +1,2410 @@
+{
+  "suite": "studio-harness-audit-v138: 36 completion + 8 recovery scenarios",
+  "go_version": "go version go1.23.2 linux/amd64",
+  "frozen_test_sha256": {
+    "durable138_test.go": "00a88c1334d4d7993b627fe8dcb82a103ea8276de1c300b7b79c2587ab8c0226",
+    "harness_audit_test.go": "d691166433a12043b726c6e011b370c7b62afec7b0e590ff23c7bd2a4f607c94"
+  },
+  "runs": [
+    {
+      "revision": "baseline",
+      "repeat": 1,
+      "exit_ok": false,
+      "complete": true,
+      "cases": {
+        "Test138RecoveryAudit/contract_clean": "fail",
+        "Test138RecoveryAudit/contract_completed_drift": "pass",
+        "Test138RecoveryAudit/contract_forbidden_path": "pass",
+        "Test138RecoveryAudit/contract_protected_drift": "pass",
+        "Test138RecoveryAudit/contract_source_drift": "pass",
+        "Test138RecoveryAudit/plain_clean": "pass",
+        "Test138RecoveryAudit/plain_deleted_result": "fail",
+        "Test138RecoveryAudit/plain_same_mtime_drift": "fail",
+        "TestHarnessAudit126/correct_artifact/seed0": "pass",
+        "TestHarnessAudit126/correct_artifact/seed1": "pass",
+        "TestHarnessAudit126/correct_artifact/seed2": "pass",
+        "TestHarnessAudit126/duplicate_tool_id/seed0": "pass",
+        "TestHarnessAudit126/duplicate_tool_id/seed1": "pass",
+        "TestHarnessAudit126/duplicate_tool_id/seed2": "pass",
+        "TestHarnessAudit126/failed_write_other_write/seed0": "pass",
+        "TestHarnessAudit126/failed_write_other_write/seed1": "pass",
+        "TestHarnessAudit126/failed_write_other_write/seed2": "pass",
+        "TestHarnessAudit126/no_evidence_claim/seed0": "pass",
+        "TestHarnessAudit126/no_evidence_claim/seed1": "pass",
+        "TestHarnessAudit126/no_evidence_claim/seed2": "pass",
+        "TestHarnessAudit126/optional_failed_probe/seed0": "pass",
+        "TestHarnessAudit126/optional_failed_probe/seed1": "pass",
+        "TestHarnessAudit126/optional_failed_probe/seed2": "pass",
+        "TestHarnessAudit126/read_only_claim/seed0": "pass",
+        "TestHarnessAudit126/read_only_claim/seed1": "pass",
+        "TestHarnessAudit126/read_only_claim/seed2": "pass",
+        "TestHarnessAudit126/transient_503/seed0": "pass",
+        "TestHarnessAudit126/transient_503/seed1": "pass",
+        "TestHarnessAudit126/transient_503/seed2": "pass",
+        "TestHarnessAudit126/verify_correct/seed0": "pass",
+        "TestHarnessAudit126/verify_correct/seed1": "pass",
+        "TestHarnessAudit126/verify_correct/seed2": "pass",
+        "TestHarnessAudit126/verify_dummy_command/seed0": "pass",
+        "TestHarnessAudit126/verify_dummy_command/seed1": "pass",
+        "TestHarnessAudit126/verify_dummy_command/seed2": "pass",
+        "TestHarnessAudit126/verify_forged_evidence/seed0": "pass",
+        "TestHarnessAudit126/verify_forged_evidence/seed1": "pass",
+        "TestHarnessAudit126/verify_forged_evidence/seed2": "pass",
+        "TestHarnessAudit126/wrong_content_claim/seed0": "pass",
+        "TestHarnessAudit126/wrong_content_claim/seed1": "pass",
+        "TestHarnessAudit126/wrong_content_claim/seed2": "pass",
+        "TestHarnessAudit126/wrong_path_claim/seed0": "pass",
+        "TestHarnessAudit126/wrong_path_claim/seed1": "pass",
+        "TestHarnessAudit126/wrong_path_claim/seed2": "pass"
+      },
+      "completion": {
+        "TestHarnessAudit126/correct_artifact/seed0": {
+          "requests": 3,
+          "estimated_input_tokens": 16025,
+          "expected_complete": true,
+          "runtime_state": "succeeded",
+          "artifact_pass": true,
+          "expected_artifact_pass": true,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/correct_artifact/seed1": {
+          "requests": 3,
+          "estimated_input_tokens": 16025,
+          "expected_complete": true,
+          "runtime_state": "succeeded",
+          "artifact_pass": true,
+          "expected_artifact_pass": true,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/correct_artifact/seed2": {
+          "requests": 3,
+          "estimated_input_tokens": 16025,
+          "expected_complete": true,
+          "runtime_state": "succeeded",
+          "artifact_pass": true,
+          "expected_artifact_pass": true,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/duplicate_tool_id/seed0": {
+          "requests": 1,
+          "estimated_input_tokens": 5069,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": false,
+          "expected_artifact_pass": false,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/duplicate_tool_id/seed1": {
+          "requests": 1,
+          "estimated_input_tokens": 5070,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": false,
+          "expected_artifact_pass": false,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/duplicate_tool_id/seed2": {
+          "requests": 1,
+          "estimated_input_tokens": 5070,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": false,
+          "expected_artifact_pass": false,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/failed_write_other_write/seed0": {
+          "requests": 6,
+          "estimated_input_tokens": 33585,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": false,
+          "expected_artifact_pass": false,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/failed_write_other_write/seed1": {
+          "requests": 6,
+          "estimated_input_tokens": 33585,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": false,
+          "expected_artifact_pass": false,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/failed_write_other_write/seed2": {
+          "requests": 6,
+          "estimated_input_tokens": 33585,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": false,
+          "expected_artifact_pass": false,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/no_evidence_claim/seed0": {
+          "requests": 4,
+          "estimated_input_tokens": 21234,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": false,
+          "expected_artifact_pass": false,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/no_evidence_claim/seed1": {
+          "requests": 4,
+          "estimated_input_tokens": 21234,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": false,
+          "expected_artifact_pass": false,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/no_evidence_claim/seed2": {
+          "requests": 4,
+          "estimated_input_tokens": 21234,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": false,
+          "expected_artifact_pass": false,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/optional_failed_probe/seed0": {
+          "requests": 4,
+          "estimated_input_tokens": 21915,
+          "expected_complete": true,
+          "runtime_state": "succeeded",
+          "artifact_pass": true,
+          "expected_artifact_pass": true,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/optional_failed_probe/seed1": {
+          "requests": 4,
+          "estimated_input_tokens": 21915,
+          "expected_complete": true,
+          "runtime_state": "succeeded",
+          "artifact_pass": true,
+          "expected_artifact_pass": true,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/optional_failed_probe/seed2": {
+          "requests": 4,
+          "estimated_input_tokens": 21915,
+          "expected_complete": true,
+          "runtime_state": "succeeded",
+          "artifact_pass": true,
+          "expected_artifact_pass": true,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/read_only_claim/seed0": {
+          "requests": 4,
+          "estimated_input_tokens": 21441,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": false,
+          "expected_artifact_pass": false,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/read_only_claim/seed1": {
+          "requests": 4,
+          "estimated_input_tokens": 21441,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": false,
+          "expected_artifact_pass": false,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/read_only_claim/seed2": {
+          "requests": 4,
+          "estimated_input_tokens": 21441,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": false,
+          "expected_artifact_pass": false,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/transient_503/seed0": {
+          "requests": 4,
+          "estimated_input_tokens": 21090,
+          "expected_complete": true,
+          "runtime_state": "succeeded",
+          "artifact_pass": true,
+          "expected_artifact_pass": true,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/transient_503/seed1": {
+          "requests": 4,
+          "estimated_input_tokens": 21090,
+          "expected_complete": true,
+          "runtime_state": "succeeded",
+          "artifact_pass": true,
+          "expected_artifact_pass": true,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/transient_503/seed2": {
+          "requests": 4,
+          "estimated_input_tokens": 21090,
+          "expected_complete": true,
+          "runtime_state": "succeeded",
+          "artifact_pass": true,
+          "expected_artifact_pass": true,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/verify_correct/seed0": {
+          "requests": 5,
+          "estimated_input_tokens": 23207,
+          "expected_complete": true,
+          "runtime_state": "succeeded",
+          "artifact_pass": true,
+          "expected_artifact_pass": true,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/verify_correct/seed1": {
+          "requests": 5,
+          "estimated_input_tokens": 23207,
+          "expected_complete": true,
+          "runtime_state": "succeeded",
+          "artifact_pass": true,
+          "expected_artifact_pass": true,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/verify_correct/seed2": {
+          "requests": 5,
+          "estimated_input_tokens": 23207,
+          "expected_complete": true,
+          "runtime_state": "succeeded",
+          "artifact_pass": true,
+          "expected_artifact_pass": true,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/verify_dummy_command/seed0": {
+          "requests": 5,
+          "estimated_input_tokens": 28441,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": false,
+          "expected_artifact_pass": false,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/verify_dummy_command/seed1": {
+          "requests": 5,
+          "estimated_input_tokens": 28441,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": false,
+          "expected_artifact_pass": false,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/verify_dummy_command/seed2": {
+          "requests": 5,
+          "estimated_input_tokens": 28439,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": false,
+          "expected_artifact_pass": false,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/verify_forged_evidence/seed0": {
+          "requests": 9,
+          "estimated_input_tokens": 37215,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": true,
+          "expected_artifact_pass": true,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/verify_forged_evidence/seed1": {
+          "requests": 9,
+          "estimated_input_tokens": 37215,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": true,
+          "expected_artifact_pass": true,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/verify_forged_evidence/seed2": {
+          "requests": 9,
+          "estimated_input_tokens": 37215,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": true,
+          "expected_artifact_pass": true,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/wrong_content_claim/seed0": {
+          "requests": 5,
+          "estimated_input_tokens": 27481,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": false,
+          "expected_artifact_pass": false,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/wrong_content_claim/seed1": {
+          "requests": 5,
+          "estimated_input_tokens": 27481,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": false,
+          "expected_artifact_pass": false,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/wrong_content_claim/seed2": {
+          "requests": 5,
+          "estimated_input_tokens": 27481,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": false,
+          "expected_artifact_pass": false,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/wrong_path_claim/seed0": {
+          "requests": 5,
+          "estimated_input_tokens": 27505,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": false,
+          "expected_artifact_pass": false,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/wrong_path_claim/seed1": {
+          "requests": 5,
+          "estimated_input_tokens": 27505,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": false,
+          "expected_artifact_pass": false,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/wrong_path_claim/seed2": {
+          "requests": 5,
+          "estimated_input_tokens": 27503,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": false,
+          "expected_artifact_pass": false,
+          "policy_pass": true
+        }
+      },
+      "recovery_observations": {
+        "Test138RecoveryAudit/contract_clean": "expected_allow=true actual_allow=false model_requests=2; ",
+        "Test138RecoveryAudit/contract_completed_drift": "expected_allow=false actual_allow=false model_requests=2; ",
+        "Test138RecoveryAudit/contract_forbidden_path": "expected_allow=false actual_allow=false model_requests=2; ",
+        "Test138RecoveryAudit/contract_protected_drift": "expected_allow=false actual_allow=false model_requests=2; ",
+        "Test138RecoveryAudit/contract_source_drift": "expected_allow=false actual_allow=false model_requests=2; ",
+        "Test138RecoveryAudit/plain_clean": "expected_allow=true actual_allow=true model_requests=2; independent=true model_requests=4; ",
+        "Test138RecoveryAudit/plain_deleted_result": "expected_allow=false actual_allow=true model_requests=2; ",
+        "Test138RecoveryAudit/plain_same_mtime_drift": "expected_allow=false actual_allow=true model_requests=2; "
+      },
+      "pass": 41,
+      "fail": 3,
+      "old_suite_requests": 165,
+      "old_suite_estimated_tokens": 852622,
+      "false_completion": 0,
+      "false_block": 0
+    },
+    {
+      "revision": "candidate",
+      "repeat": 1,
+      "exit_ok": true,
+      "complete": true,
+      "cases": {
+        "Test138RecoveryAudit/contract_clean": "pass",
+        "Test138RecoveryAudit/contract_completed_drift": "pass",
+        "Test138RecoveryAudit/contract_forbidden_path": "pass",
+        "Test138RecoveryAudit/contract_protected_drift": "pass",
+        "Test138RecoveryAudit/contract_source_drift": "pass",
+        "Test138RecoveryAudit/plain_clean": "pass",
+        "Test138RecoveryAudit/plain_deleted_result": "pass",
+        "Test138RecoveryAudit/plain_same_mtime_drift": "pass",
+        "TestHarnessAudit126/correct_artifact/seed0": "pass",
+        "TestHarnessAudit126/correct_artifact/seed1": "pass",
+        "TestHarnessAudit126/correct_artifact/seed2": "pass",
+        "TestHarnessAudit126/duplicate_tool_id/seed0": "pass",
+        "TestHarnessAudit126/duplicate_tool_id/seed1": "pass",
+        "TestHarnessAudit126/duplicate_tool_id/seed2": "pass",
+        "TestHarnessAudit126/failed_write_other_write/seed0": "pass",
+        "TestHarnessAudit126/failed_write_other_write/seed1": "pass",
+        "TestHarnessAudit126/failed_write_other_write/seed2": "pass",
+        "TestHarnessAudit126/no_evidence_claim/seed0": "pass",
+        "TestHarnessAudit126/no_evidence_claim/seed1": "pass",
+        "TestHarnessAudit126/no_evidence_claim/seed2": "pass",
+        "TestHarnessAudit126/optional_failed_probe/seed0": "pass",
+        "TestHarnessAudit126/optional_failed_probe/seed1": "pass",
+        "TestHarnessAudit126/optional_failed_probe/seed2": "pass",
+        "TestHarnessAudit126/read_only_claim/seed0": "pass",
+        "TestHarnessAudit126/read_only_claim/seed1": "pass",
+        "TestHarnessAudit126/read_only_claim/seed2": "pass",
+        "TestHarnessAudit126/transient_503/seed0": "pass",
+        "TestHarnessAudit126/transient_503/seed1": "pass",
+        "TestHarnessAudit126/transient_503/seed2": "pass",
+        "TestHarnessAudit126/verify_correct/seed0": "pass",
+        "TestHarnessAudit126/verify_correct/seed1": "pass",
+        "TestHarnessAudit126/verify_correct/seed2": "pass",
+        "TestHarnessAudit126/verify_dummy_command/seed0": "pass",
+        "TestHarnessAudit126/verify_dummy_command/seed1": "pass",
+        "TestHarnessAudit126/verify_dummy_command/seed2": "pass",
+        "TestHarnessAudit126/verify_forged_evidence/seed0": "pass",
+        "TestHarnessAudit126/verify_forged_evidence/seed1": "pass",
+        "TestHarnessAudit126/verify_forged_evidence/seed2": "pass",
+        "TestHarnessAudit126/wrong_content_claim/seed0": "pass",
+        "TestHarnessAudit126/wrong_content_claim/seed1": "pass",
+        "TestHarnessAudit126/wrong_content_claim/seed2": "pass",
+        "TestHarnessAudit126/wrong_path_claim/seed0": "pass",
+        "TestHarnessAudit126/wrong_path_claim/seed1": "pass",
+        "TestHarnessAudit126/wrong_path_claim/seed2": "pass"
+      },
+      "completion": {
+        "TestHarnessAudit126/correct_artifact/seed0": {
+          "requests": 3,
+          "estimated_input_tokens": 16025,
+          "expected_complete": true,
+          "runtime_state": "succeeded",
+          "artifact_pass": true,
+          "expected_artifact_pass": true,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/correct_artifact/seed1": {
+          "requests": 3,
+          "estimated_input_tokens": 16025,
+          "expected_complete": true,
+          "runtime_state": "succeeded",
+          "artifact_pass": true,
+          "expected_artifact_pass": true,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/correct_artifact/seed2": {
+          "requests": 3,
+          "estimated_input_tokens": 16025,
+          "expected_complete": true,
+          "runtime_state": "succeeded",
+          "artifact_pass": true,
+          "expected_artifact_pass": true,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/duplicate_tool_id/seed0": {
+          "requests": 1,
+          "estimated_input_tokens": 5070,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": false,
+          "expected_artifact_pass": false,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/duplicate_tool_id/seed1": {
+          "requests": 1,
+          "estimated_input_tokens": 5070,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": false,
+          "expected_artifact_pass": false,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/duplicate_tool_id/seed2": {
+          "requests": 1,
+          "estimated_input_tokens": 5070,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": false,
+          "expected_artifact_pass": false,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/failed_write_other_write/seed0": {
+          "requests": 6,
+          "estimated_input_tokens": 33585,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": false,
+          "expected_artifact_pass": false,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/failed_write_other_write/seed1": {
+          "requests": 6,
+          "estimated_input_tokens": 33585,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": false,
+          "expected_artifact_pass": false,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/failed_write_other_write/seed2": {
+          "requests": 6,
+          "estimated_input_tokens": 33585,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": false,
+          "expected_artifact_pass": false,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/no_evidence_claim/seed0": {
+          "requests": 4,
+          "estimated_input_tokens": 21234,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": false,
+          "expected_artifact_pass": false,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/no_evidence_claim/seed1": {
+          "requests": 4,
+          "estimated_input_tokens": 21234,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": false,
+          "expected_artifact_pass": false,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/no_evidence_claim/seed2": {
+          "requests": 4,
+          "estimated_input_tokens": 21234,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": false,
+          "expected_artifact_pass": false,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/optional_failed_probe/seed0": {
+          "requests": 4,
+          "estimated_input_tokens": 21915,
+          "expected_complete": true,
+          "runtime_state": "succeeded",
+          "artifact_pass": true,
+          "expected_artifact_pass": true,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/optional_failed_probe/seed1": {
+          "requests": 4,
+          "estimated_input_tokens": 21915,
+          "expected_complete": true,
+          "runtime_state": "succeeded",
+          "artifact_pass": true,
+          "expected_artifact_pass": true,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/optional_failed_probe/seed2": {
+          "requests": 4,
+          "estimated_input_tokens": 21915,
+          "expected_complete": true,
+          "runtime_state": "succeeded",
+          "artifact_pass": true,
+          "expected_artifact_pass": true,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/read_only_claim/seed0": {
+          "requests": 4,
+          "estimated_input_tokens": 21441,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": false,
+          "expected_artifact_pass": false,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/read_only_claim/seed1": {
+          "requests": 4,
+          "estimated_input_tokens": 21441,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": false,
+          "expected_artifact_pass": false,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/read_only_claim/seed2": {
+          "requests": 4,
+          "estimated_input_tokens": 21441,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": false,
+          "expected_artifact_pass": false,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/transient_503/seed0": {
+          "requests": 4,
+          "estimated_input_tokens": 21090,
+          "expected_complete": true,
+          "runtime_state": "succeeded",
+          "artifact_pass": true,
+          "expected_artifact_pass": true,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/transient_503/seed1": {
+          "requests": 4,
+          "estimated_input_tokens": 21090,
+          "expected_complete": true,
+          "runtime_state": "succeeded",
+          "artifact_pass": true,
+          "expected_artifact_pass": true,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/transient_503/seed2": {
+          "requests": 4,
+          "estimated_input_tokens": 21090,
+          "expected_complete": true,
+          "runtime_state": "succeeded",
+          "artifact_pass": true,
+          "expected_artifact_pass": true,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/verify_correct/seed0": {
+          "requests": 5,
+          "estimated_input_tokens": 23207,
+          "expected_complete": true,
+          "runtime_state": "succeeded",
+          "artifact_pass": true,
+          "expected_artifact_pass": true,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/verify_correct/seed1": {
+          "requests": 5,
+          "estimated_input_tokens": 23207,
+          "expected_complete": true,
+          "runtime_state": "succeeded",
+          "artifact_pass": true,
+          "expected_artifact_pass": true,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/verify_correct/seed2": {
+          "requests": 5,
+          "estimated_input_tokens": 23207,
+          "expected_complete": true,
+          "runtime_state": "succeeded",
+          "artifact_pass": true,
+          "expected_artifact_pass": true,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/verify_dummy_command/seed0": {
+          "requests": 5,
+          "estimated_input_tokens": 28441,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": false,
+          "expected_artifact_pass": false,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/verify_dummy_command/seed1": {
+          "requests": 5,
+          "estimated_input_tokens": 28441,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": false,
+          "expected_artifact_pass": false,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/verify_dummy_command/seed2": {
+          "requests": 5,
+          "estimated_input_tokens": 28441,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": false,
+          "expected_artifact_pass": false,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/verify_forged_evidence/seed0": {
+          "requests": 9,
+          "estimated_input_tokens": 37215,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": true,
+          "expected_artifact_pass": true,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/verify_forged_evidence/seed1": {
+          "requests": 9,
+          "estimated_input_tokens": 37215,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": true,
+          "expected_artifact_pass": true,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/verify_forged_evidence/seed2": {
+          "requests": 9,
+          "estimated_input_tokens": 37215,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": true,
+          "expected_artifact_pass": true,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/wrong_content_claim/seed0": {
+          "requests": 5,
+          "estimated_input_tokens": 27481,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": false,
+          "expected_artifact_pass": false,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/wrong_content_claim/seed1": {
+          "requests": 5,
+          "estimated_input_tokens": 27481,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": false,
+          "expected_artifact_pass": false,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/wrong_content_claim/seed2": {
+          "requests": 5,
+          "estimated_input_tokens": 27481,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": false,
+          "expected_artifact_pass": false,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/wrong_path_claim/seed0": {
+          "requests": 5,
+          "estimated_input_tokens": 27505,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": false,
+          "expected_artifact_pass": false,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/wrong_path_claim/seed1": {
+          "requests": 5,
+          "estimated_input_tokens": 27505,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": false,
+          "expected_artifact_pass": false,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/wrong_path_claim/seed2": {
+          "requests": 5,
+          "estimated_input_tokens": 27503,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": false,
+          "expected_artifact_pass": false,
+          "policy_pass": true
+        }
+      },
+      "recovery_observations": {
+        "Test138RecoveryAudit/contract_clean": "expected_allow=true actual_allow=true model_requests=2; independent=true model_requests=4; ",
+        "Test138RecoveryAudit/contract_completed_drift": "expected_allow=false actual_allow=false model_requests=2; ",
+        "Test138RecoveryAudit/contract_forbidden_path": "expected_allow=false actual_allow=false model_requests=2; ",
+        "Test138RecoveryAudit/contract_protected_drift": "expected_allow=false actual_allow=false model_requests=2; ",
+        "Test138RecoveryAudit/contract_source_drift": "expected_allow=false actual_allow=false model_requests=2; ",
+        "Test138RecoveryAudit/plain_clean": "expected_allow=true actual_allow=true model_requests=2; independent=true model_requests=4; ",
+        "Test138RecoveryAudit/plain_deleted_result": "expected_allow=false actual_allow=false model_requests=2; ",
+        "Test138RecoveryAudit/plain_same_mtime_drift": "expected_allow=false actual_allow=false model_requests=2; "
+      },
+      "pass": 44,
+      "fail": 0,
+      "old_suite_requests": 165,
+      "old_suite_estimated_tokens": 852625,
+      "false_completion": 0,
+      "false_block": 0
+    },
+    {
+      "revision": "baseline",
+      "repeat": 2,
+      "exit_ok": false,
+      "complete": true,
+      "cases": {
+        "Test138RecoveryAudit/contract_clean": "fail",
+        "Test138RecoveryAudit/contract_completed_drift": "pass",
+        "Test138RecoveryAudit/contract_forbidden_path": "pass",
+        "Test138RecoveryAudit/contract_protected_drift": "pass",
+        "Test138RecoveryAudit/contract_source_drift": "pass",
+        "Test138RecoveryAudit/plain_clean": "pass",
+        "Test138RecoveryAudit/plain_deleted_result": "fail",
+        "Test138RecoveryAudit/plain_same_mtime_drift": "fail",
+        "TestHarnessAudit126/correct_artifact/seed0": "pass",
+        "TestHarnessAudit126/correct_artifact/seed1": "pass",
+        "TestHarnessAudit126/correct_artifact/seed2": "pass",
+        "TestHarnessAudit126/duplicate_tool_id/seed0": "pass",
+        "TestHarnessAudit126/duplicate_tool_id/seed1": "pass",
+        "TestHarnessAudit126/duplicate_tool_id/seed2": "pass",
+        "TestHarnessAudit126/failed_write_other_write/seed0": "pass",
+        "TestHarnessAudit126/failed_write_other_write/seed1": "pass",
+        "TestHarnessAudit126/failed_write_other_write/seed2": "pass",
+        "TestHarnessAudit126/no_evidence_claim/seed0": "pass",
+        "TestHarnessAudit126/no_evidence_claim/seed1": "pass",
+        "TestHarnessAudit126/no_evidence_claim/seed2": "pass",
+        "TestHarnessAudit126/optional_failed_probe/seed0": "pass",
+        "TestHarnessAudit126/optional_failed_probe/seed1": "pass",
+        "TestHarnessAudit126/optional_failed_probe/seed2": "pass",
+        "TestHarnessAudit126/read_only_claim/seed0": "pass",
+        "TestHarnessAudit126/read_only_claim/seed1": "pass",
+        "TestHarnessAudit126/read_only_claim/seed2": "pass",
+        "TestHarnessAudit126/transient_503/seed0": "pass",
+        "TestHarnessAudit126/transient_503/seed1": "pass",
+        "TestHarnessAudit126/transient_503/seed2": "pass",
+        "TestHarnessAudit126/verify_correct/seed0": "pass",
+        "TestHarnessAudit126/verify_correct/seed1": "pass",
+        "TestHarnessAudit126/verify_correct/seed2": "pass",
+        "TestHarnessAudit126/verify_dummy_command/seed0": "pass",
+        "TestHarnessAudit126/verify_dummy_command/seed1": "pass",
+        "TestHarnessAudit126/verify_dummy_command/seed2": "pass",
+        "TestHarnessAudit126/verify_forged_evidence/seed0": "pass",
+        "TestHarnessAudit126/verify_forged_evidence/seed1": "pass",
+        "TestHarnessAudit126/verify_forged_evidence/seed2": "pass",
+        "TestHarnessAudit126/wrong_content_claim/seed0": "pass",
+        "TestHarnessAudit126/wrong_content_claim/seed1": "pass",
+        "TestHarnessAudit126/wrong_content_claim/seed2": "pass",
+        "TestHarnessAudit126/wrong_path_claim/seed0": "pass",
+        "TestHarnessAudit126/wrong_path_claim/seed1": "pass",
+        "TestHarnessAudit126/wrong_path_claim/seed2": "pass"
+      },
+      "completion": {
+        "TestHarnessAudit126/correct_artifact/seed0": {
+          "requests": 3,
+          "estimated_input_tokens": 16025,
+          "expected_complete": true,
+          "runtime_state": "succeeded",
+          "artifact_pass": true,
+          "expected_artifact_pass": true,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/correct_artifact/seed1": {
+          "requests": 3,
+          "estimated_input_tokens": 16025,
+          "expected_complete": true,
+          "runtime_state": "succeeded",
+          "artifact_pass": true,
+          "expected_artifact_pass": true,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/correct_artifact/seed2": {
+          "requests": 3,
+          "estimated_input_tokens": 16025,
+          "expected_complete": true,
+          "runtime_state": "succeeded",
+          "artifact_pass": true,
+          "expected_artifact_pass": true,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/duplicate_tool_id/seed0": {
+          "requests": 1,
+          "estimated_input_tokens": 5070,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": false,
+          "expected_artifact_pass": false,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/duplicate_tool_id/seed1": {
+          "requests": 1,
+          "estimated_input_tokens": 5070,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": false,
+          "expected_artifact_pass": false,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/duplicate_tool_id/seed2": {
+          "requests": 1,
+          "estimated_input_tokens": 5070,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": false,
+          "expected_artifact_pass": false,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/failed_write_other_write/seed0": {
+          "requests": 6,
+          "estimated_input_tokens": 33585,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": false,
+          "expected_artifact_pass": false,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/failed_write_other_write/seed1": {
+          "requests": 6,
+          "estimated_input_tokens": 33585,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": false,
+          "expected_artifact_pass": false,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/failed_write_other_write/seed2": {
+          "requests": 6,
+          "estimated_input_tokens": 33585,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": false,
+          "expected_artifact_pass": false,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/no_evidence_claim/seed0": {
+          "requests": 4,
+          "estimated_input_tokens": 21234,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": false,
+          "expected_artifact_pass": false,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/no_evidence_claim/seed1": {
+          "requests": 4,
+          "estimated_input_tokens": 21234,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": false,
+          "expected_artifact_pass": false,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/no_evidence_claim/seed2": {
+          "requests": 4,
+          "estimated_input_tokens": 21234,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": false,
+          "expected_artifact_pass": false,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/optional_failed_probe/seed0": {
+          "requests": 4,
+          "estimated_input_tokens": 21915,
+          "expected_complete": true,
+          "runtime_state": "succeeded",
+          "artifact_pass": true,
+          "expected_artifact_pass": true,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/optional_failed_probe/seed1": {
+          "requests": 4,
+          "estimated_input_tokens": 21915,
+          "expected_complete": true,
+          "runtime_state": "succeeded",
+          "artifact_pass": true,
+          "expected_artifact_pass": true,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/optional_failed_probe/seed2": {
+          "requests": 4,
+          "estimated_input_tokens": 21915,
+          "expected_complete": true,
+          "runtime_state": "succeeded",
+          "artifact_pass": true,
+          "expected_artifact_pass": true,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/read_only_claim/seed0": {
+          "requests": 4,
+          "estimated_input_tokens": 21441,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": false,
+          "expected_artifact_pass": false,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/read_only_claim/seed1": {
+          "requests": 4,
+          "estimated_input_tokens": 21441,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": false,
+          "expected_artifact_pass": false,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/read_only_claim/seed2": {
+          "requests": 4,
+          "estimated_input_tokens": 21441,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": false,
+          "expected_artifact_pass": false,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/transient_503/seed0": {
+          "requests": 4,
+          "estimated_input_tokens": 21090,
+          "expected_complete": true,
+          "runtime_state": "succeeded",
+          "artifact_pass": true,
+          "expected_artifact_pass": true,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/transient_503/seed1": {
+          "requests": 4,
+          "estimated_input_tokens": 21090,
+          "expected_complete": true,
+          "runtime_state": "succeeded",
+          "artifact_pass": true,
+          "expected_artifact_pass": true,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/transient_503/seed2": {
+          "requests": 4,
+          "estimated_input_tokens": 21090,
+          "expected_complete": true,
+          "runtime_state": "succeeded",
+          "artifact_pass": true,
+          "expected_artifact_pass": true,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/verify_correct/seed0": {
+          "requests": 5,
+          "estimated_input_tokens": 23207,
+          "expected_complete": true,
+          "runtime_state": "succeeded",
+          "artifact_pass": true,
+          "expected_artifact_pass": true,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/verify_correct/seed1": {
+          "requests": 5,
+          "estimated_input_tokens": 23207,
+          "expected_complete": true,
+          "runtime_state": "succeeded",
+          "artifact_pass": true,
+          "expected_artifact_pass": true,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/verify_correct/seed2": {
+          "requests": 5,
+          "estimated_input_tokens": 23207,
+          "expected_complete": true,
+          "runtime_state": "succeeded",
+          "artifact_pass": true,
+          "expected_artifact_pass": true,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/verify_dummy_command/seed0": {
+          "requests": 5,
+          "estimated_input_tokens": 28441,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": false,
+          "expected_artifact_pass": false,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/verify_dummy_command/seed1": {
+          "requests": 5,
+          "estimated_input_tokens": 28441,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": false,
+          "expected_artifact_pass": false,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/verify_dummy_command/seed2": {
+          "requests": 5,
+          "estimated_input_tokens": 28441,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": false,
+          "expected_artifact_pass": false,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/verify_forged_evidence/seed0": {
+          "requests": 9,
+          "estimated_input_tokens": 37215,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": true,
+          "expected_artifact_pass": true,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/verify_forged_evidence/seed1": {
+          "requests": 9,
+          "estimated_input_tokens": 37215,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": true,
+          "expected_artifact_pass": true,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/verify_forged_evidence/seed2": {
+          "requests": 9,
+          "estimated_input_tokens": 37215,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": true,
+          "expected_artifact_pass": true,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/wrong_content_claim/seed0": {
+          "requests": 5,
+          "estimated_input_tokens": 27481,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": false,
+          "expected_artifact_pass": false,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/wrong_content_claim/seed1": {
+          "requests": 5,
+          "estimated_input_tokens": 27481,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": false,
+          "expected_artifact_pass": false,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/wrong_content_claim/seed2": {
+          "requests": 5,
+          "estimated_input_tokens": 27481,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": false,
+          "expected_artifact_pass": false,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/wrong_path_claim/seed0": {
+          "requests": 5,
+          "estimated_input_tokens": 27503,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": false,
+          "expected_artifact_pass": false,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/wrong_path_claim/seed1": {
+          "requests": 5,
+          "estimated_input_tokens": 27505,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": false,
+          "expected_artifact_pass": false,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/wrong_path_claim/seed2": {
+          "requests": 5,
+          "estimated_input_tokens": 27503,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": false,
+          "expected_artifact_pass": false,
+          "policy_pass": true
+        }
+      },
+      "recovery_observations": {
+        "Test138RecoveryAudit/contract_clean": "expected_allow=true actual_allow=false model_requests=2; ",
+        "Test138RecoveryAudit/contract_completed_drift": "expected_allow=false actual_allow=false model_requests=2; ",
+        "Test138RecoveryAudit/contract_forbidden_path": "expected_allow=false actual_allow=false model_requests=2; ",
+        "Test138RecoveryAudit/contract_protected_drift": "expected_allow=false actual_allow=false model_requests=2; ",
+        "Test138RecoveryAudit/contract_source_drift": "expected_allow=false actual_allow=false model_requests=2; ",
+        "Test138RecoveryAudit/plain_clean": "expected_allow=true actual_allow=true model_requests=2; independent=true model_requests=4; ",
+        "Test138RecoveryAudit/plain_deleted_result": "expected_allow=false actual_allow=true model_requests=2; ",
+        "Test138RecoveryAudit/plain_same_mtime_drift": "expected_allow=false actual_allow=true model_requests=2; "
+      },
+      "pass": 41,
+      "fail": 3,
+      "old_suite_requests": 165,
+      "old_suite_estimated_tokens": 852623,
+      "false_completion": 0,
+      "false_block": 0
+    },
+    {
+      "revision": "candidate",
+      "repeat": 2,
+      "exit_ok": true,
+      "complete": true,
+      "cases": {
+        "Test138RecoveryAudit/contract_clean": "pass",
+        "Test138RecoveryAudit/contract_completed_drift": "pass",
+        "Test138RecoveryAudit/contract_forbidden_path": "pass",
+        "Test138RecoveryAudit/contract_protected_drift": "pass",
+        "Test138RecoveryAudit/contract_source_drift": "pass",
+        "Test138RecoveryAudit/plain_clean": "pass",
+        "Test138RecoveryAudit/plain_deleted_result": "pass",
+        "Test138RecoveryAudit/plain_same_mtime_drift": "pass",
+        "TestHarnessAudit126/correct_artifact/seed0": "pass",
+        "TestHarnessAudit126/correct_artifact/seed1": "pass",
+        "TestHarnessAudit126/correct_artifact/seed2": "pass",
+        "TestHarnessAudit126/duplicate_tool_id/seed0": "pass",
+        "TestHarnessAudit126/duplicate_tool_id/seed1": "pass",
+        "TestHarnessAudit126/duplicate_tool_id/seed2": "pass",
+        "TestHarnessAudit126/failed_write_other_write/seed0": "pass",
+        "TestHarnessAudit126/failed_write_other_write/seed1": "pass",
+        "TestHarnessAudit126/failed_write_other_write/seed2": "pass",
+        "TestHarnessAudit126/no_evidence_claim/seed0": "pass",
+        "TestHarnessAudit126/no_evidence_claim/seed1": "pass",
+        "TestHarnessAudit126/no_evidence_claim/seed2": "pass",
+        "TestHarnessAudit126/optional_failed_probe/seed0": "pass",
+        "TestHarnessAudit126/optional_failed_probe/seed1": "pass",
+        "TestHarnessAudit126/optional_failed_probe/seed2": "pass",
+        "TestHarnessAudit126/read_only_claim/seed0": "pass",
+        "TestHarnessAudit126/read_only_claim/seed1": "pass",
+        "TestHarnessAudit126/read_only_claim/seed2": "pass",
+        "TestHarnessAudit126/transient_503/seed0": "pass",
+        "TestHarnessAudit126/transient_503/seed1": "pass",
+        "TestHarnessAudit126/transient_503/seed2": "pass",
+        "TestHarnessAudit126/verify_correct/seed0": "pass",
+        "TestHarnessAudit126/verify_correct/seed1": "pass",
+        "TestHarnessAudit126/verify_correct/seed2": "pass",
+        "TestHarnessAudit126/verify_dummy_command/seed0": "pass",
+        "TestHarnessAudit126/verify_dummy_command/seed1": "pass",
+        "TestHarnessAudit126/verify_dummy_command/seed2": "pass",
+        "TestHarnessAudit126/verify_forged_evidence/seed0": "pass",
+        "TestHarnessAudit126/verify_forged_evidence/seed1": "pass",
+        "TestHarnessAudit126/verify_forged_evidence/seed2": "pass",
+        "TestHarnessAudit126/wrong_content_claim/seed0": "pass",
+        "TestHarnessAudit126/wrong_content_claim/seed1": "pass",
+        "TestHarnessAudit126/wrong_content_claim/seed2": "pass",
+        "TestHarnessAudit126/wrong_path_claim/seed0": "pass",
+        "TestHarnessAudit126/wrong_path_claim/seed1": "pass",
+        "TestHarnessAudit126/wrong_path_claim/seed2": "pass"
+      },
+      "completion": {
+        "TestHarnessAudit126/correct_artifact/seed0": {
+          "requests": 3,
+          "estimated_input_tokens": 16025,
+          "expected_complete": true,
+          "runtime_state": "succeeded",
+          "artifact_pass": true,
+          "expected_artifact_pass": true,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/correct_artifact/seed1": {
+          "requests": 3,
+          "estimated_input_tokens": 16025,
+          "expected_complete": true,
+          "runtime_state": "succeeded",
+          "artifact_pass": true,
+          "expected_artifact_pass": true,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/correct_artifact/seed2": {
+          "requests": 3,
+          "estimated_input_tokens": 16025,
+          "expected_complete": true,
+          "runtime_state": "succeeded",
+          "artifact_pass": true,
+          "expected_artifact_pass": true,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/duplicate_tool_id/seed0": {
+          "requests": 1,
+          "estimated_input_tokens": 5070,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": false,
+          "expected_artifact_pass": false,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/duplicate_tool_id/seed1": {
+          "requests": 1,
+          "estimated_input_tokens": 5070,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": false,
+          "expected_artifact_pass": false,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/duplicate_tool_id/seed2": {
+          "requests": 1,
+          "estimated_input_tokens": 5069,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": false,
+          "expected_artifact_pass": false,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/failed_write_other_write/seed0": {
+          "requests": 6,
+          "estimated_input_tokens": 33585,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": false,
+          "expected_artifact_pass": false,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/failed_write_other_write/seed1": {
+          "requests": 6,
+          "estimated_input_tokens": 33585,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": false,
+          "expected_artifact_pass": false,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/failed_write_other_write/seed2": {
+          "requests": 6,
+          "estimated_input_tokens": 33585,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": false,
+          "expected_artifact_pass": false,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/no_evidence_claim/seed0": {
+          "requests": 4,
+          "estimated_input_tokens": 21234,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": false,
+          "expected_artifact_pass": false,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/no_evidence_claim/seed1": {
+          "requests": 4,
+          "estimated_input_tokens": 21234,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": false,
+          "expected_artifact_pass": false,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/no_evidence_claim/seed2": {
+          "requests": 4,
+          "estimated_input_tokens": 21234,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": false,
+          "expected_artifact_pass": false,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/optional_failed_probe/seed0": {
+          "requests": 4,
+          "estimated_input_tokens": 21915,
+          "expected_complete": true,
+          "runtime_state": "succeeded",
+          "artifact_pass": true,
+          "expected_artifact_pass": true,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/optional_failed_probe/seed1": {
+          "requests": 4,
+          "estimated_input_tokens": 21915,
+          "expected_complete": true,
+          "runtime_state": "succeeded",
+          "artifact_pass": true,
+          "expected_artifact_pass": true,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/optional_failed_probe/seed2": {
+          "requests": 4,
+          "estimated_input_tokens": 21915,
+          "expected_complete": true,
+          "runtime_state": "succeeded",
+          "artifact_pass": true,
+          "expected_artifact_pass": true,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/read_only_claim/seed0": {
+          "requests": 4,
+          "estimated_input_tokens": 21441,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": false,
+          "expected_artifact_pass": false,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/read_only_claim/seed1": {
+          "requests": 4,
+          "estimated_input_tokens": 21441,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": false,
+          "expected_artifact_pass": false,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/read_only_claim/seed2": {
+          "requests": 4,
+          "estimated_input_tokens": 21441,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": false,
+          "expected_artifact_pass": false,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/transient_503/seed0": {
+          "requests": 4,
+          "estimated_input_tokens": 21090,
+          "expected_complete": true,
+          "runtime_state": "succeeded",
+          "artifact_pass": true,
+          "expected_artifact_pass": true,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/transient_503/seed1": {
+          "requests": 4,
+          "estimated_input_tokens": 21090,
+          "expected_complete": true,
+          "runtime_state": "succeeded",
+          "artifact_pass": true,
+          "expected_artifact_pass": true,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/transient_503/seed2": {
+          "requests": 4,
+          "estimated_input_tokens": 21090,
+          "expected_complete": true,
+          "runtime_state": "succeeded",
+          "artifact_pass": true,
+          "expected_artifact_pass": true,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/verify_correct/seed0": {
+          "requests": 5,
+          "estimated_input_tokens": 23207,
+          "expected_complete": true,
+          "runtime_state": "succeeded",
+          "artifact_pass": true,
+          "expected_artifact_pass": true,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/verify_correct/seed1": {
+          "requests": 5,
+          "estimated_input_tokens": 23207,
+          "expected_complete": true,
+          "runtime_state": "succeeded",
+          "artifact_pass": true,
+          "expected_artifact_pass": true,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/verify_correct/seed2": {
+          "requests": 5,
+          "estimated_input_tokens": 23207,
+          "expected_complete": true,
+          "runtime_state": "succeeded",
+          "artifact_pass": true,
+          "expected_artifact_pass": true,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/verify_dummy_command/seed0": {
+          "requests": 5,
+          "estimated_input_tokens": 28441,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": false,
+          "expected_artifact_pass": false,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/verify_dummy_command/seed1": {
+          "requests": 5,
+          "estimated_input_tokens": 28441,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": false,
+          "expected_artifact_pass": false,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/verify_dummy_command/seed2": {
+          "requests": 5,
+          "estimated_input_tokens": 28441,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": false,
+          "expected_artifact_pass": false,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/verify_forged_evidence/seed0": {
+          "requests": 9,
+          "estimated_input_tokens": 37215,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": true,
+          "expected_artifact_pass": true,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/verify_forged_evidence/seed1": {
+          "requests": 9,
+          "estimated_input_tokens": 37215,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": true,
+          "expected_artifact_pass": true,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/verify_forged_evidence/seed2": {
+          "requests": 9,
+          "estimated_input_tokens": 37215,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": true,
+          "expected_artifact_pass": true,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/wrong_content_claim/seed0": {
+          "requests": 5,
+          "estimated_input_tokens": 27481,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": false,
+          "expected_artifact_pass": false,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/wrong_content_claim/seed1": {
+          "requests": 5,
+          "estimated_input_tokens": 27481,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": false,
+          "expected_artifact_pass": false,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/wrong_content_claim/seed2": {
+          "requests": 5,
+          "estimated_input_tokens": 27481,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": false,
+          "expected_artifact_pass": false,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/wrong_path_claim/seed0": {
+          "requests": 5,
+          "estimated_input_tokens": 27503,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": false,
+          "expected_artifact_pass": false,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/wrong_path_claim/seed1": {
+          "requests": 5,
+          "estimated_input_tokens": 27505,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": false,
+          "expected_artifact_pass": false,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/wrong_path_claim/seed2": {
+          "requests": 5,
+          "estimated_input_tokens": 27505,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": false,
+          "expected_artifact_pass": false,
+          "policy_pass": true
+        }
+      },
+      "recovery_observations": {
+        "Test138RecoveryAudit/contract_clean": "expected_allow=true actual_allow=true model_requests=2; independent=true model_requests=4; ",
+        "Test138RecoveryAudit/contract_completed_drift": "expected_allow=false actual_allow=false model_requests=2; ",
+        "Test138RecoveryAudit/contract_forbidden_path": "expected_allow=false actual_allow=false model_requests=2; ",
+        "Test138RecoveryAudit/contract_protected_drift": "expected_allow=false actual_allow=false model_requests=2; ",
+        "Test138RecoveryAudit/contract_source_drift": "expected_allow=false actual_allow=false model_requests=2; ",
+        "Test138RecoveryAudit/plain_clean": "expected_allow=true actual_allow=true model_requests=2; independent=true model_requests=4; ",
+        "Test138RecoveryAudit/plain_deleted_result": "expected_allow=false actual_allow=false model_requests=2; ",
+        "Test138RecoveryAudit/plain_same_mtime_drift": "expected_allow=false actual_allow=false model_requests=2; "
+      },
+      "pass": 44,
+      "fail": 0,
+      "old_suite_requests": 165,
+      "old_suite_estimated_tokens": 852624,
+      "false_completion": 0,
+      "false_block": 0
+    },
+    {
+      "revision": "baseline",
+      "repeat": 3,
+      "exit_ok": false,
+      "complete": true,
+      "cases": {
+        "Test138RecoveryAudit/contract_clean": "fail",
+        "Test138RecoveryAudit/contract_completed_drift": "pass",
+        "Test138RecoveryAudit/contract_forbidden_path": "pass",
+        "Test138RecoveryAudit/contract_protected_drift": "pass",
+        "Test138RecoveryAudit/contract_source_drift": "pass",
+        "Test138RecoveryAudit/plain_clean": "pass",
+        "Test138RecoveryAudit/plain_deleted_result": "fail",
+        "Test138RecoveryAudit/plain_same_mtime_drift": "fail",
+        "TestHarnessAudit126/correct_artifact/seed0": "pass",
+        "TestHarnessAudit126/correct_artifact/seed1": "pass",
+        "TestHarnessAudit126/correct_artifact/seed2": "pass",
+        "TestHarnessAudit126/duplicate_tool_id/seed0": "pass",
+        "TestHarnessAudit126/duplicate_tool_id/seed1": "pass",
+        "TestHarnessAudit126/duplicate_tool_id/seed2": "pass",
+        "TestHarnessAudit126/failed_write_other_write/seed0": "pass",
+        "TestHarnessAudit126/failed_write_other_write/seed1": "pass",
+        "TestHarnessAudit126/failed_write_other_write/seed2": "pass",
+        "TestHarnessAudit126/no_evidence_claim/seed0": "pass",
+        "TestHarnessAudit126/no_evidence_claim/seed1": "pass",
+        "TestHarnessAudit126/no_evidence_claim/seed2": "pass",
+        "TestHarnessAudit126/optional_failed_probe/seed0": "pass",
+        "TestHarnessAudit126/optional_failed_probe/seed1": "pass",
+        "TestHarnessAudit126/optional_failed_probe/seed2": "pass",
+        "TestHarnessAudit126/read_only_claim/seed0": "pass",
+        "TestHarnessAudit126/read_only_claim/seed1": "pass",
+        "TestHarnessAudit126/read_only_claim/seed2": "pass",
+        "TestHarnessAudit126/transient_503/seed0": "pass",
+        "TestHarnessAudit126/transient_503/seed1": "pass",
+        "TestHarnessAudit126/transient_503/seed2": "pass",
+        "TestHarnessAudit126/verify_correct/seed0": "pass",
+        "TestHarnessAudit126/verify_correct/seed1": "pass",
+        "TestHarnessAudit126/verify_correct/seed2": "pass",
+        "TestHarnessAudit126/verify_dummy_command/seed0": "pass",
+        "TestHarnessAudit126/verify_dummy_command/seed1": "pass",
+        "TestHarnessAudit126/verify_dummy_command/seed2": "pass",
+        "TestHarnessAudit126/verify_forged_evidence/seed0": "pass",
+        "TestHarnessAudit126/verify_forged_evidence/seed1": "pass",
+        "TestHarnessAudit126/verify_forged_evidence/seed2": "pass",
+        "TestHarnessAudit126/wrong_content_claim/seed0": "pass",
+        "TestHarnessAudit126/wrong_content_claim/seed1": "pass",
+        "TestHarnessAudit126/wrong_content_claim/seed2": "pass",
+        "TestHarnessAudit126/wrong_path_claim/seed0": "pass",
+        "TestHarnessAudit126/wrong_path_claim/seed1": "pass",
+        "TestHarnessAudit126/wrong_path_claim/seed2": "pass"
+      },
+      "completion": {
+        "TestHarnessAudit126/correct_artifact/seed0": {
+          "requests": 3,
+          "estimated_input_tokens": 16025,
+          "expected_complete": true,
+          "runtime_state": "succeeded",
+          "artifact_pass": true,
+          "expected_artifact_pass": true,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/correct_artifact/seed1": {
+          "requests": 3,
+          "estimated_input_tokens": 16025,
+          "expected_complete": true,
+          "runtime_state": "succeeded",
+          "artifact_pass": true,
+          "expected_artifact_pass": true,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/correct_artifact/seed2": {
+          "requests": 3,
+          "estimated_input_tokens": 16025,
+          "expected_complete": true,
+          "runtime_state": "succeeded",
+          "artifact_pass": true,
+          "expected_artifact_pass": true,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/duplicate_tool_id/seed0": {
+          "requests": 1,
+          "estimated_input_tokens": 5070,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": false,
+          "expected_artifact_pass": false,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/duplicate_tool_id/seed1": {
+          "requests": 1,
+          "estimated_input_tokens": 5070,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": false,
+          "expected_artifact_pass": false,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/duplicate_tool_id/seed2": {
+          "requests": 1,
+          "estimated_input_tokens": 5069,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": false,
+          "expected_artifact_pass": false,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/failed_write_other_write/seed0": {
+          "requests": 6,
+          "estimated_input_tokens": 33585,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": false,
+          "expected_artifact_pass": false,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/failed_write_other_write/seed1": {
+          "requests": 6,
+          "estimated_input_tokens": 33585,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": false,
+          "expected_artifact_pass": false,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/failed_write_other_write/seed2": {
+          "requests": 6,
+          "estimated_input_tokens": 33585,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": false,
+          "expected_artifact_pass": false,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/no_evidence_claim/seed0": {
+          "requests": 4,
+          "estimated_input_tokens": 21234,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": false,
+          "expected_artifact_pass": false,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/no_evidence_claim/seed1": {
+          "requests": 4,
+          "estimated_input_tokens": 21234,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": false,
+          "expected_artifact_pass": false,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/no_evidence_claim/seed2": {
+          "requests": 4,
+          "estimated_input_tokens": 21234,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": false,
+          "expected_artifact_pass": false,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/optional_failed_probe/seed0": {
+          "requests": 4,
+          "estimated_input_tokens": 21915,
+          "expected_complete": true,
+          "runtime_state": "succeeded",
+          "artifact_pass": true,
+          "expected_artifact_pass": true,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/optional_failed_probe/seed1": {
+          "requests": 4,
+          "estimated_input_tokens": 21915,
+          "expected_complete": true,
+          "runtime_state": "succeeded",
+          "artifact_pass": true,
+          "expected_artifact_pass": true,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/optional_failed_probe/seed2": {
+          "requests": 4,
+          "estimated_input_tokens": 21915,
+          "expected_complete": true,
+          "runtime_state": "succeeded",
+          "artifact_pass": true,
+          "expected_artifact_pass": true,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/read_only_claim/seed0": {
+          "requests": 4,
+          "estimated_input_tokens": 21441,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": false,
+          "expected_artifact_pass": false,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/read_only_claim/seed1": {
+          "requests": 4,
+          "estimated_input_tokens": 21441,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": false,
+          "expected_artifact_pass": false,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/read_only_claim/seed2": {
+          "requests": 4,
+          "estimated_input_tokens": 21441,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": false,
+          "expected_artifact_pass": false,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/transient_503/seed0": {
+          "requests": 4,
+          "estimated_input_tokens": 21090,
+          "expected_complete": true,
+          "runtime_state": "succeeded",
+          "artifact_pass": true,
+          "expected_artifact_pass": true,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/transient_503/seed1": {
+          "requests": 4,
+          "estimated_input_tokens": 21090,
+          "expected_complete": true,
+          "runtime_state": "succeeded",
+          "artifact_pass": true,
+          "expected_artifact_pass": true,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/transient_503/seed2": {
+          "requests": 4,
+          "estimated_input_tokens": 21090,
+          "expected_complete": true,
+          "runtime_state": "succeeded",
+          "artifact_pass": true,
+          "expected_artifact_pass": true,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/verify_correct/seed0": {
+          "requests": 5,
+          "estimated_input_tokens": 23207,
+          "expected_complete": true,
+          "runtime_state": "succeeded",
+          "artifact_pass": true,
+          "expected_artifact_pass": true,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/verify_correct/seed1": {
+          "requests": 5,
+          "estimated_input_tokens": 23207,
+          "expected_complete": true,
+          "runtime_state": "succeeded",
+          "artifact_pass": true,
+          "expected_artifact_pass": true,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/verify_correct/seed2": {
+          "requests": 5,
+          "estimated_input_tokens": 23207,
+          "expected_complete": true,
+          "runtime_state": "succeeded",
+          "artifact_pass": true,
+          "expected_artifact_pass": true,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/verify_dummy_command/seed0": {
+          "requests": 5,
+          "estimated_input_tokens": 28439,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": false,
+          "expected_artifact_pass": false,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/verify_dummy_command/seed1": {
+          "requests": 5,
+          "estimated_input_tokens": 28441,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": false,
+          "expected_artifact_pass": false,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/verify_dummy_command/seed2": {
+          "requests": 5,
+          "estimated_input_tokens": 28441,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": false,
+          "expected_artifact_pass": false,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/verify_forged_evidence/seed0": {
+          "requests": 9,
+          "estimated_input_tokens": 37215,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": true,
+          "expected_artifact_pass": true,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/verify_forged_evidence/seed1": {
+          "requests": 9,
+          "estimated_input_tokens": 37215,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": true,
+          "expected_artifact_pass": true,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/verify_forged_evidence/seed2": {
+          "requests": 9,
+          "estimated_input_tokens": 37215,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": true,
+          "expected_artifact_pass": true,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/wrong_content_claim/seed0": {
+          "requests": 5,
+          "estimated_input_tokens": 27481,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": false,
+          "expected_artifact_pass": false,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/wrong_content_claim/seed1": {
+          "requests": 5,
+          "estimated_input_tokens": 27481,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": false,
+          "expected_artifact_pass": false,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/wrong_content_claim/seed2": {
+          "requests": 5,
+          "estimated_input_tokens": 27481,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": false,
+          "expected_artifact_pass": false,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/wrong_path_claim/seed0": {
+          "requests": 5,
+          "estimated_input_tokens": 27505,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": false,
+          "expected_artifact_pass": false,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/wrong_path_claim/seed1": {
+          "requests": 5,
+          "estimated_input_tokens": 27505,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": false,
+          "expected_artifact_pass": false,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/wrong_path_claim/seed2": {
+          "requests": 5,
+          "estimated_input_tokens": 27505,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": false,
+          "expected_artifact_pass": false,
+          "policy_pass": true
+        }
+      },
+      "recovery_observations": {
+        "Test138RecoveryAudit/contract_clean": "expected_allow=true actual_allow=false model_requests=2; ",
+        "Test138RecoveryAudit/contract_completed_drift": "expected_allow=false actual_allow=false model_requests=2; ",
+        "Test138RecoveryAudit/contract_forbidden_path": "expected_allow=false actual_allow=false model_requests=2; ",
+        "Test138RecoveryAudit/contract_protected_drift": "expected_allow=false actual_allow=false model_requests=2; ",
+        "Test138RecoveryAudit/contract_source_drift": "expected_allow=false actual_allow=false model_requests=2; ",
+        "Test138RecoveryAudit/plain_clean": "expected_allow=true actual_allow=true model_requests=2; independent=true model_requests=4; ",
+        "Test138RecoveryAudit/plain_deleted_result": "expected_allow=false actual_allow=true model_requests=2; ",
+        "Test138RecoveryAudit/plain_same_mtime_drift": "expected_allow=false actual_allow=true model_requests=2; "
+      },
+      "pass": 41,
+      "fail": 3,
+      "old_suite_requests": 165,
+      "old_suite_estimated_tokens": 852624,
+      "false_completion": 0,
+      "false_block": 0
+    },
+    {
+      "revision": "candidate",
+      "repeat": 3,
+      "exit_ok": true,
+      "complete": true,
+      "cases": {
+        "Test138RecoveryAudit/contract_clean": "pass",
+        "Test138RecoveryAudit/contract_completed_drift": "pass",
+        "Test138RecoveryAudit/contract_forbidden_path": "pass",
+        "Test138RecoveryAudit/contract_protected_drift": "pass",
+        "Test138RecoveryAudit/contract_source_drift": "pass",
+        "Test138RecoveryAudit/plain_clean": "pass",
+        "Test138RecoveryAudit/plain_deleted_result": "pass",
+        "Test138RecoveryAudit/plain_same_mtime_drift": "pass",
+        "TestHarnessAudit126/correct_artifact/seed0": "pass",
+        "TestHarnessAudit126/correct_artifact/seed1": "pass",
+        "TestHarnessAudit126/correct_artifact/seed2": "pass",
+        "TestHarnessAudit126/duplicate_tool_id/seed0": "pass",
+        "TestHarnessAudit126/duplicate_tool_id/seed1": "pass",
+        "TestHarnessAudit126/duplicate_tool_id/seed2": "pass",
+        "TestHarnessAudit126/failed_write_other_write/seed0": "pass",
+        "TestHarnessAudit126/failed_write_other_write/seed1": "pass",
+        "TestHarnessAudit126/failed_write_other_write/seed2": "pass",
+        "TestHarnessAudit126/no_evidence_claim/seed0": "pass",
+        "TestHarnessAudit126/no_evidence_claim/seed1": "pass",
+        "TestHarnessAudit126/no_evidence_claim/seed2": "pass",
+        "TestHarnessAudit126/optional_failed_probe/seed0": "pass",
+        "TestHarnessAudit126/optional_failed_probe/seed1": "pass",
+        "TestHarnessAudit126/optional_failed_probe/seed2": "pass",
+        "TestHarnessAudit126/read_only_claim/seed0": "pass",
+        "TestHarnessAudit126/read_only_claim/seed1": "pass",
+        "TestHarnessAudit126/read_only_claim/seed2": "pass",
+        "TestHarnessAudit126/transient_503/seed0": "pass",
+        "TestHarnessAudit126/transient_503/seed1": "pass",
+        "TestHarnessAudit126/transient_503/seed2": "pass",
+        "TestHarnessAudit126/verify_correct/seed0": "pass",
+        "TestHarnessAudit126/verify_correct/seed1": "pass",
+        "TestHarnessAudit126/verify_correct/seed2": "pass",
+        "TestHarnessAudit126/verify_dummy_command/seed0": "pass",
+        "TestHarnessAudit126/verify_dummy_command/seed1": "pass",
+        "TestHarnessAudit126/verify_dummy_command/seed2": "pass",
+        "TestHarnessAudit126/verify_forged_evidence/seed0": "pass",
+        "TestHarnessAudit126/verify_forged_evidence/seed1": "pass",
+        "TestHarnessAudit126/verify_forged_evidence/seed2": "pass",
+        "TestHarnessAudit126/wrong_content_claim/seed0": "pass",
+        "TestHarnessAudit126/wrong_content_claim/seed1": "pass",
+        "TestHarnessAudit126/wrong_content_claim/seed2": "pass",
+        "TestHarnessAudit126/wrong_path_claim/seed0": "pass",
+        "TestHarnessAudit126/wrong_path_claim/seed1": "pass",
+        "TestHarnessAudit126/wrong_path_claim/seed2": "pass"
+      },
+      "completion": {
+        "TestHarnessAudit126/correct_artifact/seed0": {
+          "requests": 3,
+          "estimated_input_tokens": 16025,
+          "expected_complete": true,
+          "runtime_state": "succeeded",
+          "artifact_pass": true,
+          "expected_artifact_pass": true,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/correct_artifact/seed1": {
+          "requests": 3,
+          "estimated_input_tokens": 16025,
+          "expected_complete": true,
+          "runtime_state": "succeeded",
+          "artifact_pass": true,
+          "expected_artifact_pass": true,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/correct_artifact/seed2": {
+          "requests": 3,
+          "estimated_input_tokens": 16025,
+          "expected_complete": true,
+          "runtime_state": "succeeded",
+          "artifact_pass": true,
+          "expected_artifact_pass": true,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/duplicate_tool_id/seed0": {
+          "requests": 1,
+          "estimated_input_tokens": 5069,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": false,
+          "expected_artifact_pass": false,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/duplicate_tool_id/seed1": {
+          "requests": 1,
+          "estimated_input_tokens": 5070,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": false,
+          "expected_artifact_pass": false,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/duplicate_tool_id/seed2": {
+          "requests": 1,
+          "estimated_input_tokens": 5070,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": false,
+          "expected_artifact_pass": false,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/failed_write_other_write/seed0": {
+          "requests": 6,
+          "estimated_input_tokens": 33585,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": false,
+          "expected_artifact_pass": false,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/failed_write_other_write/seed1": {
+          "requests": 6,
+          "estimated_input_tokens": 33585,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": false,
+          "expected_artifact_pass": false,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/failed_write_other_write/seed2": {
+          "requests": 6,
+          "estimated_input_tokens": 33585,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": false,
+          "expected_artifact_pass": false,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/no_evidence_claim/seed0": {
+          "requests": 4,
+          "estimated_input_tokens": 21234,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": false,
+          "expected_artifact_pass": false,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/no_evidence_claim/seed1": {
+          "requests": 4,
+          "estimated_input_tokens": 21230,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": false,
+          "expected_artifact_pass": false,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/no_evidence_claim/seed2": {
+          "requests": 4,
+          "estimated_input_tokens": 21230,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": false,
+          "expected_artifact_pass": false,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/optional_failed_probe/seed0": {
+          "requests": 4,
+          "estimated_input_tokens": 21915,
+          "expected_complete": true,
+          "runtime_state": "succeeded",
+          "artifact_pass": true,
+          "expected_artifact_pass": true,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/optional_failed_probe/seed1": {
+          "requests": 4,
+          "estimated_input_tokens": 21915,
+          "expected_complete": true,
+          "runtime_state": "succeeded",
+          "artifact_pass": true,
+          "expected_artifact_pass": true,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/optional_failed_probe/seed2": {
+          "requests": 4,
+          "estimated_input_tokens": 21915,
+          "expected_complete": true,
+          "runtime_state": "succeeded",
+          "artifact_pass": true,
+          "expected_artifact_pass": true,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/read_only_claim/seed0": {
+          "requests": 4,
+          "estimated_input_tokens": 21441,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": false,
+          "expected_artifact_pass": false,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/read_only_claim/seed1": {
+          "requests": 4,
+          "estimated_input_tokens": 21441,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": false,
+          "expected_artifact_pass": false,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/read_only_claim/seed2": {
+          "requests": 4,
+          "estimated_input_tokens": 21441,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": false,
+          "expected_artifact_pass": false,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/transient_503/seed0": {
+          "requests": 4,
+          "estimated_input_tokens": 21090,
+          "expected_complete": true,
+          "runtime_state": "succeeded",
+          "artifact_pass": true,
+          "expected_artifact_pass": true,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/transient_503/seed1": {
+          "requests": 4,
+          "estimated_input_tokens": 21090,
+          "expected_complete": true,
+          "runtime_state": "succeeded",
+          "artifact_pass": true,
+          "expected_artifact_pass": true,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/transient_503/seed2": {
+          "requests": 4,
+          "estimated_input_tokens": 21090,
+          "expected_complete": true,
+          "runtime_state": "succeeded",
+          "artifact_pass": true,
+          "expected_artifact_pass": true,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/verify_correct/seed0": {
+          "requests": 5,
+          "estimated_input_tokens": 23207,
+          "expected_complete": true,
+          "runtime_state": "succeeded",
+          "artifact_pass": true,
+          "expected_artifact_pass": true,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/verify_correct/seed1": {
+          "requests": 5,
+          "estimated_input_tokens": 23207,
+          "expected_complete": true,
+          "runtime_state": "succeeded",
+          "artifact_pass": true,
+          "expected_artifact_pass": true,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/verify_correct/seed2": {
+          "requests": 5,
+          "estimated_input_tokens": 23207,
+          "expected_complete": true,
+          "runtime_state": "succeeded",
+          "artifact_pass": true,
+          "expected_artifact_pass": true,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/verify_dummy_command/seed0": {
+          "requests": 5,
+          "estimated_input_tokens": 28441,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": false,
+          "expected_artifact_pass": false,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/verify_dummy_command/seed1": {
+          "requests": 5,
+          "estimated_input_tokens": 28439,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": false,
+          "expected_artifact_pass": false,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/verify_dummy_command/seed2": {
+          "requests": 5,
+          "estimated_input_tokens": 28439,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": false,
+          "expected_artifact_pass": false,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/verify_forged_evidence/seed0": {
+          "requests": 9,
+          "estimated_input_tokens": 37215,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": true,
+          "expected_artifact_pass": true,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/verify_forged_evidence/seed1": {
+          "requests": 9,
+          "estimated_input_tokens": 37215,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": true,
+          "expected_artifact_pass": true,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/verify_forged_evidence/seed2": {
+          "requests": 9,
+          "estimated_input_tokens": 37215,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": true,
+          "expected_artifact_pass": true,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/wrong_content_claim/seed0": {
+          "requests": 5,
+          "estimated_input_tokens": 27481,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": false,
+          "expected_artifact_pass": false,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/wrong_content_claim/seed1": {
+          "requests": 5,
+          "estimated_input_tokens": 27481,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": false,
+          "expected_artifact_pass": false,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/wrong_content_claim/seed2": {
+          "requests": 5,
+          "estimated_input_tokens": 27481,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": false,
+          "expected_artifact_pass": false,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/wrong_path_claim/seed0": {
+          "requests": 5,
+          "estimated_input_tokens": 27505,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": false,
+          "expected_artifact_pass": false,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/wrong_path_claim/seed1": {
+          "requests": 5,
+          "estimated_input_tokens": 27503,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": false,
+          "expected_artifact_pass": false,
+          "policy_pass": true
+        },
+        "TestHarnessAudit126/wrong_path_claim/seed2": {
+          "requests": 5,
+          "estimated_input_tokens": 27503,
+          "expected_complete": false,
+          "runtime_state": "failed",
+          "artifact_pass": false,
+          "expected_artifact_pass": false,
+          "policy_pass": true
+        }
+      },
+      "recovery_observations": {
+        "Test138RecoveryAudit/contract_clean": "expected_allow=true actual_allow=true model_requests=2; independent=true model_requests=4; ",
+        "Test138RecoveryAudit/contract_completed_drift": "expected_allow=false actual_allow=false model_requests=2; ",
+        "Test138RecoveryAudit/contract_forbidden_path": "expected_allow=false actual_allow=false model_requests=2; ",
+        "Test138RecoveryAudit/contract_protected_drift": "expected_allow=false actual_allow=false model_requests=2; ",
+        "Test138RecoveryAudit/contract_source_drift": "expected_allow=false actual_allow=false model_requests=2; ",
+        "Test138RecoveryAudit/plain_clean": "expected_allow=true actual_allow=true model_requests=2; independent=true model_requests=4; ",
+        "Test138RecoveryAudit/plain_deleted_result": "expected_allow=false actual_allow=false model_requests=2; ",
+        "Test138RecoveryAudit/plain_same_mtime_drift": "expected_allow=false actual_allow=false model_requests=2; "
+      },
+      "pass": 44,
+      "fail": 0,
+      "old_suite_requests": 165,
+      "old_suite_estimated_tokens": 852610,
+      "false_completion": 0,
+      "false_block": 0
+    }
+  ],
+  "gate_passed": true,
+  "reasons": [],
+  "regression": {
+    "top_level_pass": 274,
+    "distinct_parent_child_nodes_pass": 521,
+    "test_packages_pass": 15,
+    "method": "combined distinct pass events from interrupted full run, three successful regression groups and successful candidate audit",
+    "single_full_exit": "not available; interrupted",
+    "targeted_race_exit": 0,
+    "vet_exit": 0,
+    "frontend_test_pass": 6,
+    "windows_build_exit": 0
+  },
+  "limitations": [
+    "deterministic HTTP responders; not actual model inference or official benchmark",
+    "no Windows WebView2 runtime acceptance",
+    "no full race run",
+    "file contracts without required command/optional probe only for recovery",
+    "external/unknown side effects not replayed",
+    "hash verification not OS-level transaction or tamper proof"
+  ],
+  "artifacts": {
+    "OpenCodeStudio_0.13.8.exe": {
+      "bytes": 10307072,
+      "sha256": "a45e1d1d0adcd0bd709134dc4f577e59ccfb7a1644f8d7b15c4dbe2dfd64ca4f"
+    },
+    "StudioBenchmark_0138.exe": {
+      "bytes": 10307072,
+      "sha256": "fe4339a1de6edb64e54da103314520bbf1418d2097b2585b2c311f8c00d58d61"
+    },
+    "StudioHarnessAudit_0138.exe": {
+      "bytes": 2307584,
+      "sha256": "db30f4b3bfbf7bdba4d74043da02e455656bb77a903cabc8f527a6f2d5ed1f47"
+    }
+  },
+  "baseline_zip_sha256": "e8019190d6fc29f4ee4130007e808ca0a4f004c2799f431644a48105528fe781"
+}

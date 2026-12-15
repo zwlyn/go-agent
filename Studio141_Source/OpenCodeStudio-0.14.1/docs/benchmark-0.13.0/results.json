@@ -1,0 +1,45 @@
+{
+  "version": "0.13.0",
+  "baseline": "0.12.8",
+  "new_scenarios": {
+    "baseline_pass": 7,
+    "candidate_pass": 16,
+    "total": 16
+  },
+  "http_veto": {
+    "protocols": [
+      "chat_completions",
+      "responses",
+      "anthropic_messages"
+    ],
+    "requests_before_per_case": 2,
+    "requests_after_per_case": 1
+  },
+  "full": {
+    "top_level": 240,
+    "all_test_nodes": 442,
+    "packages": 12,
+    "harness_audit": 36
+  },
+  "exit_codes": {
+    "build-bench": 0,
+    "build-gui": 0,
+    "js": 0,
+    "full-final": 0,
+    "retry-candidate-final": 0,
+    "vet": 0,
+    "retry-baseline-final": 1,
+    "eino-deps": 1,
+    "race": 0
+  },
+  "limitations": [
+    "mock HTTP provider",
+    "no Qwen or Windows GUI live tests",
+    "Eino dependency unavailable",
+    "no new complete historical trace replay"
+  ],
+  "exe_sha256": {
+    "OpenCodeStudio_0.13.0.exe": "36a41fbea2fede5fa5ea56ea500d57e57db2e18523fef295d1b2f8a2d9aa5d0d",
+    "StudioBenchmark_0130.exe": "c612ae2d15a5a1980307750ef041a43e4927df0f73290da472331960c99e08f5"
+  }
+}

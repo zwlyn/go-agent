@@ -1,0 +1,16 @@
+Round 1: 25 tools; write /tmp/Test121BridgeExchange4058532479/001/001.response.json atomically
+Round 2: 25 tools; write /tmp/Test121BridgeExchange4058532479/001/002.response.json atomically
+studio-command-output--- FAIL: Test123SmallWindowHistory (0.07s)
+    stress123_test.go:178: state=succeeded main=5 summaries=0 cp=false recovered=true
+FAIL
+FAIL	opencode-studio	18.394s
+ok  	opencode-studio/internal/eventbus	0.013s
+ok  	opencode-studio/internal/jobs	0.226s
+ok  	opencode-studio/internal/message	0.008s
+ok  	opencode-studio/internal/permission	0.009s
+ok  	opencode-studio/internal/runcontrol	0.024s
+ok  	opencode-studio/internal/session	0.029s
+ok  	opencode-studio/internal/spreadsheet	0.011s
+ok  	opencode-studio/internal/storage	0.044s
+ok  	opencode-studio/internal/toolengine	0.020s
+FAIL

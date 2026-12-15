@@ -1,0 +1,50 @@
+{"Time":"2026-12-15T02:03:34.381501345Z","Action":"start","Package":"opencode-studio"}
+{"Time":"2026-12-15T02:03:34.386157666Z","Action":"run","Package":"opencode-studio","Test":"Test138RecoveryAudit"}
+{"Time":"2026-12-15T02:03:34.386177715Z","Action":"output","Package":"opencode-studio","Test":"Test138RecoveryAudit","Output":"=== RUN   Test138RecoveryAudit\n"}
+{"Time":"2026-12-15T02:03:34.387661905Z","Action":"run","Package":"opencode-studio","Test":"Test138RecoveryAudit/contract_clean"}
+{"Time":"2026-12-15T02:03:34.387673903Z","Action":"output","Package":"opencode-studio","Test":"Test138RecoveryAudit/contract_clean","Output":"=== RUN   Test138RecoveryAudit/contract_clean\n"}
+{"Time":"2026-12-15T02:03:34.415451891Z","Action":"output","Package":"opencode-studio","Test":"Test138RecoveryAudit/contract_clean","Output":"    durable138_test.go:119: AUDIT expected_allow=true actual_allow=true model_requests=2\n"}
+{"Time":"2026-12-15T02:03:34.427637372Z","Action":"output","Package":"opencode-studio","Test":"Test138RecoveryAudit/contract_clean","Output":"    durable138_test.go:153: AUDIT independent=true model_requests=4\n"}
+{"Time":"2026-12-15T02:03:34.428075599Z","Action":"output","Package":"opencode-studio","Test":"Test138RecoveryAudit/contract_clean","Output":"--- PASS: Test138RecoveryAudit/contract_clean (0.04s)\n"}
+{"Time":"2026-12-15T02:03:34.428085754Z","Action":"pass","Package":"opencode-studio","Test":"Test138RecoveryAudit/contract_clean","Elapsed":0.04}
+{"Time":"2026-12-15T02:03:34.428098442Z","Action":"run","Package":"opencode-studio","Test":"Test138RecoveryAudit/contract_source_drift"}
+{"Time":"2026-12-15T02:03:34.428100996Z","Action":"output","Package":"opencode-studio","Test":"Test138RecoveryAudit/contract_source_drift","Output":"=== RUN   Test138RecoveryAudit/contract_source_drift\n"}
+{"Time":"2026-12-15T02:03:34.452743959Z","Action":"output","Package":"opencode-studio","Test":"Test138RecoveryAudit/contract_source_drift","Output":"    durable138_test.go:119: AUDIT expected_allow=false actual_allow=false model_requests=2\n"}
+{"Time":"2026-12-15T02:03:34.453233141Z","Action":"output","Package":"opencode-studio","Test":"Test138RecoveryAudit/contract_source_drift","Output":"--- PASS: Test138RecoveryAudit/contract_source_drift (0.03s)\n"}
+{"Time":"2026-12-15T02:03:34.453244197Z","Action":"pass","Package":"opencode-studio","Test":"Test138RecoveryAudit/contract_source_drift","Elapsed":0.03}
+{"Time":"2026-12-15T02:03:34.453249745Z","Action":"run","Package":"opencode-studio","Test":"Test138RecoveryAudit/contract_protected_drift"}
+{"Time":"2026-12-15T02:03:34.453252459Z","Action":"output","Package":"opencode-studio","Test":"Test138RecoveryAudit/contract_protected_drift","Output":"=== RUN   Test138RecoveryAudit/contract_protected_drift\n"}
+{"Time":"2026-12-15T02:03:34.479260351Z","Action":"output","Package":"opencode-studio","Test":"Test138RecoveryAudit/contract_protected_drift","Output":"    durable138_test.go:119: AUDIT expected_allow=false actual_allow=false model_requests=2\n"}
+{"Time":"2026-12-15T02:03:34.480111657Z","Action":"output","Package":"opencode-studio","Test":"Test138RecoveryAudit/contract_protected_drift","Output":"--- PASS: Test138RecoveryAudit/contract_protected_drift (0.03s)\n"}
+{"Time":"2026-12-15T02:03:34.480138727Z","Action":"pass","Package":"opencode-studio","Test":"Test138RecoveryAudit/contract_protected_drift","Elapsed":0.03}
+{"Time":"2026-12-15T02:03:34.480205085Z","Action":"run","Package":"opencode-studio","Test":"Test138RecoveryAudit/contract_forbidden_path"}
+{"Time":"2026-12-15T02:03:34.4802088Z","Action":"output","Package":"opencode-studio","Test":"Test138RecoveryAudit/contract_forbidden_path","Output":"=== RUN   Test138RecoveryAudit/contract_forbidden_path\n"}
+{"Time":"2026-12-15T02:03:34.505850802Z","Action":"output","Package":"opencode-studio","Test":"Test138RecoveryAudit/contract_forbidden_path","Output":"    durable138_test.go:119: AUDIT expected_allow=false actual_allow=false model_requests=2\n"}
+{"Time":"2026-12-15T02:03:34.506153508Z","Action":"output","Package":"opencode-studio","Test":"Test138RecoveryAudit/contract_forbidden_path","Output":"--- PASS: Test138RecoveryAudit/contract_forbidden_path (0.03s)\n"}
+{"Time":"2026-12-15T02:03:34.506166458Z","Action":"pass","Package":"opencode-studio","Test":"Test138RecoveryAudit/contract_forbidden_path","Elapsed":0.03}
+{"Time":"2026-12-15T02:03:34.506172326Z","Action":"run","Package":"opencode-studio","Test":"Test138RecoveryAudit/contract_completed_drift"}
+{"Time":"2026-12-15T02:03:34.50617482Z","Action":"output","Package":"opencode-studio","Test":"Test138RecoveryAudit/contract_completed_drift","Output":"=== RUN   Test138RecoveryAudit/contract_completed_drift\n"}
+{"Time":"2026-12-15T02:03:34.53864335Z","Action":"output","Package":"opencode-studio","Test":"Test138RecoveryAudit/contract_completed_drift","Output":"    durable138_test.go:119: AUDIT expected_allow=false actual_allow=false model_requests=2\n"}
+{"Time":"2026-12-15T02:03:34.538990342Z","Action":"output","Package":"opencode-studio","Test":"Test138RecoveryAudit/contract_completed_drift","Output":"--- PASS: Test138RecoveryAudit/contract_completed_drift (0.03s)\n"}
+{"Time":"2026-12-15T02:03:34.53899616Z","Action":"pass","Package":"opencode-studio","Test":"Test138RecoveryAudit/contract_completed_drift","Elapsed":0.03}
+{"Time":"2026-12-15T02:03:34.53906366Z","Action":"run","Package":"opencode-studio","Test":"Test138RecoveryAudit/plain_clean"}
+{"Time":"2026-12-15T02:03:34.539071141Z","Action":"output","Package":"opencode-studio","Test":"Test138RecoveryAudit/plain_clean","Output":"=== RUN   Test138RecoveryAudit/plain_clean\n"}
+{"Time":"2026-12-15T02:03:34.562030224Z","Action":"output","Package":"opencode-studio","Test":"Test138RecoveryAudit/plain_clean","Output":"    durable138_test.go:119: AUDIT expected_allow=true actual_allow=true model_requests=2\n"}
+{"Time":"2026-12-15T02:03:34.573484811Z","Action":"output","Package":"opencode-studio","Test":"Test138RecoveryAudit/plain_clean","Output":"    durable138_test.go:153: AUDIT independent=true model_requests=4\n"}
+{"Time":"2026-12-15T02:03:34.573820977Z","Action":"output","Package":"opencode-studio","Test":"Test138RecoveryAudit/plain_clean","Output":"--- PASS: Test138RecoveryAudit/plain_clean (0.03s)\n"}
+{"Time":"2026-12-15T02:03:34.573827657Z","Action":"pass","Package":"opencode-studio","Test":"Test138RecoveryAudit/plain_clean","Elapsed":0.03}
+{"Time":"2026-12-15T02:03:34.573832534Z","Action":"run","Package":"opencode-studio","Test":"Test138RecoveryAudit/plain_same_mtime_drift"}
+{"Time":"2026-12-15T02:03:34.573834447Z","Action":"output","Package":"opencode-studio","Test":"Test138RecoveryAudit/plain_same_mtime_drift","Output":"=== RUN   Test138RecoveryAudit/plain_same_mtime_drift\n"}
+{"Time":"2026-12-15T02:03:34.596342579Z","Action":"output","Package":"opencode-studio","Test":"Test138RecoveryAudit/plain_same_mtime_drift","Output":"    durable138_test.go:119: AUDIT expected_allow=false actual_allow=false model_requests=2\n"}
+{"Time":"2026-12-15T02:03:34.596673838Z","Action":"output","Package":"opencode-studio","Test":"Test138RecoveryAudit/plain_same_mtime_drift","Output":"--- PASS: Test138RecoveryAudit/plain_same_mtime_drift (0.02s)\n"}
+{"Time":"2026-12-15T02:03:34.596679817Z","Action":"pass","Package":"opencode-studio","Test":"Test138RecoveryAudit/plain_same_mtime_drift","Elapsed":0.02}
+{"Time":"2026-12-15T02:03:34.596685555Z","Action":"run","Package":"opencode-studio","Test":"Test138RecoveryAudit/plain_deleted_result"}
+{"Time":"2026-12-15T02:03:34.596688019Z","Action":"output","Package":"opencode-studio","Test":"Test138RecoveryAudit/plain_deleted_result","Output":"=== RUN   Test138RecoveryAudit/plain_deleted_result\n"}
+{"Time":"2026-12-15T02:03:34.622108609Z","Action":"output","Package":"opencode-studio","Test":"Test138RecoveryAudit/plain_deleted_result","Output":"    durable138_test.go:119: AUDIT expected_allow=false actual_allow=false model_requests=2\n"}
+{"Time":"2026-12-15T02:03:34.622498805Z","Action":"output","Package":"opencode-studio","Test":"Test138RecoveryAudit/plain_deleted_result","Output":"--- PASS: Test138RecoveryAudit/plain_deleted_result (0.03s)\n"}
+{"Time":"2026-12-15T02:03:34.622516601Z","Action":"pass","Package":"opencode-studio","Test":"Test138RecoveryAudit/plain_deleted_result","Elapsed":0.03}
+{"Time":"2026-12-15T02:03:34.622526546Z","Action":"output","Package":"opencode-studio","Test":"Test138RecoveryAudit","Output":"--- PASS: Test138RecoveryAudit (0.24s)\n"}
+{"Time":"2026-12-15T02:03:34.622537622Z","Action":"pass","Package":"opencode-studio","Test":"Test138RecoveryAudit","Elapsed":0.24}
+{"Time":"2026-12-15T02:03:34.622559755Z","Action":"output","Package":"opencode-studio","Output":"PASS\n"}
+{"Time":"2026-12-15T02:03:34.623579715Z","Action":"output","Package":"opencode-studio","Output":"ok  \topencode-studio\t0.242s\n"}
+{"Time":"2026-12-15T02:03:34.623607736Z","Action":"pass","Package":"opencode-studio","Elapsed":0.242}

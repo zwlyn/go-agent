@@ -1,0 +1,3 @@
+Google ADK-Go supplied archive `adk-go-main.zip`, `agent/workflowagents/parallelagent/agent.go` (Copyright 2025 Google LLC, Apache-2.0). Read alongside Eino `adk/agent_tool.go` and `adk/prebuilt/supervisor/supervisor.go`. Studio adapts isolated branch fan-out/fan-in, cancellation, and scoped agent-as-tool execution in its existing Go Runtime. No SDK or source file copied into the executable. The bounded waves, partial-result policy, hash-backed observation reuse and aggregation budget are Studio adaptations; not a full ADK-Go port.
+
+0.13.7: inspected `workflow/resume.go` (resume matching waiting states, completed nodes and consumed responses); adapted explicit continuation of validated task state, without replaying previous tool operations.

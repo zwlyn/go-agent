@@ -1,0 +1,63 @@
+=== RUN   TestFullAccessEveryApproval116
+=== RUN   TestFullAccessEveryApproval116/write_file
+=== RUN   TestFullAccessEveryApproval116/edit_file
+=== RUN   TestFullAccessEveryApproval116/edit_ranges
+=== RUN   TestFullAccessEveryApproval116/patch
+=== RUN   TestFullAccessEveryApproval116/export_spreadsheet_analysis
+=== RUN   TestFullAccessEveryApproval116/run_command
+=== RUN   TestFullAccessEveryApproval116/webfetch
+    permission116_test.go:43: unexpected approval: webfetch
+=== RUN   TestFullAccessEveryApproval116/websearch
+    permission116_test.go:43: unexpected approval: websearch
+=== RUN   TestFullAccessEveryApproval116/get_weather
+    permission116_test.go:43: unexpected approval: get_weather
+=== RUN   TestFullAccessEveryApproval116/browser
+    permission116_test.go:43: unexpected approval: browser
+=== RUN   TestFullAccessEveryApproval116/mcp_call
+    permission116_test.go:43: unexpected approval: mcp_call
+=== RUN   TestFullAccessEveryApproval116/terminal_exec
+    permission116_test.go:43: unexpected approval: terminal_exec
+=== RUN   TestFullAccessEveryApproval116/write_stdin
+    permission116_test.go:43: unexpected approval: write_stdin
+=== RUN   TestFullAccessEveryApproval116/subagent
+    permission116_test.go:43: unexpected approval: subagent
+=== RUN   TestFullAccessEveryApproval116/opencode_worktree_create
+    permission116_test.go:43: unexpected approval: opencode_worktree_create
+=== RUN   TestFullAccessEveryApproval116/opencode_worktree_remove
+    permission116_test.go:43: unexpected approval: opencode_worktree_remove
+=== RUN   TestFullAccessEveryApproval116/opencode_session_move
+    permission116_test.go:43: unexpected approval: opencode_session_move
+--- FAIL: TestFullAccessEveryApproval116 (0.03s)
+    --- PASS: TestFullAccessEveryApproval116/write_file (0.00s)
+    --- PASS: TestFullAccessEveryApproval116/edit_file (0.00s)
+    --- PASS: TestFullAccessEveryApproval116/edit_ranges (0.00s)
+    --- PASS: TestFullAccessEveryApproval116/patch (0.00s)
+    --- PASS: TestFullAccessEveryApproval116/export_spreadsheet_analysis (0.00s)
+    --- PASS: TestFullAccessEveryApproval116/run_command (0.00s)
+    --- FAIL: TestFullAccessEveryApproval116/webfetch (0.00s)
+    --- FAIL: TestFullAccessEveryApproval116/websearch (0.00s)
+    --- FAIL: TestFullAccessEveryApproval116/get_weather (0.00s)
+    --- FAIL: TestFullAccessEveryApproval116/browser (0.00s)
+    --- FAIL: TestFullAccessEveryApproval116/mcp_call (0.00s)
+    --- FAIL: TestFullAccessEveryApproval116/terminal_exec (0.00s)
+    --- FAIL: TestFullAccessEveryApproval116/write_stdin (0.00s)
+    --- FAIL: TestFullAccessEveryApproval116/subagent (0.00s)
+    --- FAIL: TestFullAccessEveryApproval116/opencode_worktree_create (0.00s)
+    --- FAIL: TestFullAccessEveryApproval116/opencode_worktree_remove (0.00s)
+    --- FAIL: TestFullAccessEveryApproval116/opencode_session_move (0.00s)
+=== RUN   TestFullAccessWebTools116
+=== RUN   TestFullAccessWebTools116/webfetch
+    permission116_test.go:84: 用户拒绝联网请求；不要绕过审批。
+=== RUN   TestFullAccessWebTools116/websearch
+    permission116_test.go:84: 用户拒绝联网请求；不要绕过审批。
+=== RUN   TestFullAccessWebTools116/get_weather
+    permission116_test.go:84: 用户拒绝联网请求；不要绕过审批。
+=== NAME  TestFullAccessWebTools116
+    permission116_test.go:92: 0 0 0
+--- FAIL: TestFullAccessWebTools116 (3.03s)
+    --- FAIL: TestFullAccessWebTools116/webfetch (1.01s)
+    --- FAIL: TestFullAccessWebTools116/websearch (1.01s)
+    --- FAIL: TestFullAccessWebTools116/get_weather (1.00s)
+FAIL
+FAIL	opencode-studio	3.063s
+FAIL

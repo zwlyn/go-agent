@@ -1,0 +1,27 @@
+=== RUN   TestArchitectureLeafPackages
+--- PASS: TestArchitectureLeafPackages (0.00s)
+=== RUN   TestArchitectureToolAdapterPorts
+--- PASS: TestArchitectureToolAdapterPorts (0.00s)
+=== RUN   TestArchitectureDomainBoundaries
+--- PASS: TestArchitectureDomainBoundaries (0.00s)
+=== RUN   TestSingleFileDistributionNotices
+--- PASS: TestSingleFileDistributionNotices (0.00s)
+=== RUN   TestRepoMapSafety132
+--- PASS: TestRepoMapSafety132 (0.00s)
+=== RUN   TestRepoMap132Harness
+=== RUN   TestRepoMap132Harness/goal
+    repomap132_test.go:177: mode=goal calls=6 estimated_input=31830 artifact=pass
+=== RUN   TestRepoMap132Harness/goal_targeted
+    repomap132_test.go:177: mode=goal_targeted calls=5 estimated_input=25671 artifact=pass
+=== RUN   TestRepoMap132Harness/auto
+    repomap132_test.go:177: mode=auto calls=5 estimated_input=26719 artifact=pass
+--- PASS: TestRepoMap132Harness (0.19s)
+    --- PASS: TestRepoMap132Harness/goal (0.07s)
+    --- PASS: TestRepoMap132Harness/goal_targeted (0.05s)
+    --- PASS: TestRepoMap132Harness/auto (0.07s)
+=== RUN   TestRepoMapFreshness133
+--- PASS: TestRepoMapFreshness133 (0.00s)
+=== RUN   TestToolRegistryChildAndOptionalTools112
+--- PASS: TestToolRegistryChildAndOptionalTools112 (0.00s)
+PASS
+ok  	opencode-studio	0.200s

@@ -1,0 +1,16 @@
+go: downloading github.com/bytedance/sonic v1.15.0
+go: downloading github.com/eino-contrib/jsonschema v1.0.3
+go: downloading github.com/nikolalohinski/gonja v1.5.3
+go: downloading github.com/slongfield/pyfmt v0.0.0-20220222012616-ea85ff4c361f
+go: downloading github.com/wk8/go-ordered-map/v2 v2.1.8
+go: downloading github.com/google/uuid v1.6.0
+adk/prebuilt/planexecute/plan_execute.go:27:2: module lookup disabled by GOPROXY=off
+adk/internal/message_id.go:19:8: module lookup disabled by GOPROXY=off
+schema/agentic_message.go:30:2: module lookup disabled by GOPROXY=off
+schema/message.go:29:2: module lookup disabled by GOPROXY=off
+schema/message.go:30:2: module lookup disabled by GOPROXY=off
+schema/message.go:31:2: module lookup disabled by GOPROXY=off
+schema/message.go:32:2: module lookup disabled by GOPROXY=off
+schema/message.go:33:2: module lookup disabled by GOPROXY=off
+schema/message.go:34:2: module lookup disabled by GOPROXY=off
+schema/tool.go:28:2: module lookup disabled by GOPROXY=off

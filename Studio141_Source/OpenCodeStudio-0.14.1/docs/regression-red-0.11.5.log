@@ -1,0 +1,54 @@
+=== RUN   Test115CompletionGate
+=== RUN   Test115CompletionGate/normal_checklist
+    runtime115_test.go:96: real repair not executed open /tmp/Test115CompletionGatenormal_checklist578288225/001/workspace/done.txt: no such file or directory 2
+=== RUN   Test115CompletionGate/goal_no_evidence
+    runtime115_test.go:91: succeeded want failed, calls=2, messages=[{ID:c544d169568d8b96cae510bfc89a4ded Type:user Text:run task Model:{ID: ProviderID:} Content:[] Error: Attachments:[] Images:[] PDFs:[]} {ID:063d44862768b3fc3afdb75ec488c723 Type:assistant Text: Model:{ID:dfd85e6f1e9b351315680f887a0791d1 ProviderID:go} Content:[{Type:text Text: Name: State:<nil>} {Type:tool Text: Name:todowrite State:map[durationMs:0 evidenceID:28a0e0cf21377b0ead62f2414bf55628 input:{"todos":[{"content":"implement","status":"completed"}]} output:Checklist updated: 1/1 completed status:finished toolCallID:1todo]}] Error: Attachments:[] Images:[] PDFs:[]} {ID:4ca5fabc8340f566ae338e1725c1358c Type:assistant Text: Model:{ID:dfd85e6f1e9b351315680f887a0791d1 ProviderID:go} Content:[{Type:text Text:done Name: State:<nil>}] Error: Attachments:[] Images:[] PDFs:[]}]
+=== RUN   Test115CompletionGate/failed_write
+    runtime115_test.go:91: succeeded want failed, calls=2, messages=[{ID:feedd3fa7dfe96a9dfef8d4e209ff621 Type:user Text:run task Model:{ID: ProviderID:} Content:[] Error: Attachments:[] Images:[] PDFs:[]} {ID:a57eacc1f60105ea83125e14e15efbfd Type:assistant Text: Model:{ID:663d6035cc2b4c8623c909c73affd285 ProviderID:go} Content:[{Type:text Text: Name: State:<nil>} {Type:tool Text: Name:write_file State:map[durationMs:0 evidenceID:97934abfe008887978c4c9aa1eddd330 input:{"path":"../outside.txt","content":"bad"} output:ERROR: 文件名包含不安全的 Windows 路径字符 status:failed toolCallID:bad]} {Type:tool Text: Name:todowrite State:map[durationMs:0 evidenceID:eef6f2fcfc8eb389b2a9a0dabc524370 input:{"todos":[{"content":"implement","status":"completed"}]} output:Checklist updated: 1/1 completed status:finished toolCallID:1todo]}] Error: Attachments:[] Images:[] PDFs:[]} {ID:b82890af2260268c72c16c9c950a1ae1 Type:assistant Text: Model:{ID:663d6035cc2b4c8623c909c73affd285 ProviderID:go} Content:[{Type:text Text:done Name: State:<nil>}] Error: Attachments:[] Images:[] PDFs:[]}]
+=== RUN   Test115CompletionGate/repair_write
+    runtime115_test.go:96: real repair not executed open /tmp/Test115CompletionGaterepair_write3275674645/001/workspace/done.txt: no such file or directory 2
+=== RUN   Test115CompletionGate/empty_reply
+    runtime115_test.go:103: empty reply not retried 1
+=== RUN   Test115CompletionGate/cleared_checklist
+    runtime115_test.go:91: succeeded want failed, calls=3, messages=[{ID:2c899e98b1a37769c5874700cdef1e83 Type:user Text:run task Model:{ID: ProviderID:} Content:[] Error: Attachments:[] Images:[] PDFs:[]} {ID:1b3a47a6ae004550ff4ea28dc7e87d68 Type:assistant Text: Model:{ID:fa3ec755cbe52a005f53f8643d52a192 ProviderID:go} Content:[{Type:text Text: Name: State:<nil>} {Type:tool Text: Name:todowrite State:map[durationMs:0 evidenceID:37b75281f5dfd020b41975c8756918b2 input:{"todos":[{"content":"implement","status":"pending"}]} output:Checklist updated: 0/1 completed status:finished toolCallID:1todo]}] Error: Attachments:[] Images:[] PDFs:[]} {ID:0f87a02534ab14b5b323df75f658dbf4 Type:assistant Text: Model:{ID:fa3ec755cbe52a005f53f8643d52a192 ProviderID:go} Content:[{Type:text Text: Name: State:<nil>} {Type:tool Text: Name:todowrite State:map[durationMs:0 evidenceID:80acec9cde8af76febb84e940a99d35a input:{"todos":[]} output:Checklist updated: 0/0 completed status:finished toolCallID:clear]}] Error: Attachments:[] Images:[] PDFs:[]} {ID:060b3f832a27268d7c8d0ffb9a06458b Type:assistant Text: Model:{ID:fa3ec755cbe52a005f53f8643d52a192 ProviderID:go} Content:[{Type:text Text:done Name: State:<nil>}] Error: Attachments:[] Images:[] PDFs:[]}]
+=== RUN   Test115CompletionGate/failed_loop
+    runtime115_test.go:100: failed loop not bounded 64
+--- FAIL: Test115CompletionGate (0.50s)
+    --- FAIL: Test115CompletionGate/normal_checklist (0.02s)
+    --- FAIL: Test115CompletionGate/goal_no_evidence (0.02s)
+    --- FAIL: Test115CompletionGate/failed_write (0.02s)
+    --- FAIL: Test115CompletionGate/repair_write (0.02s)
+    --- FAIL: Test115CompletionGate/empty_reply (0.01s)
+    --- FAIL: Test115CompletionGate/cleared_checklist (0.03s)
+    --- FAIL: Test115CompletionGate/failed_loop (0.39s)
+=== RUN   Test115ChildSharedValidationRetry
+=== RUN   Test115ChildSharedValidationRetry/duplicate
+    runtime115_test.go:152: 5
+=== RUN   Test115ChildSharedValidationRetry/retry
+    runtime115_test.go:146: 模型 HTTP 503 · http://127.0.0.1:34573/v1/chat/completions
+        
+        检查反向代理及模型服务是否正常。 1
+=== RUN   Test115ChildSharedValidationRetry/all_failed
+    runtime115_test.go:149: child incorrectly succeeded
+--- FAIL: Test115ChildSharedValidationRetry (0.01s)
+    --- FAIL: Test115ChildSharedValidationRetry/duplicate (0.01s)
+    --- FAIL: Test115ChildSharedValidationRetry/retry (0.00s)
+    --- FAIL: Test115ChildSharedValidationRetry/all_failed (0.00s)
+=== RUN   Test115GoalBackgroundRequiresRetrievedResult
+=== RUN   Test115GoalBackgroundRequiresRetrievedResult/false
+    runtime115_test.go:201: state=succeeded want=failed messages=[{ID:ff6676c1f8aa73ec89da00b606d99861 Type:user Text:run job Model:{ID: ProviderID:} Content:[] Error: Attachments:[] Images:[] PDFs:[]} {ID:7be63b5ad7ebe6fd8ac94fea5ecbbe49 Type:assistant Text: Model:{ID:ac7af419b640e345ebdb1b3174971dc1 ProviderID:go} Content:[{Type:text Text: Name: State:<nil>} {Type:tool Text: Name:shell State:map[durationMs:0 evidenceID:e1ca11651c7eb06917a8420572feda20 input:{"command":"echo actual-job-output","background":true} output:Background shell launched: 5ee889cb4d256d4843209aa8de774362. Not a successful exit; use job_status for result/log. UI notifies on completion. status:finished toolCallID:job]} {Type:tool Text: Name:todowrite State:map[durationMs:0 evidenceID:567f11ef4221fb0c232ed44b4792c73e input:{"todos":[{"content":"run job","status":"completed"}]} output:Checklist updated: 1/1 completed status:finished toolCallID:todo]}] Error: Attachments:[] Images:[] PDFs:[]} {ID:b2a3b601e78cb6919fd47c82eef5db2d Type:assistant Text: Model:{ID:ac7af419b640e345ebdb1b3174971dc1 ProviderID:go} Content:[{Type:text Text:done Name: State:<nil>}] Error: Attachments:[] Images:[] PDFs:[]}]
+=== RUN   Test115GoalBackgroundRequiresRetrievedResult/true
+--- FAIL: Test115GoalBackgroundRequiresRetrievedResult (0.04s)
+    --- FAIL: Test115GoalBackgroundRequiresRetrievedResult/false (0.01s)
+    --- PASS: Test115GoalBackgroundRequiresRetrievedResult/true (0.03s)
+=== RUN   Test115FailedCommandCannotComplete
+=== RUN   Test115FailedCommandCannotComplete/false
+    runtime115_test.go:244: succeeded failed
+=== RUN   Test115FailedCommandCannotComplete/true
+    runtime115_test.go:247: successful command never executed 2
+--- FAIL: Test115FailedCommandCannotComplete (0.03s)
+    --- FAIL: Test115FailedCommandCannotComplete/false (0.02s)
+    --- FAIL: Test115FailedCommandCannotComplete/true (0.01s)
+FAIL
+FAIL	opencode-studio	0.592s
+FAIL

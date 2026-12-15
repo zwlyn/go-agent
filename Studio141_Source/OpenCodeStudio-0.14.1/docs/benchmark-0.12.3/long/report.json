@@ -1,0 +1,137 @@
+{
+  "scenario": "long_context",
+  "optimized": true,
+  "adaptive": true,
+  "cache_friendly": true,
+  "checkpoint_through": 17,
+  "runtime_state": "succeeded",
+  "independent_passed": true,
+  "protected_files_unchanged": true,
+  "success": true,
+  "requests": [
+    {
+      "round": 1,
+      "tools": 17,
+      "request_bytes": 11692,
+      "estimated_input_tokens": 3926,
+      "tool_calls": 3,
+      "bridge_wait_ms": 18301
+    },
+    {
+      "round": 2,
+      "tools": 17,
+      "request_bytes": 28488,
+      "estimated_input_tokens": 9573,
+      "tool_calls": 2,
+      "bridge_wait_ms": 13601
+    },
+    {
+      "round": 3,
+      "tools": 0,
+      "request_bytes": 3840,
+      "estimated_input_tokens": 1313,
+      "tool_calls": 0,
+      "bridge_wait_ms": 14600
+    },
+    {
+      "round": 4,
+      "tools": 0,
+      "request_bytes": 1602,
+      "estimated_input_tokens": 567,
+      "tool_calls": 0,
+      "bridge_wait_ms": 12000
+    },
+    {
+      "round": 5,
+      "tools": 17,
+      "request_bytes": 28567,
+      "estimated_input_tokens": 9587,
+      "tool_calls": 2,
+      "bridge_wait_ms": 10501
+    },
+    {
+      "round": 6,
+      "tools": 0,
+      "request_bytes": 3335,
+      "estimated_input_tokens": 1144,
+      "tool_calls": 0,
+      "bridge_wait_ms": 12600
+    },
+    {
+      "round": 7,
+      "tools": 17,
+      "request_bytes": 28700,
+      "estimated_input_tokens": 9631,
+      "tool_calls": 2,
+      "bridge_wait_ms": 18201
+    },
+    {
+      "round": 8,
+      "tools": 0,
+      "request_bytes": 3423,
+      "estimated_input_tokens": 1174,
+      "tool_calls": 0,
+      "bridge_wait_ms": 18500
+    },
+    {
+      "round": 9,
+      "tools": 17,
+      "request_bytes": 28755,
+      "estimated_input_tokens": 9649,
+      "tool_calls": 2,
+      "bridge_wait_ms": 15700
+    },
+    {
+      "round": 10,
+      "tools": 0,
+      "request_bytes": 3434,
+      "estimated_input_tokens": 1177,
+      "tool_calls": 0,
+      "bridge_wait_ms": 18900
+    },
+    {
+      "round": 11,
+      "tools": 17,
+      "request_bytes": 28869,
+      "estimated_input_tokens": 9688,
+      "tool_calls": 2,
+      "bridge_wait_ms": 12201
+    },
+    {
+      "round": 12,
+      "tools": 0,
+      "request_bytes": 3503,
+      "estimated_input_tokens": 1200,
+      "tool_calls": 0,
+      "bridge_wait_ms": 19200
+    },
+    {
+      "round": 13,
+      "tools": 17,
+      "request_bytes": 28987,
+      "estimated_input_tokens": 9727,
+      "tool_calls": 2,
+      "bridge_wait_ms": 18600
+    },
+    {
+      "round": 14,
+      "tools": 17,
+      "request_bytes": 29795,
+      "estimated_input_tokens": 10040,
+      "tool_calls": 1,
+      "bridge_wait_ms": 16200
+    },
+    {
+      "round": 15,
+      "tools": 17,
+      "request_bytes": 30481,
+      "estimated_input_tokens": 10292,
+      "tool_calls": 0,
+      "bridge_wait_ms": 15127
+    }
+  ],
+  "request_attempts": 15,
+  "tool_calls": 16,
+  "wall_ms_including_human_bridge": 237321,
+  "verification": "test_exact (test_hidden.Hidden.test_exact) ... ok\ntest_shape (test_report.Public.test_shape) ... ok\n\n----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nOK\n"
+}

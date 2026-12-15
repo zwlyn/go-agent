@@ -1,0 +1,29 @@
+=== RUN   Test127ContractBoundaries
+--- PASS: Test127ContractBoundaries (0.00s)
+=== RUN   Test127ExplicitContractRuntime
+=== RUN   Test127ExplicitContractRuntime/exact_command
+    task_contract127_test.go:197: CONTRACT127 case=exact_command state=succeeded requests=3
+=== RUN   Test127ExplicitContractRuntime/unrelated_success_with_correct_artifact
+    task_contract127_test.go:197: CONTRACT127 case=unrelated_success_with_correct_artifact state=failed requests=5
+=== RUN   Test127ExplicitContractRuntime/post_validation_mutation
+    task_contract127_test.go:197: CONTRACT127 case=post_validation_mutation state=failed requests=6
+=== RUN   Test127ExplicitContractRuntime/revalidate_after_edit
+    task_contract127_test.go:197: CONTRACT127 case=revalidate_after_edit state=succeeded requests=5
+=== RUN   Test127ExplicitContractRuntime/wrong_content
+    task_contract127_test.go:197: CONTRACT127 case=wrong_content state=failed requests=5
+=== RUN   Test127ExplicitContractRuntime/failed_write_other_target
+    task_contract127_test.go:197: CONTRACT127 case=failed_write_other_target state=failed requests=6
+=== RUN   Test127ExplicitContractRuntime/retry_same_write_target
+    task_contract127_test.go:197: CONTRACT127 case=retry_same_write_target state=succeeded requests=5
+--- PASS: Test127ExplicitContractRuntime (7.43s)
+    --- PASS: Test127ExplicitContractRuntime/exact_command (0.92s)
+    --- PASS: Test127ExplicitContractRuntime/unrelated_success_with_correct_artifact (0.93s)
+    --- PASS: Test127ExplicitContractRuntime/post_validation_mutation (1.05s)
+    --- PASS: Test127ExplicitContractRuntime/revalidate_after_edit (1.79s)
+    --- PASS: Test127ExplicitContractRuntime/wrong_content (0.90s)
+    --- PASS: Test127ExplicitContractRuntime/failed_write_other_target (0.92s)
+    --- PASS: Test127ExplicitContractRuntime/retry_same_write_target (0.91s)
+=== RUN   Test127ScopedRecoveryIdentity
+--- PASS: Test127ScopedRecoveryIdentity (0.00s)
+PASS
+ok  	opencode-studio	7.435s

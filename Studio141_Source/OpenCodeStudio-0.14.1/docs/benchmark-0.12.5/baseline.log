@@ -1,0 +1,8 @@
+=== RUN   Test125WorkingMemoryRuntime
+    taskstate125_test.go:60: exact data not delivered after long history
+    taskstate125_test.go:115: rounds=6 summary=2 main_input_est=44125 summary_input_est=2043 state=succeeded memory=false stale=false
+    taskstate125_test.go:117: open /tmp/Test125WorkingMemoryRuntime1751891110/001/workspace/result.txt: no such file or directory  succeeded
+--- FAIL: Test125WorkingMemoryRuntime (0.12s)
+FAIL
+exit status 1
+FAIL	opencode-studio	0.125s

@@ -1,0 +1,9 @@
+package main
+import("testing";"encoding/json";"crypto/sha256";"fmt";"os")
+func TestExportToolCatalogGolden(t *testing.T){
+ out:=map[string]string{}
+ put:=func(k string,defs []map[string]any){b,e:=json.Marshal(defs);if e!=nil{t.Fatal(e)};out[k]=fmt.Sprintf("%x",sha256.Sum256(b))}
+ put("definitions",definitions());for _,m:=range []string{modeAsk,modeRead,modePlan,modeEdit,modeFull}{
+ put(m+"/base",toolsForMode(m));for _,table:=range []bool{false,true}{put(fmt.Sprintf("%s/session/%t",m,table),toolsForSession(m,table));for _,window:=range []int{0,4096,8191,8192,16383,16384,32767,32768,65536}{for _,net:=range []bool{false,true}{put(fmt.Sprintf("%s/%t/%d/%t",m,table,window,net),runtimeTools(m,table,window,net))}}}}
+ b,_:=json.MarshalIndent(out,"","  ");if e:=os.WriteFile("/tmp/studio111-tool-catalog-sha256.json",b,0600);e!=nil{t.Fatal(e)}
+}

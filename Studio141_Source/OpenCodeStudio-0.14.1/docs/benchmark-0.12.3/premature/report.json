@@ -1,0 +1,49 @@
+{
+  "scenario": "discovery",
+  "optimized": true,
+  "adaptive": true,
+  "cache_friendly": true,
+  "checkpoint_through": 0,
+  "runtime_state": "succeeded",
+  "independent_passed": true,
+  "protected_files_unchanged": true,
+  "success": true,
+  "requests": [
+    {
+      "round": 1,
+      "tools": 23,
+      "request_bytes": 14503,
+      "estimated_input_tokens": 4862,
+      "tool_calls": 0,
+      "bridge_wait_ms": 3603
+    },
+    {
+      "round": 2,
+      "tools": 23,
+      "request_bytes": 15003,
+      "estimated_input_tokens": 5041,
+      "tool_calls": 2,
+      "bridge_wait_ms": 11701
+    },
+    {
+      "round": 3,
+      "tools": 23,
+      "request_bytes": 15991,
+      "estimated_input_tokens": 5407,
+      "tool_calls": 2,
+      "bridge_wait_ms": 10503
+    },
+    {
+      "round": 4,
+      "tools": 23,
+      "request_bytes": 16615,
+      "estimated_input_tokens": 5656,
+      "tool_calls": 0,
+      "bridge_wait_ms": 9900
+    }
+  ],
+  "request_attempts": 4,
+  "tool_calls": 4,
+  "wall_ms_including_human_bridge": 36820,
+  "verification": "branch inventory exact match and observed: true; refs and status unchanged: true"
+}

@@ -1,0 +1,11 @@
+ok  	opencode-studio	1.640s
+ok  	opencode-studio/internal/eventbus	1.017s [no tests to run]
+ok  	opencode-studio/internal/jobs	1.025s [no tests to run]
+ok  	opencode-studio/internal/message	1.021s [no tests to run]
+ok  	opencode-studio/internal/permission	1.041s [no tests to run]
+ok  	opencode-studio/internal/runcontrol	1.032s [no tests to run]
+ok  	opencode-studio/internal/session	1.016s [no tests to run]
+ok  	opencode-studio/internal/spreadsheet	1.023s [no tests to run]
+ok  	opencode-studio/internal/storage	1.056s [no tests to run]
+ok  	opencode-studio/internal/taskstate	1.020s
+ok  	opencode-studio/internal/toolengine	1.015s [no tests to run]

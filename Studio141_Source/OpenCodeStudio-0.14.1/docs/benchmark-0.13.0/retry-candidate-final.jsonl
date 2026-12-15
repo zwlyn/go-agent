@@ -1,0 +1,76 @@
+{"Time":"2026-12-14T15:14:26.201733285Z","Action":"start","Package":"opencode-studio"}
+{"Time":"2026-12-14T15:14:26.211087215Z","Action":"run","Package":"opencode-studio","Test":"Test130ProviderRetryAdvice"}
+{"Time":"2026-12-14T15:14:26.211115765Z","Action":"output","Package":"opencode-studio","Test":"Test130ProviderRetryAdvice","Output":"=== RUN   Test130ProviderRetryAdvice\n"}
+{"Time":"2026-12-14T15:14:26.211156132Z","Action":"run","Package":"opencode-studio","Test":"Test130ProviderRetryAdvice/server_veto"}
+{"Time":"2026-12-14T15:14:26.211159328Z","Action":"output","Package":"opencode-studio","Test":"Test130ProviderRetryAdvice/server_veto","Output":"=== RUN   Test130ProviderRetryAdvice/server_veto\n"}
+{"Time":"2026-12-14T15:14:26.2112261Z","Action":"output","Package":"opencode-studio","Test":"Test130ProviderRetryAdvice/server_veto","Output":"--- PASS: Test130ProviderRetryAdvice/server_veto (0.00s)\n"}
+{"Time":"2026-12-14T15:14:26.211231398Z","Action":"pass","Package":"opencode-studio","Test":"Test130ProviderRetryAdvice/server_veto","Elapsed":0}
+{"Time":"2026-12-14T15:14:26.211241243Z","Action":"run","Package":"opencode-studio","Test":"Test130ProviderRetryAdvice/millisecond_priority"}
+{"Time":"2026-12-14T15:14:26.21124295Z","Action":"output","Package":"opencode-studio","Test":"Test130ProviderRetryAdvice/millisecond_priority","Output":"=== RUN   Test130ProviderRetryAdvice/millisecond_priority\n"}
+{"Time":"2026-12-14T15:14:26.211247357Z","Action":"output","Package":"opencode-studio","Test":"Test130ProviderRetryAdvice/millisecond_priority","Output":"--- PASS: Test130ProviderRetryAdvice/millisecond_priority (0.00s)\n"}
+{"Time":"2026-12-14T15:14:26.21126655Z","Action":"pass","Package":"opencode-studio","Test":"Test130ProviderRetryAdvice/millisecond_priority","Elapsed":0}
+{"Time":"2026-12-14T15:14:26.211269064Z","Action":"run","Package":"opencode-studio","Test":"Test130ProviderRetryAdvice/fractional_seconds"}
+{"Time":"2026-12-14T15:14:26.21127062Z","Action":"output","Package":"opencode-studio","Test":"Test130ProviderRetryAdvice/fractional_seconds","Output":"=== RUN   Test130ProviderRetryAdvice/fractional_seconds\n"}
+{"Time":"2026-12-14T15:14:26.211535059Z","Action":"output","Package":"opencode-studio","Test":"Test130ProviderRetryAdvice/fractional_seconds","Output":"--- PASS: Test130ProviderRetryAdvice/fractional_seconds (0.00s)\n"}
+{"Time":"2026-12-14T15:14:26.211540081Z","Action":"pass","Package":"opencode-studio","Test":"Test130ProviderRetryAdvice/fractional_seconds","Elapsed":0}
+{"Time":"2026-12-14T15:14:26.211543797Z","Action":"run","Package":"opencode-studio","Test":"Test130ProviderRetryAdvice/over_budget_ms"}
+{"Time":"2026-12-14T15:14:26.211546327Z","Action":"output","Package":"opencode-studio","Test":"Test130ProviderRetryAdvice/over_budget_ms","Output":"=== RUN   Test130ProviderRetryAdvice/over_budget_ms\n"}
+{"Time":"2026-12-14T15:14:26.211614614Z","Action":"output","Package":"opencode-studio","Test":"Test130ProviderRetryAdvice/over_budget_ms","Output":"--- PASS: Test130ProviderRetryAdvice/over_budget_ms (0.00s)\n"}
+{"Time":"2026-12-14T15:14:26.211617592Z","Action":"pass","Package":"opencode-studio","Test":"Test130ProviderRetryAdvice/over_budget_ms","Elapsed":0}
+{"Time":"2026-12-14T15:14:26.211619715Z","Action":"run","Package":"opencode-studio","Test":"Test130ProviderRetryAdvice/overflow_seconds"}
+{"Time":"2026-12-14T15:14:26.211621534Z","Action":"output","Package":"opencode-studio","Test":"Test130ProviderRetryAdvice/overflow_seconds","Output":"=== RUN   Test130ProviderRetryAdvice/overflow_seconds\n"}
+{"Time":"2026-12-14T15:14:26.211637861Z","Action":"output","Package":"opencode-studio","Test":"Test130ProviderRetryAdvice/overflow_seconds","Output":"--- PASS: Test130ProviderRetryAdvice/overflow_seconds (0.00s)\n"}
+{"Time":"2026-12-14T15:14:26.211641108Z","Action":"pass","Package":"opencode-studio","Test":"Test130ProviderRetryAdvice/overflow_seconds","Elapsed":0}
+{"Time":"2026-12-14T15:14:26.211666426Z","Action":"run","Package":"opencode-studio","Test":"Test130ProviderRetryAdvice/invalid_ms_falls_back"}
+{"Time":"2026-12-14T15:14:26.21166961Z","Action":"output","Package":"opencode-studio","Test":"Test130ProviderRetryAdvice/invalid_ms_falls_back","Output":"=== RUN   Test130ProviderRetryAdvice/invalid_ms_falls_back\n"}
+{"Time":"2026-12-14T15:14:26.211743811Z","Action":"output","Package":"opencode-studio","Test":"Test130ProviderRetryAdvice/invalid_ms_falls_back","Output":"--- PASS: Test130ProviderRetryAdvice/invalid_ms_falls_back (0.00s)\n"}
+{"Time":"2026-12-14T15:14:26.211748293Z","Action":"pass","Package":"opencode-studio","Test":"Test130ProviderRetryAdvice/invalid_ms_falls_back","Elapsed":0}
+{"Time":"2026-12-14T15:14:26.211751185Z","Action":"run","Package":"opencode-studio","Test":"Test130ProviderRetryAdvice/auth_override_forbidden"}
+{"Time":"2026-12-14T15:14:26.211754736Z","Action":"output","Package":"opencode-studio","Test":"Test130ProviderRetryAdvice/auth_override_forbidden","Output":"=== RUN   Test130ProviderRetryAdvice/auth_override_forbidden\n"}
+{"Time":"2026-12-14T15:14:26.211787913Z","Action":"output","Package":"opencode-studio","Test":"Test130ProviderRetryAdvice/auth_override_forbidden","Output":"--- PASS: Test130ProviderRetryAdvice/auth_override_forbidden (0.00s)\n"}
+{"Time":"2026-12-14T15:14:26.211791332Z","Action":"pass","Package":"opencode-studio","Test":"Test130ProviderRetryAdvice/auth_override_forbidden","Elapsed":0}
+{"Time":"2026-12-14T15:14:26.211793717Z","Action":"run","Package":"opencode-studio","Test":"Test130ProviderRetryAdvice/bad_request_override_forbidden"}
+{"Time":"2026-12-14T15:14:26.211795369Z","Action":"output","Package":"opencode-studio","Test":"Test130ProviderRetryAdvice/bad_request_override_forbidden","Output":"=== RUN   Test130ProviderRetryAdvice/bad_request_override_forbidden\n"}
+{"Time":"2026-12-14T15:14:26.211828094Z","Action":"output","Package":"opencode-studio","Test":"Test130ProviderRetryAdvice/bad_request_override_forbidden","Output":"--- PASS: Test130ProviderRetryAdvice/bad_request_override_forbidden (0.00s)\n"}
+{"Time":"2026-12-14T15:14:26.211831065Z","Action":"pass","Package":"opencode-studio","Test":"Test130ProviderRetryAdvice/bad_request_override_forbidden","Elapsed":0}
+{"Time":"2026-12-14T15:14:26.211833398Z","Action":"run","Package":"opencode-studio","Test":"Test130ProviderRetryAdvice/ordinary_transient"}
+{"Time":"2026-12-14T15:14:26.211835048Z","Action":"output","Package":"opencode-studio","Test":"Test130ProviderRetryAdvice/ordinary_transient","Output":"=== RUN   Test130ProviderRetryAdvice/ordinary_transient\n"}
+{"Time":"2026-12-14T15:14:26.211853532Z","Action":"output","Package":"opencode-studio","Test":"Test130ProviderRetryAdvice/ordinary_transient","Output":"--- PASS: Test130ProviderRetryAdvice/ordinary_transient (0.00s)\n"}
+{"Time":"2026-12-14T15:14:26.211856648Z","Action":"pass","Package":"opencode-studio","Test":"Test130ProviderRetryAdvice/ordinary_transient","Elapsed":0}
+{"Time":"2026-12-14T15:14:26.211859328Z","Action":"output","Package":"opencode-studio","Test":"Test130ProviderRetryAdvice","Output":"--- PASS: Test130ProviderRetryAdvice (0.00s)\n"}
+{"Time":"2026-12-14T15:14:26.211862778Z","Action":"pass","Package":"opencode-studio","Test":"Test130ProviderRetryAdvice","Elapsed":0}
+{"Time":"2026-12-14T15:14:26.211865012Z","Action":"run","Package":"opencode-studio","Test":"Test130RetryDeadlineDoesNotRestart"}
+{"Time":"2026-12-14T15:14:26.211866512Z","Action":"output","Package":"opencode-studio","Test":"Test130RetryDeadlineDoesNotRestart","Output":"=== RUN   Test130RetryDeadlineDoesNotRestart\n"}
+{"Time":"2026-12-14T15:14:26.211889698Z","Action":"output","Package":"opencode-studio","Test":"Test130RetryDeadlineDoesNotRestart","Output":"--- PASS: Test130RetryDeadlineDoesNotRestart (0.00s)\n"}
+{"Time":"2026-12-14T15:14:26.211892682Z","Action":"pass","Package":"opencode-studio","Test":"Test130RetryDeadlineDoesNotRestart","Elapsed":0}
+{"Time":"2026-12-14T15:14:26.211920391Z","Action":"run","Package":"opencode-studio","Test":"Test130RetryAcrossProtocols"}
+{"Time":"2026-12-14T15:14:26.211922506Z","Action":"output","Package":"opencode-studio","Test":"Test130RetryAcrossProtocols","Output":"=== RUN   Test130RetryAcrossProtocols\n"}
+{"Time":"2026-12-14T15:14:26.211942754Z","Action":"run","Package":"opencode-studio","Test":"Test130RetryAcrossProtocols/chat_completions/veto=false"}
+{"Time":"2026-12-14T15:14:26.211964486Z","Action":"output","Package":"opencode-studio","Test":"Test130RetryAcrossProtocols/chat_completions/veto=false","Output":"=== RUN   Test130RetryAcrossProtocols/chat_completions/veto=false\n"}
+{"Time":"2026-12-14T15:14:27.219168971Z","Action":"output","Package":"opencode-studio","Test":"Test130RetryAcrossProtocols/chat_completions/veto=false","Output":"--- PASS: Test130RetryAcrossProtocols/chat_completions/veto=false (1.00s)\n"}
+{"Time":"2026-12-14T15:14:27.220444702Z","Action":"pass","Package":"opencode-studio","Test":"Test130RetryAcrossProtocols/chat_completions/veto=false","Elapsed":1}
+{"Time":"2026-12-14T15:14:27.220501774Z","Action":"run","Package":"opencode-studio","Test":"Test130RetryAcrossProtocols/chat_completions/veto=true"}
+{"Time":"2026-12-14T15:14:27.220510275Z","Action":"output","Package":"opencode-studio","Test":"Test130RetryAcrossProtocols/chat_completions/veto=true","Output":"=== RUN   Test130RetryAcrossProtocols/chat_completions/veto=true\n"}
+{"Time":"2026-12-14T15:14:27.220516908Z","Action":"output","Package":"opencode-studio","Test":"Test130RetryAcrossProtocols/chat_completions/veto=true","Output":"--- PASS: Test130RetryAcrossProtocols/chat_completions/veto=true (0.00s)\n"}
+{"Time":"2026-12-14T15:14:27.220521071Z","Action":"pass","Package":"opencode-studio","Test":"Test130RetryAcrossProtocols/chat_completions/veto=true","Elapsed":0}
+{"Time":"2026-12-14T15:14:27.220524851Z","Action":"run","Package":"opencode-studio","Test":"Test130RetryAcrossProtocols/responses/veto=false"}
+{"Time":"2026-12-14T15:14:27.220528107Z","Action":"output","Package":"opencode-studio","Test":"Test130RetryAcrossProtocols/responses/veto=false","Output":"=== RUN   Test130RetryAcrossProtocols/responses/veto=false\n"}
+{"Time":"2026-12-14T15:14:28.23217063Z","Action":"output","Package":"opencode-studio","Test":"Test130RetryAcrossProtocols/responses/veto=false","Output":"--- PASS: Test130RetryAcrossProtocols/responses/veto=false (1.00s)\n"}
+{"Time":"2026-12-14T15:14:28.232201982Z","Action":"pass","Package":"opencode-studio","Test":"Test130RetryAcrossProtocols/responses/veto=false","Elapsed":1}
+{"Time":"2026-12-14T15:14:28.232206956Z","Action":"run","Package":"opencode-studio","Test":"Test130RetryAcrossProtocols/responses/veto=true"}
+{"Time":"2026-12-14T15:14:28.232209497Z","Action":"output","Package":"opencode-studio","Test":"Test130RetryAcrossProtocols/responses/veto=true","Output":"=== RUN   Test130RetryAcrossProtocols/responses/veto=true\n"}
+{"Time":"2026-12-14T15:14:28.232212634Z","Action":"output","Package":"opencode-studio","Test":"Test130RetryAcrossProtocols/responses/veto=true","Output":"--- PASS: Test130RetryAcrossProtocols/responses/veto=true (0.01s)\n"}
+{"Time":"2026-12-14T15:14:28.232215226Z","Action":"pass","Package":"opencode-studio","Test":"Test130RetryAcrossProtocols/responses/veto=true","Elapsed":0.01}
+{"Time":"2026-12-14T15:14:28.232239132Z","Action":"run","Package":"opencode-studio","Test":"Test130RetryAcrossProtocols/anthropic_messages/veto=false"}
+{"Time":"2026-12-14T15:14:28.232241173Z","Action":"output","Package":"opencode-studio","Test":"Test130RetryAcrossProtocols/anthropic_messages/veto=false","Output":"=== RUN   Test130RetryAcrossProtocols/anthropic_messages/veto=false\n"}
+{"Time":"2026-12-14T15:14:29.233391064Z","Action":"output","Package":"opencode-studio","Test":"Test130RetryAcrossProtocols/anthropic_messages/veto=false","Output":"--- PASS: Test130RetryAcrossProtocols/anthropic_messages/veto=false (1.00s)\n"}
+{"Time":"2026-12-14T15:14:29.233427608Z","Action":"pass","Package":"opencode-studio","Test":"Test130RetryAcrossProtocols/anthropic_messages/veto=false","Elapsed":1}
+{"Time":"2026-12-14T15:14:29.233434332Z","Action":"run","Package":"opencode-studio","Test":"Test130RetryAcrossProtocols/anthropic_messages/veto=true"}
+{"Time":"2026-12-14T15:14:29.233437525Z","Action":"output","Package":"opencode-studio","Test":"Test130RetryAcrossProtocols/anthropic_messages/veto=true","Output":"=== RUN   Test130RetryAcrossProtocols/anthropic_messages/veto=true\n"}
+{"Time":"2026-12-14T15:14:29.23403719Z","Action":"output","Package":"opencode-studio","Test":"Test130RetryAcrossProtocols/anthropic_messages/veto=true","Output":"--- PASS: Test130RetryAcrossProtocols/anthropic_messages/veto=true (0.00s)\n"}
+{"Time":"2026-12-14T15:14:29.234060896Z","Action":"pass","Package":"opencode-studio","Test":"Test130RetryAcrossProtocols/anthropic_messages/veto=true","Elapsed":0}
+{"Time":"2026-12-14T15:14:29.234090199Z","Action":"output","Package":"opencode-studio","Test":"Test130RetryAcrossProtocols","Output":"--- PASS: Test130RetryAcrossProtocols (3.02s)\n"}
+{"Time":"2026-12-14T15:14:29.234094876Z","Action":"pass","Package":"opencode-studio","Test":"Test130RetryAcrossProtocols","Elapsed":3.02}
+{"Time":"2026-12-14T15:14:29.23410337Z","Action":"output","Package":"opencode-studio","Output":"PASS\n"}
+{"Time":"2026-12-14T15:14:29.235452035Z","Action":"output","Package":"opencode-studio","Output":"ok  \topencode-studio\t3.033s\n"}
+{"Time":"2026-12-14T15:14:29.235551182Z","Action":"pass","Package":"opencode-studio","Elapsed":3.034}

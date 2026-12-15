@@ -1,0 +1,52 @@
+TAP version 13
+# PASS: local diagnostics filters, paging, safe text, close and stale-response protection
+# Subtest: tests/browser-diagnostics.test.js
+ok 1 - tests/browser-diagnostics.test.js
+  ---
+  duration_ms: 94.331265
+  type: 'test'
+  ...
+# PASS: obsolete and cross-chat job responses ignored
+# Subtest: tests/jobs-regression.test.js
+ok 2 - tests/jobs-regression.test.js
+  ---
+  duration_ms: 131.668978
+  type: 'test'
+  ...
+# PASS: Markdown DOM contract, code copy, partial fence, HTML/URL safety
+# Subtest: tests/markdown.test.js
+ok 3 - tests/markdown.test.js
+  ---
+  duration_ms: 94.655762
+  type: 'test'
+  ...
+# PASS: model search/group/select, editor drafts/tabs/find/save, Git line numbering/revert, graphical MCP create and argument boundaries
+# Subtest: tests/studio-tools.test.js
+ok 4 - tests/studio-tools.test.js
+  ---
+  duration_ms: 431.73132
+  type: 'test'
+  ...
+# VT renderer tests passed
+# Subtest: tests/terminal-vt.test.js
+ok 5 - tests/terminal-vt.test.js
+  ---
+  duration_ms: 415.732702
+  type: 'test'
+  ...
+# PASS: workbench DOM contract — keyed reuse, open state, scroll anchor, follow, message lookup, tool state, context meter, activity, layout save
+# Subtest: tests/workbench.test.js
+ok 6 - tests/workbench.test.js
+  ---
+  duration_ms: 263.269512
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 557.657504

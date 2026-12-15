@@ -1,0 +1,189 @@
+{
+  "version": "0.13.3",
+  "base": "0.13.2",
+  "evaluation": "deterministic synthetic repository and real runtime with simulated model; not live LLM or Windows execution",
+  "full_repo_map_181_files": {
+    "uncached": {
+      "runs": [
+        {
+          "iterations": 6,
+          "ns_per_op": 52219792,
+          "bytes_per_op": 25522370,
+          "allocs_per_op": 324350
+        },
+        {
+          "iterations": 6,
+          "ns_per_op": 66028970,
+          "bytes_per_op": 25496118,
+          "allocs_per_op": 324319
+        },
+        {
+          "iterations": 6,
+          "ns_per_op": 60548466,
+          "bytes_per_op": 25517844,
+          "allocs_per_op": 324356
+        }
+      ],
+      "median_ns_per_op": 60548466,
+      "median_bytes_per_op": 25517844,
+      "median_allocs_per_op": 324350
+    },
+    "cold": {
+      "runs": [
+        {
+          "iterations": 7,
+          "ns_per_op": 53388846,
+          "bytes_per_op": 26587435,
+          "allocs_per_op": 361686
+        },
+        {
+          "iterations": 6,
+          "ns_per_op": 58633650,
+          "bytes_per_op": 26620158,
+          "allocs_per_op": 361711
+        },
+        {
+          "iterations": 6,
+          "ns_per_op": 51557992,
+          "bytes_per_op": 26599637,
+          "allocs_per_op": 361720
+        }
+      ],
+      "median_ns_per_op": 53388846,
+      "median_bytes_per_op": 26599637,
+      "median_allocs_per_op": 361711
+    },
+    "warm": {
+      "runs": [
+        {
+          "iterations": 15,
+          "ns_per_op": 21100902,
+          "bytes_per_op": 13114132,
+          "allocs_per_op": 81851
+        },
+        {
+          "iterations": 19,
+          "ns_per_op": 20524615,
+          "bytes_per_op": 13118871,
+          "allocs_per_op": 81862
+        },
+        {
+          "iterations": 19,
+          "ns_per_op": 21652522,
+          "bytes_per_op": 13106912,
+          "allocs_per_op": 81854
+        }
+      ],
+      "median_ns_per_op": 21100902,
+      "median_bytes_per_op": 13114132,
+      "median_allocs_per_op": 81854
+    }
+  },
+  "symbol_cache_180_files": {
+    "uncached": {
+      "runs": [
+        {
+          "iterations": 20,
+          "ns_per_op": 19111937,
+          "bytes_per_op": 12390367,
+          "allocs_per_op": 242452
+        },
+        {
+          "iterations": 16,
+          "ns_per_op": 19620977,
+          "bytes_per_op": 12391569,
+          "allocs_per_op": 242458
+        },
+        {
+          "iterations": 20,
+          "ns_per_op": 18896329,
+          "bytes_per_op": 12390778,
+          "allocs_per_op": 242454
+        }
+      ],
+      "median_ns_per_op": 19111937,
+      "median_bytes_per_op": 12390778,
+      "median_allocs_per_op": 242454
+    },
+    "warm": {
+      "runs": [
+        {
+          "iterations": 969,
+          "ns_per_op": 389877,
+          "bytes_per_op": 0,
+          "allocs_per_op": 0
+        },
+        {
+          "iterations": 814,
+          "ns_per_op": 376050,
+          "bytes_per_op": 0,
+          "allocs_per_op": 0
+        },
+        {
+          "iterations": 873,
+          "ns_per_op": 382436,
+          "bytes_per_op": 0,
+          "allocs_per_op": 0
+        }
+      ],
+      "median_ns_per_op": 382436,
+      "median_bytes_per_op": 0,
+      "median_allocs_per_op": 0
+    },
+    "one_changed": {
+      "runs": [
+        {
+          "iterations": 636,
+          "ns_per_op": 527475,
+          "bytes_per_op": 77207,
+          "allocs_per_op": 1558
+        },
+        {
+          "iterations": 642,
+          "ns_per_op": 532019,
+          "bytes_per_op": 77211,
+          "allocs_per_op": 1558
+        },
+        {
+          "iterations": 693,
+          "ns_per_op": 514542,
+          "bytes_per_op": 77226,
+          "allocs_per_op": 1558
+        }
+      ],
+      "median_ns_per_op": 527475,
+      "median_bytes_per_op": 77211,
+      "median_allocs_per_op": 1558
+    }
+  },
+  "go_tests": {
+    "top_level": 255,
+    "unique_nodes": 478,
+    "packages": 15,
+    "failures": 0,
+    "original_harness_audit_pass": 36,
+    "method": "initial run interrupted, remaining 23 root tests completed separately; union of passing nodes; internal packages rerun"
+  },
+  "checks": {
+    "go_vet": "pass",
+    "frontend_6_scripts": "pass",
+    "repomap_race": "pass",
+    "full_race": "not_run",
+    "windows_gui_cross_compile": "pass",
+    "windows_benchmark_cross_compile": "pass",
+    "windows_gui_execution": "not_run",
+    "real_qwen": "not_run"
+  },
+  "artifacts": {
+    "OpenCodeStudio_0.13.3.exe": {
+      "bytes": 10163200,
+      "sha256": "69add5e71ac8020ed373ab5beaaa607f9e2b66b1604bbb9fb62fb1c386cf2e02",
+      "embedded_webview2_loader_exact_bytes": true
+    },
+    "StudioBenchmark_0133.exe": {
+      "bytes": 10163200,
+      "sha256": "7032610caf6c538bebc203357030241e980b9168fa5a999fb3886ef0716fcc79",
+      "embedded_webview2_loader_exact_bytes": true
+    }
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "version": "0.13.6",
+  "baseline": "0.13.5 source; within-version legacy single subagent vs new group, deterministic HTTP model",
+  "method": "real Runtime, read-only child tools, independently checked result file and unchanged source; synthetic model, no Qwen inference",
+  "runs": [
+    {
+      "scenario": "parallel0_reusefalse",
+      "parent_turns": 3,
+      "child_turns": 6,
+      "total_turns": 9,
+      "estimated_input_tokens": 20548,
+      "independent_artifact_passed": true
+    },
+    {
+      "scenario": "parallel1_reusefalse",
+      "parent_turns": 3,
+      "child_turns": 6,
+      "total_turns": 9,
+      "estimated_input_tokens": 21749,
+      "independent_artifact_passed": true
+    },
+    {
+      "scenario": "parallel2_reusefalse",
+      "parent_turns": 3,
+      "child_turns": 6,
+      "total_turns": 9,
+      "estimated_input_tokens": 21749,
+      "independent_artifact_passed": true
+    },
+    {
+      "scenario": "parallel0_reusetrue",
+      "parent_turns": 3,
+      "child_turns": 6,
+      "total_turns": 9,
+      "estimated_input_tokens": 20662,
+      "independent_artifact_passed": true
+    },
+    {
+      "scenario": "parallel1_reusetrue",
+      "parent_turns": 3,
+      "child_turns": 4,
+      "total_turns": 7,
+      "estimated_input_tokens": 19993,
+      "independent_artifact_passed": true
+    },
+    {
+      "scenario": "parallel2_reusetrue",
+      "parent_turns": 3,
+      "child_turns": 5,
+      "total_turns": 8,
+      "estimated_input_tokens": 20906,
+      "independent_artifact_passed": true
+    }
+  ],
+  "regression": {
+    "passed_unique_test_nodes": 503,
+    "passed_top_level_tests": 266,
+    "passed_packages": 15,
+    "recorded_failures": 0,
+    "harness_audit_seed_cases": 36,
+    "note": "initial full run interrupted by environment timeout; remaining root tests rerun to exit 0, logs merged by package/test name",
+    "targeted_race": "passed",
+    "full_race": "not run",
+    "go_vet": "passed",
+    "node_tests": 6,
+    "windows_cross_compile": "passed",
+    "windows_real_device": "not run"
+  },
+  "sha256": {
+    "OpenCodeStudio_0.13.6.exe": "48adfb9668440e56262999902e86aac27722328e88131868a8ca487405c38ecd",
+    "StudioBenchmark_0136.exe": "b9a44dc1983caf9d6993cd89e5c88a26ca38a0666650076d696c6bcb7e8fb61e"
+  }
+}

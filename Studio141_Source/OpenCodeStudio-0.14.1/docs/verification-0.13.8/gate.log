@@ -1,0 +1,4 @@
+pair 1 baseline=41/44 candidate=44/44 old-suite requests=165/165
+pair 2 baseline=41/44 candidate=44/44 old-suite requests=165/165
+pair 3 baseline=41/44 candidate=44/44 old-suite requests=165/165
+GATE PASS (deterministic audit only)

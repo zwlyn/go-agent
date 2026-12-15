@@ -1,0 +1,19 @@
+=== RUN   Test118ContextProjection
+--- PASS: Test118ContextProjection (0.00s)
+=== RUN   Test118LargeReadWorkload
+    efficiency118_test.go:112: main=8 summary=0 estimated_prompt_total=112510 peak=20235 state=succeeded recovered=true
+--- PASS: Test118LargeReadWorkload (0.14s)
+=== RUN   Test123SmallWindowHistory
+    stress123_test.go:180: main=5 summaries=1 checkpoint=5 exact=true
+--- PASS: Test123SmallWindowHistory (0.09s)
+=== RUN   Test124SummaryPacking
+    stress124_test.go:57: summary_requests=1 estimated_total=5619 first=true last=true
+--- PASS: Test124SummaryPacking (0.00s)
+=== RUN   Test124CompletionHintLifecycle
+=== RUN   Test124CompletionHintLifecycle/false
+=== RUN   Test124CompletionHintLifecycle/true
+--- PASS: Test124CompletionHintLifecycle (0.14s)
+    --- PASS: Test124CompletionHintLifecycle/false (0.09s)
+    --- PASS: Test124CompletionHintLifecycle/true (0.05s)
+PASS
+ok  	opencode-studio	0.373s

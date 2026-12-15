@@ -1,0 +1,4 @@
+GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -ldflags="-s -w -H windowsgui": exit 0
+Windows test binary cross-build: exit 0
+/mnt/data/OpenCodeStudio_0.11.8.exe: PE32+ executable for MS Windows 6.01 (GUI), x86-64, 8 sections
+c8d4f35862c7ae37d3536f7d92c27e9646eccac191ae7ac8f83bf8a129229f3a  /mnt/data/OpenCodeStudio_0.11.8.exe

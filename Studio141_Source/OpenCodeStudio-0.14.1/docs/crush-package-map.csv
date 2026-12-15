@@ -1,0 +1,97 @@
+目录,生产Go文件,生产行数,测试Go文件,直接内部依赖(平台并集)
+.,1,26,0,internal/cmd; internal/dns
+internal/agent,36,11753,71,internal/agent/hyper; internal/agent/notify; internal/agent/prompt; internal/agent/tools; internal/agent/tools/mcp; internal/compaction; internal/config; internal/csync; internal/discover; internal/event; internal/filepathext; internal/filetracker; internal/gateway; internal/history; internal/hooks; internal/httpx; internal/ledger; internal/log; internal/lsp; internal/mcpname; internal/message; internal/oauth; internal/oauth/copilot; internal/oauth/openai; internal/permission; internal/plan; internal/proto; internal/pubsub; internal/question; internal/session; internal/shell; internal/skills; internal/stringext; internal/terminal; internal/version
+internal/agent/agenttest,1,72,0,internal/agent; internal/config; internal/message; internal/permission; internal/session
+internal/agent/hyper,1,200,1,
+internal/agent/notify,1,92,0,
+internal/agent/prompt,1,387,2,internal/config; internal/filepathext; internal/gitutil; internal/home; internal/shell; internal/skills
+internal/agent/tools,48,11399,35,internal/agent/tools/mcp; internal/compaction; internal/config; internal/csync; internal/diff; internal/filepathext; internal/filetracker; internal/fsext; internal/history; internal/ledger; internal/log; internal/lsp; internal/mcpname; internal/message; internal/permission; internal/pubsub; internal/question; internal/session; internal/shell; internal/skills; internal/terminal; internal/version
+internal/agent/tools/mcp,8,2688,11,internal/config; internal/csync; internal/home; internal/oauth; internal/oauth/mcp; internal/permission; internal/pubsub; internal/shell; internal/version
+internal/ansiext,1,25,0,
+internal/apigen,4,543,1,
+internal/app,6,1712,9,internal/agent; internal/agent/notify; internal/agent/tools; internal/agent/tools/mcp; internal/clipboard; internal/config; internal/csync; internal/db; internal/event; internal/filetracker; internal/format; internal/herdr; internal/history; internal/hooks; internal/ledger; internal/log; internal/lsp; internal/mcpname; internal/message; internal/permission; internal/pinentry; internal/pubsub; internal/question; internal/session; internal/shell; internal/skills; internal/sshaskpass; internal/terminal; internal/ui/anim; internal/ui/styles; internal/update; internal/version
+internal/backend,16,3715,23,internal/agent; internal/agent/notify; internal/agent/tools/mcp; internal/app; internal/commands; internal/compaction; internal/config; internal/csync; internal/db; internal/dirid; internal/gitutil; internal/history; internal/lsp; internal/message; internal/oauth; internal/permission; internal/pinentry; internal/projects; internal/proto; internal/pubsub; internal/question; internal/session; internal/shell; internal/skills; internal/sshaskpass; internal/terminal; internal/ui/styles; internal/version
+internal/client,11,2499,7,internal/config; internal/message; internal/oauth; internal/proto; internal/pubsub; internal/server
+internal/clipboard,3,151,0,
+internal/cmd,26,6638,29,internal/agent/hyper; internal/agent/tools; internal/app; internal/client; internal/config; internal/db; internal/discover; internal/env; internal/event; internal/format; internal/herdr; internal/home; internal/lock; internal/log; internal/login; internal/logout; internal/message; internal/oauth/copilot; internal/permission; internal/pinentry; internal/plugins; internal/projects; internal/proto; internal/pubsub; internal/server; internal/session; internal/skills; internal/sshaskpass; internal/ui/anim; internal/ui/chat; internal/ui/common; internal/ui/exitbanner; internal/ui/keyhint; internal/ui/model; internal/ui/styles; internal/usage; internal/version; internal/workspace
+internal/commands,1,242,1,internal/agent/tools/mcp; internal/config; internal/home; internal/skills
+internal/compaction,6,1525,6,internal/message
+internal/config,24,7668,64,internal/agent/hyper; internal/csync; internal/discover; internal/env; internal/filepathext; internal/fsext; internal/gateway; internal/home; internal/hooks; internal/jq; internal/lock; internal/oauth; internal/oauth/copilot; internal/oauth/generic; internal/oauth/grok; internal/oauth/hyper; internal/oauth/openai; internal/permission; internal/plugins; internal/shell; internal/shellconfig
+internal/csync,5,408,4,
+internal/db,17,3426,4,internal/dirid; internal/lock; internal/version
+internal/diff,1,29,0,
+internal/diffdetect,1,36,1,
+internal/dirid,3,156,1,
+internal/discover,8,878,7,internal/jq; internal/oauth
+internal/dns,1,41,0,
+internal/env,1,53,1,
+internal/event,4,397,1,internal/version
+internal/filepathext,1,52,1,
+internal/filetracker,1,88,1,internal/db
+internal/format,1,83,0,internal/ui/anim
+internal/fsext,17,1607,12,internal/csync; internal/home
+internal/gateway,2,395,2,internal/jq; internal/oauth
+internal/gitutil,1,83,1,
+internal/herdr,2,552,3,internal/agent/notify; internal/message; internal/permission; internal/proto; internal/pubsub
+internal/history,1,215,1,internal/db; internal/pubsub
+internal/home,1,82,3,
+internal/hooks,5,917,1,internal/mcpname; internal/shell
+internal/httpx,1,23,1,
+internal/jq,1,93,1,
+internal/ledger,1,282,1,internal/compaction; internal/db
+internal/lock,3,196,1,
+internal/log,2,377,3,internal/event
+internal/login,3,817,2,internal/oauth; internal/oauth/copilot; internal/oauth/generic; internal/oauth/grok; internal/oauth/hyper; internal/oauth/openai; internal/ui/keyhint
+internal/logout,4,413,1,internal/ui/keyhint
+internal/lsp,5,2109,6,internal/config; internal/csync; internal/fsext; internal/home
+internal/lsp/lsptest,1,127,0,internal/config
+internal/mcpname,1,169,1,
+internal/message,4,1765,7,internal/db; internal/mcpname; internal/pubsub; internal/stringext
+internal/oauth,5,659,4,
+internal/oauth/callback,1,176,2,
+internal/oauth/copilot,5,341,2,internal/log; internal/oauth
+internal/oauth/generic,4,904,1,internal/oauth; internal/oauth/callback
+internal/oauth/grok,4,701,4,internal/oauth; internal/oauth/callback
+internal/oauth/hyper,1,283,0,internal/agent/hyper; internal/event; internal/oauth
+internal/oauth/mcp,2,850,1,internal/oauth; internal/oauth/callback
+internal/oauth/openai,4,631,4,internal/oauth; internal/oauth/callback
+internal/permission,1,562,3,internal/csync; internal/pubsub
+internal/permission/testutil,2,98,0,internal/permission; internal/pubsub
+internal/pinentry,17,2073,6,internal/pubsub
+internal/plan,2,161,2,
+internal/plugins,6,1132,6,internal/fsext; internal/version
+internal/projects,1,157,1,internal/config; internal/lock
+internal/proto,14,2493,5,internal/agent/tools; internal/compaction; internal/config; internal/lsp; internal/message; internal/oauth; internal/permission
+internal/pubsub,2,486,1,
+internal/question,1,370,1,internal/pubsub
+internal/server,20,4391,24,internal/agent/notify; internal/agent/tools; internal/agent/tools/mcp; internal/apigen; internal/app; internal/backend; internal/config; internal/history; internal/lock; internal/message; internal/permission; internal/pinentry; internal/proto; internal/pubsub; internal/question; internal/session; internal/skills; internal/sshaskpass; internal/terminal
+internal/session,2,595,3,internal/db; internal/event; internal/pubsub
+internal/shell,25,5947,26,internal/clipboard; internal/csync; internal/filepathext; internal/message; internal/pinentry; internal/sshaskpass
+internal/shellconfig,12,1855,10,internal/shell; internal/version
+internal/skills,6,1008,7,internal/fsext; internal/home; internal/pubsub
+internal/sshaskpass,5,955,3,internal/pubsub
+internal/stringext,1,42,1,
+internal/terminal,1,274,1,internal/pubsub; internal/shell
+internal/ui/anim,1,578,2,internal/csync
+internal/ui/attachments,1,238,1,internal/message; internal/ui/styles
+internal/ui/chat,31,10452,49,internal/agent; internal/agent/tools; internal/compaction; internal/config; internal/diff; internal/diffdetect; internal/fsext; internal/home; internal/hooks; internal/mcpname; internal/message; internal/plan; internal/question; internal/session; internal/stringext; internal/ui/anim; internal/ui/attachments; internal/ui/common; internal/ui/diffview; internal/ui/list; internal/ui/styles; internal/ui/util
+internal/ui/common,13,1632,8,internal/agent/hyper; internal/clipboard; internal/config; internal/home; internal/ui/diffview; internal/ui/notification; internal/ui/styles; internal/ui/util; internal/ui/xchroma; internal/usage; internal/workspace
+internal/ui/completions,3,808,3,internal/agent/tools/mcp; internal/fsext; internal/ui/list
+internal/ui/dialog,60,18271,51,internal/agent/tools; internal/agent/tools/mcp; internal/commands; internal/compaction; internal/config; internal/fsext; internal/home; internal/mcpname; internal/message; internal/oauth; internal/oauth/copilot; internal/oauth/generic; internal/oauth/grok; internal/oauth/hyper; internal/oauth/openai; internal/permission; internal/pinentry; internal/question; internal/session; internal/shell; internal/skills; internal/sshaskpass; internal/stringext; internal/ui/common; internal/ui/image; internal/ui/keyhint; internal/ui/list; internal/ui/notification; internal/ui/styles; internal/ui/util
+internal/ui/diffview,4,1092,4,internal/ansiext; internal/ui/xchroma
+internal/ui/exitbanner,1,112,1,internal/config; internal/session; internal/ui/logo; internal/ui/styles; internal/version
+internal/ui/image,1,286,1,internal/ui/image/paintbrush; internal/ui/util
+internal/ui/image/paintbrush,7,783,1,
+internal/ui/keyhint,1,156,1,internal/config
+internal/ui/list,5,1619,2,internal/stringext; internal/ui/styles
+internal/ui/logo,3,608,0,internal/ui/styles
+internal/ui/logo/example,1,49,0,internal/ui/logo; internal/ui/styles
+internal/ui/model,34,15863,65,internal/agent; internal/agent/hyper; internal/agent/notify; internal/agent/tools; internal/agent/tools/mcp; internal/app; internal/clipboard; internal/commands; internal/compaction; internal/config; internal/diff; internal/event; internal/fsext; internal/history; internal/home; internal/lsp; internal/message; internal/permission; internal/pinentry; internal/plan; internal/proto; internal/pubsub; internal/question; internal/session; internal/shell; internal/skills; internal/sshaskpass; internal/stringext; internal/terminal; internal/ui/anim; internal/ui/attachments; internal/ui/chat; internal/ui/common; internal/ui/completions; internal/ui/dialog; internal/ui/image; internal/ui/keyhint; internal/ui/list; internal/ui/logo; internal/ui/notification; internal/ui/styles; internal/ui/util; internal/usage; internal/version; internal/workspace
+internal/ui/notification,9,319,1,
+internal/ui/styles,7,4373,7,internal/config; internal/ui/diffview
+internal/ui/util,1,101,0,
+internal/ui/xchroma,1,103,2,
+internal/update,1,118,1,
+internal/usage,1,286,1,internal/oauth
+internal/version,1,53,0,
+internal/workspace,3,3052,5,internal/agent; internal/agent/notify; internal/agent/tools; internal/agent/tools/mcp; internal/app; internal/client; internal/commands; internal/compaction; internal/config; internal/csync; internal/gitutil; internal/herdr; internal/history; internal/log; internal/lsp; internal/message; internal/oauth; internal/permission; internal/pinentry; internal/proto; internal/pubsub; internal/question; internal/server; internal/session; internal/shell; internal/skills; internal/sshaskpass; internal/terminal; internal/ui/util; internal/version

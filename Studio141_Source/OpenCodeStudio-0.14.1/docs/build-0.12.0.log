@@ -1,0 +1,3 @@
+GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -ldflags="-s -w -H windowsgui": exit 0
+/mnt/data/OpenCodeStudio_0.12.0.exe: PE32+ executable for MS Windows 6.01 (GUI), x86-64, 8 sections
+7adfb054e8055603354cb7a33da45c82bd146b70b4bace9a51c1545a5796d45c  /mnt/data/OpenCodeStudio_0.12.0.exe

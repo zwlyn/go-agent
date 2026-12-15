@@ -1,0 +1,5 @@
+=== RUN   Test125WorkingMemoryRuntime
+    taskstate125_test.go:116: rounds=6 summary=2 main_input_est=43939 summary_input_est=2051 state=succeeded memory=true stale=true
+--- PASS: Test125WorkingMemoryRuntime (0.16s)
+PASS
+ok  	opencode-studio	0.165s

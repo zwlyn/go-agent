@@ -1,0 +1,4 @@
+d6f17f74bcfaca4d18e8e54944b5be5deff4197aa455ba6a46f2993a58f8c149  /mnt/data/files/eino-main.zip
+f2d50cb1fab4557a48293e9071df1e97073237859d5e619fc3073d0ebff879af  /mnt/data/files/adk-go-main.zip
+6fd0325fac1302f858cba6e524c8d68a29f6a985492e06903c6039cb45734c80  /mnt/data/files/pi-main.zip
+778983efb9627a6727b89b6688a7785b4d585be62bc9a21c2d18e0fc5665b850  /mnt/data/files/codex-main.zip

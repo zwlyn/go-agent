@@ -1,0 +1,9 @@
+{
+  "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "owner": "legacy-fixture",
+  "kind": "shell",
+  "description": "synthetic job",
+  "status": "running",
+  "started": 1760000000000,
+  "logID": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+}

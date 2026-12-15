@@ -1,0 +1,10 @@
+ok  	opencode-studio	12.996s
+ok  	opencode-studio/internal/eventbus	0.019s
+ok  	opencode-studio/internal/jobs	0.082s
+ok  	opencode-studio/internal/message	0.019s
+ok  	opencode-studio/internal/permission	0.008s
+ok  	opencode-studio/internal/runcontrol	0.011s
+ok  	opencode-studio/internal/session	0.024s
+ok  	opencode-studio/internal/spreadsheet	0.030s
+ok  	opencode-studio/internal/storage	0.013s
+ok  	opencode-studio/internal/toolengine	0.006s

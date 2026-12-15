@@ -1,0 +1,113 @@
+=== RUN   TestTB41SessionOffline
+Round 1: 20 tools; write /mnt/data/tb41_session_run_0140/001.response.json atomically
+Round 2: 20 tools; write /mnt/data/tb41_session_run_0140/002.response.json atomically
+Round 3: 20 tools; write /mnt/data/tb41_session_run_0140/003.response.json atomically
+Round 4: 20 tools; write /mnt/data/tb41_session_run_0140/004.response.json atomically
+Round 5: 20 tools; write /mnt/data/tb41_session_run_0140/005.response.json atomically
+Round 6: 20 tools; write /mnt/data/tb41_session_run_0140/006.response.json atomically
+Round 7: 0 tools; write /mnt/data/tb41_session_run_0140/007.response.json atomically
+Round 8: 20 tools; write /mnt/data/tb41_session_run_0140/008.response.json atomically
+Round 9: 20 tools; write /mnt/data/tb41_session_run_0140/009.response.json atomically
+Round 10: 20 tools; write /mnt/data/tb41_session_run_0140/010.response.json atomically
+Round 11: 0 tools; write /mnt/data/tb41_session_run_0140/011.response.json atomically
+{
+  "attempts": 11,
+  "model": "current-session interactive bridge",
+  "official": false,
+  "protected_files_unchanged": true,
+  "requests": [
+    {
+      "round": 1,
+      "tools": 20,
+      "request_bytes": 16767,
+      "estimated_input_tokens": 5618,
+      "tool_calls": 8,
+      "bridge_wait_ms": 112
+    },
+    {
+      "round": 2,
+      "tools": 20,
+      "request_bytes": 32482,
+      "estimated_input_tokens": 10973,
+      "tool_calls": 3,
+      "bridge_wait_ms": 104
+    },
+    {
+      "round": 3,
+      "tools": 20,
+      "request_bytes": 36087,
+      "estimated_input_tokens": 12232,
+      "tool_calls": 5,
+      "bridge_wait_ms": 201
+    },
+    {
+      "round": 4,
+      "tools": 20,
+      "request_bytes": 46319,
+      "estimated_input_tokens": 15741,
+      "tool_calls": 2,
+      "bridge_wait_ms": 101
+    },
+    {
+      "round": 5,
+      "tools": 20,
+      "request_bytes": 47261,
+      "estimated_input_tokens": 16093,
+      "tool_calls": 1,
+      "bridge_wait_ms": 100
+    },
+    {
+      "round": 6,
+      "tools": 20,
+      "request_bytes": 47844,
+      "estimated_input_tokens": 16312,
+      "tool_calls": 0,
+      "bridge_wait_ms": 101
+    },
+    {
+      "round": 7,
+      "tools": 0,
+      "request_bytes": 40824,
+      "estimated_input_tokens": 13689,
+      "tool_calls": 0,
+      "bridge_wait_ms": 14101
+    },
+    {
+      "round": 8,
+      "tools": 20,
+      "request_bytes": 49263,
+      "estimated_input_tokens": 16813,
+      "tool_calls": 2,
+      "bridge_wait_ms": 27401
+    },
+    {
+      "round": 9,
+      "tools": 20,
+      "request_bytes": 54476,
+      "estimated_input_tokens": 18595,
+      "tool_calls": 3,
+      "bridge_wait_ms": 17800
+    },
+    {
+      "round": 10,
+      "tools": 20,
+      "request_bytes": 61221,
+      "estimated_input_tokens": 20900,
+      "tool_calls": 0,
+      "bridge_wait_ms": 13600
+    },
+    {
+      "round": 11,
+      "tools": 0,
+      "request_bytes": 46836,
+      "estimated_input_tokens": 15705,
+      "tool_calls": 0,
+      "bridge_wait_ms": 10901
+    }
+  ],
+  "runtime_state": "succeeded",
+  "task": "session-window-debug"
+}
+--- PASS: TestTB41SessionOffline (89.52s)
+PASS
+ok  	opencode-studio	89.531s

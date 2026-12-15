@@ -1,0 +1,5 @@
+=== RUN   Test126AutomaticRecallRuntime
+    automatic126_test.go:124: rounds=7 summary=2 main_input_est=51990 summary_input_est=1927 state=succeeded auto_recalled=false explicit_recall=true
+--- PASS: Test126AutomaticRecallRuntime (0.13s)
+PASS
+ok  	opencode-studio	0.139s

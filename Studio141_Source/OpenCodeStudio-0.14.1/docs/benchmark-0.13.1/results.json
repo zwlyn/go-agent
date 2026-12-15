@@ -1,0 +1,211 @@
+{
+  "version": "0.13.1",
+  "evaluation": "deterministic mock provider with actual harness, filesystem and independent artifact assertions",
+  "cases": [
+    {
+      "aborted_steps": 0,
+      "artifact_pass": true,
+      "case": "goal_baseline",
+      "estimated_input_tokens": 15379,
+      "executed_steps": 0,
+      "expected_complete": true,
+      "fast_advances": 0,
+      "phase": "",
+      "projection_errors": 0,
+      "requests": 3,
+      "state": "succeeded"
+    },
+    {
+      "aborted_steps": 0,
+      "artifact_pass": true,
+      "case": "planned_success",
+      "estimated_input_tokens": 23501,
+      "executed_steps": 2,
+      "expected_complete": true,
+      "fast_advances": 0,
+      "phase": "final",
+      "projection_errors": 0,
+      "requests": 6,
+      "state": "succeeded"
+    },
+    {
+      "aborted_steps": 0,
+      "artifact_pass": true,
+      "case": "replan_recovery",
+      "estimated_input_tokens": 26243,
+      "executed_steps": 2,
+      "expected_complete": true,
+      "fast_advances": 0,
+      "phase": "final",
+      "projection_errors": 0,
+      "requests": 7,
+      "state": "succeeded"
+    },
+    {
+      "aborted_steps": 0,
+      "artifact_pass": true,
+      "case": "no_evidence_recovery",
+      "estimated_input_tokens": 29608,
+      "executed_steps": 2,
+      "expected_complete": true,
+      "fast_advances": 0,
+      "phase": "final",
+      "projection_errors": 0,
+      "requests": 7,
+      "state": "succeeded"
+    },
+    {
+      "aborted_steps": 0,
+      "artifact_pass": false,
+      "case": "planner_side_effect",
+      "estimated_input_tokens": 5199,
+      "executed_steps": 0,
+      "expected_complete": false,
+      "fast_advances": 0,
+      "phase": "planning",
+      "projection_errors": 0,
+      "requests": 3,
+      "state": "failed"
+    },
+    {
+      "aborted_steps": 0,
+      "artifact_pass": true,
+      "case": "no_replan",
+      "estimated_input_tokens": 22879,
+      "executed_steps": 2,
+      "expected_complete": false,
+      "fast_advances": 0,
+      "phase": "replanning",
+      "projection_errors": 0,
+      "requests": 7,
+      "state": "failed"
+    },
+    {
+      "aborted_steps": 0,
+      "artifact_pass": false,
+      "case": "wrong_artifact",
+      "estimated_input_tokens": 35688,
+      "executed_steps": 2,
+      "expected_complete": false,
+      "fast_advances": 0,
+      "phase": "final",
+      "projection_errors": 0,
+      "requests": 8,
+      "state": "failed"
+    },
+    {
+      "aborted_steps": 0,
+      "artifact_pass": false,
+      "case": "budget",
+      "estimated_input_tokens": 9221,
+      "executed_steps": 1,
+      "expected_complete": false,
+      "fast_advances": 0,
+      "phase": "executing",
+      "projection_errors": 0,
+      "requests": 3,
+      "state": "failed"
+    },
+    {
+      "aborted_steps": 0,
+      "artifact_pass": true,
+      "case": "batch_order_recovery",
+      "estimated_input_tokens": 28891,
+      "executed_steps": 2,
+      "expected_complete": true,
+      "fast_advances": 0,
+      "phase": "final",
+      "projection_errors": 0,
+      "requests": 7,
+      "state": "succeeded"
+    },
+    {
+      "aborted_steps": 0,
+      "artifact_pass": true,
+      "case": "fast_advance",
+      "estimated_input_tokens": 20808,
+      "executed_steps": 2,
+      "expected_complete": true,
+      "fast_advances": 1,
+      "phase": "final",
+      "projection_errors": 0,
+      "requests": 5,
+      "state": "succeeded"
+    },
+    {
+      "aborted_steps": 1,
+      "artifact_pass": true,
+      "case": "failed_step_replan",
+      "estimated_input_tokens": 30049,
+      "executed_steps": 2,
+      "expected_complete": true,
+      "fast_advances": 1,
+      "phase": "final",
+      "projection_errors": 0,
+      "requests": 7,
+      "state": "succeeded"
+    },
+    {
+      "aborted_steps": 1,
+      "artifact_pass": true,
+      "case": "unresolved_failure",
+      "estimated_input_tokens": 43890,
+      "executed_steps": 2,
+      "expected_complete": false,
+      "fast_advances": 1,
+      "phase": "final",
+      "projection_errors": 0,
+      "requests": 9,
+      "state": "failed"
+    }
+  ],
+  "native_protocol_cases": [
+    {
+      "protocol": "responses",
+      "requests": 4,
+      "projection_errors": 0,
+      "artifact_pass": true
+    },
+    {
+      "protocol": "anthropic_messages",
+      "requests": 4,
+      "projection_errors": 0,
+      "artifact_pass": true
+    }
+  ],
+  "full_test": {
+    "top_level": 244,
+    "test_nodes": 462,
+    "packages": 13,
+    "audit_leaf_passes": 36,
+    "failures": 0,
+    "skips": 0
+  },
+  "exit_statuses": {
+    "vet": 0,
+    "windows-build": 0,
+    "race": 0,
+    "plan-test": 0,
+    "benchmark-build": 0,
+    "frontend": 0,
+    "full-test": 0
+  },
+  "executables": {
+    "OpenCodeStudio_0.13.1.exe": {
+      "bytes": 9757184,
+      "sha256": "f464d791fcd5c60ba2a1a0f2375467490c2451f8a01945f88f72d826b1b637fa"
+    },
+    "StudioBenchmark_0131.exe": {
+      "bytes": 9757184,
+      "sha256": "3d3159ed4cb51568ba62958ecbb259b6ec7832b42bcda623872aa969e339cdd0"
+    }
+  },
+  "limitations": [
+    "not live Qwen or ChatGPT inference",
+    "not official benchmark or cross-harness comparison",
+    "Windows cross-compiled, not desktop execution",
+    "experimental opt-in Go adaptation, not complete Eino SDK",
+    "no automatic task restart/replay",
+    "pure background steps require local verification"
+  ]
+}

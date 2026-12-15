@@ -1,0 +1,6 @@
+prose_repair_runtime scenario=repair state=succeeded oracle=true builder=4 reviews=2
+prose_repair_runtime scenario=persistent_missing state=failed oracle=false builder=4 reviews=3
+prose_repair_runtime scenario=complete state=succeeded oracle=true builder=2 reviews=1
+prose_repair_runtime scenario=simple state=succeeded oracle=true builder=2 reviews=0
+PASS
+ok  	opencode-studio	6.734s

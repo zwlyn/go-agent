@@ -1,0 +1,206 @@
+{
+  "pendingDirectory": "C:/next",
+  "pinned": true,
+  "unread": true,
+  "id": "legacy-fixture",
+  "title": "费用核对",
+  "location": {
+    "directory": "C:/project"
+  },
+  "model": {
+    "id": "m1",
+    "providerID": "go"
+  },
+  "time": {
+    "updated": 1760000000000
+  },
+  "messages": [
+    {
+      "id": "u1",
+      "type": "user",
+      "text": "检查规则",
+      "model": {
+        "id": "m1",
+        "providerID": "go"
+      },
+      "attachments": [
+        {
+          "path": "src/费用.java",
+          "text": "class Test {}\r\n",
+          "hash": "filehash",
+          "start": 1,
+          "end": 1
+        }
+      ],
+      "images": [
+        {
+          "name": "sample.png",
+          "mime": "image/png",
+          "data": "AA==",
+          "hash": "imagehash",
+          "width": 1,
+          "height": 1
+        }
+      ],
+      "pdfs": [
+        {
+          "name": "sample.pdf",
+          "data": "JVBERi0=",
+          "hash": "pdfhash",
+          "bytes": 5
+        }
+      ]
+    },
+    {
+      "id": "a1",
+      "type": "assistant",
+      "model": {
+        "id": "m1",
+        "providerID": "go"
+      },
+      "content": [
+        {
+          "type": "tool",
+          "name": "read_file",
+          "state": {
+            "status": "running",
+            "time": 1
+          }
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "role": "user",
+      "content": "检查规则",
+      "images": [
+        {
+          "name": "sample.png",
+          "mime": "image/png",
+          "data": "AA==",
+          "hash": "imagehash",
+          "width": 1,
+          "height": 1
+        }
+      ],
+      "pdfs": [
+        {
+          "name": "sample.pdf",
+          "data": "JVBERi0=",
+          "hash": "pdfhash",
+          "bytes": 5
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "wire_source": "responses",
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "t1",
+          "type": "function",
+          "function": {
+            "name": "read_file",
+            "arguments": "{\"path\":\"src/费用.java\"}"
+          },
+          "extra_content": {
+            "google": {
+              "thought_signature": "synthetic-signature"
+            }
+          }
+        }
+      ],
+      "reasoning_content": "synthetic-private",
+      "response_items": [
+        {
+          "type": "reasoning",
+          "id": "opaque"
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "result",
+      "tool_call_id": "t1"
+    }
+  ],
+  "changes": [
+    {
+      "file": "a",
+      "patch": "-old\n+new",
+      "additions": 1,
+      "deletions": 1
+    }
+  ],
+  "tokens": 25,
+  "budget": {
+    "limit": 65536,
+    "estimated": 20,
+    "reserve": 8192,
+    "dropped": 0,
+    "shortened": 0,
+    "compacted": 0,
+    "recovered": 1
+  },
+  "checkpoint": {
+    "through": 1,
+    "digest": "digest",
+    "model": "m1",
+    "summary": "旧摘要"
+  },
+  "runtime": {
+    "mode": "verify",
+    "maxRounds": 64,
+    "taskMinutes": 120,
+    "commandSeconds": 300
+  },
+  "permissionMode": "full_access",
+  "lastState": "running",
+  "todos": [
+    {
+      "content": "核对",
+      "status": "in_progress"
+    }
+  ],
+  "queue": [
+    {
+      "steering": true,
+      "id": "q1",
+      "text": "继续",
+      "created": 1760000000000,
+      "content": {
+        "text": "继续",
+        "modelText": "继续检查",
+        "attachments": [
+          {
+            "path": "src/费用.java",
+            "text": "class Test {}\r\n",
+            "hash": "filehash",
+            "start": 1,
+            "end": 1
+          }
+        ],
+        "images": [
+          {
+            "name": "sample.png",
+            "mime": "image/png",
+            "data": "AA==",
+            "hash": "imagehash",
+            "width": 1,
+            "height": 1
+          }
+        ],
+        "pdfs": [
+          {
+            "name": "sample.pdf",
+            "data": "JVBERi0=",
+            "hash": "pdfhash",
+            "bytes": 5
+          }
+        ]
+      }
+    }
+  ]
+}

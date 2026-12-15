@@ -1,0 +1,8 @@
+fullfinal=0
+race=0
+vet=0
+js=0
+win=0
+replayold=0
+replaynew=0
+finaltarget=0

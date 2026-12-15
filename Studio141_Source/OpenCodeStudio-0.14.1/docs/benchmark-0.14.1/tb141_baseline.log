@@ -1,0 +1,22 @@
+=== RUN   TestProseRepair141Runtime
+=== RUN   TestProseRepair141Runtime/repair
+prose_repair_runtime scenario=repair state=succeeded oracle=false builder=2 reviews=0
+    prose141_runtime_test.go:141: state=succeeded want=succeeded oracle=false
+    prose141_runtime_test.go:146: expected second review
+=== RUN   TestProseRepair141Runtime/persistent_missing
+prose_repair_runtime scenario=persistent_missing state=succeeded oracle=false builder=2 reviews=0
+    prose141_runtime_test.go:141: state=succeeded want=failed oracle=false
+    prose141_runtime_test.go:158: review budget 0
+=== RUN   TestProseRepair141Runtime/complete
+prose_repair_runtime scenario=complete state=succeeded oracle=true builder=2 reviews=0
+    prose141_runtime_test.go:150: expected one review
+=== RUN   TestProseRepair141Runtime/simple
+prose_repair_runtime scenario=simple state=succeeded oracle=true builder=2 reviews=0
+--- FAIL: TestProseRepair141Runtime (4.57s)
+    --- FAIL: TestProseRepair141Runtime/repair (1.19s)
+    --- FAIL: TestProseRepair141Runtime/persistent_missing (1.33s)
+    --- FAIL: TestProseRepair141Runtime/complete (0.98s)
+    --- PASS: TestProseRepair141Runtime/simple (1.07s)
+FAIL
+exit status 1
+FAIL	opencode-studio	4.587s

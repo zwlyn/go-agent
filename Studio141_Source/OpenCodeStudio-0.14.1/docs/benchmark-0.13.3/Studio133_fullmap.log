@@ -1,0 +1,32 @@
+=== RUN   TestRepoMapSafety132
+--- PASS: TestRepoMapSafety132 (0.00s)
+=== RUN   TestRepoMap132Harness
+=== RUN   TestRepoMap132Harness/goal
+    repomap132_test.go:177: mode=goal calls=6 estimated_input=31830 artifact=pass
+=== RUN   TestRepoMap132Harness/goal_targeted
+    repomap132_test.go:177: mode=goal_targeted calls=5 estimated_input=25671 artifact=pass
+=== RUN   TestRepoMap132Harness/auto
+    repomap132_test.go:177: mode=auto calls=5 estimated_input=26719 artifact=pass
+--- PASS: TestRepoMap132Harness (0.14s)
+    --- PASS: TestRepoMap132Harness/goal (0.05s)
+    --- PASS: TestRepoMap132Harness/goal_targeted (0.05s)
+    --- PASS: TestRepoMap132Harness/auto (0.05s)
+=== RUN   TestRepoMapFreshness133
+--- PASS: TestRepoMapFreshness133 (0.00s)
+PASS
+ok  	opencode-studio	0.148s
+goos: linux
+goarch: amd64
+pkg: opencode-studio
+cpu: AMD EPYC 9V74 80-Core Processor                
+BenchmarkFullRepoMap133/uncached-5         	       6	  52219792 ns/op	25522370 B/op	  324350 allocs/op
+BenchmarkFullRepoMap133/uncached-5         	       6	  66028970 ns/op	25496118 B/op	  324319 allocs/op
+BenchmarkFullRepoMap133/uncached-5         	       6	  60548466 ns/op	25517844 B/op	  324356 allocs/op
+BenchmarkFullRepoMap133/cold-5             	       7	  53388846 ns/op	26587435 B/op	  361686 allocs/op
+BenchmarkFullRepoMap133/cold-5             	       6	  58633650 ns/op	26620158 B/op	  361711 allocs/op
+BenchmarkFullRepoMap133/cold-5             	       6	  51557992 ns/op	26599637 B/op	  361720 allocs/op
+BenchmarkFullRepoMap133/warm-5             	      15	  21100902 ns/op	13114132 B/op	   81851 allocs/op
+BenchmarkFullRepoMap133/warm-5             	      19	  20524615 ns/op	13118871 B/op	   81862 allocs/op
+BenchmarkFullRepoMap133/warm-5             	      19	  21652522 ns/op	13106912 B/op	   81854 allocs/op
+PASS
+ok  	opencode-studio	4.698s

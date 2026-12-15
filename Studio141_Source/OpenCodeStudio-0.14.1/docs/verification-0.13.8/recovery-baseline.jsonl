@@ -1,0 +1,52 @@
+{"Time":"2026-12-15T02:03:58.650070047Z","Action":"start","Package":"opencode-studio"}
+{"Time":"2026-12-15T02:03:58.655838121Z","Action":"run","Package":"opencode-studio","Test":"Test138RecoveryAudit"}
+{"Time":"2026-12-15T02:03:58.655895215Z","Action":"output","Package":"opencode-studio","Test":"Test138RecoveryAudit","Output":"=== RUN   Test138RecoveryAudit\n"}
+{"Time":"2026-12-15T02:03:58.65598023Z","Action":"run","Package":"opencode-studio","Test":"Test138RecoveryAudit/contract_clean"}
+{"Time":"2026-12-15T02:03:58.656004515Z","Action":"output","Package":"opencode-studio","Test":"Test138RecoveryAudit/contract_clean","Output":"=== RUN   Test138RecoveryAudit/contract_clean\n"}
+{"Time":"2026-12-15T02:03:58.689570768Z","Action":"output","Package":"opencode-studio","Test":"Test138RecoveryAudit/contract_clean","Output":"    durable138_test.go:119: AUDIT expected_allow=true actual_allow=false model_requests=2\n"}
+{"Time":"2026-12-15T02:03:58.689630776Z","Action":"output","Package":"opencode-studio","Test":"Test138RecoveryAudit/contract_clean","Output":"    durable138_test.go:121: resume availability mismatch: 含任务契约的恢复需要原始验收基线，暂不支持\n"}
+{"Time":"2026-12-15T02:03:58.689902997Z","Action":"output","Package":"opencode-studio","Test":"Test138RecoveryAudit/contract_clean","Output":"--- FAIL: Test138RecoveryAudit/contract_clean (0.03s)\n"}
+{"Time":"2026-12-15T02:03:58.689919351Z","Action":"fail","Package":"opencode-studio","Test":"Test138RecoveryAudit/contract_clean","Elapsed":0.03}
+{"Time":"2026-12-15T02:03:58.689931929Z","Action":"run","Package":"opencode-studio","Test":"Test138RecoveryAudit/contract_source_drift"}
+{"Time":"2026-12-15T02:03:58.689934994Z","Action":"output","Package":"opencode-studio","Test":"Test138RecoveryAudit/contract_source_drift","Output":"=== RUN   Test138RecoveryAudit/contract_source_drift\n"}
+{"Time":"2026-12-15T02:03:58.718074595Z","Action":"output","Package":"opencode-studio","Test":"Test138RecoveryAudit/contract_source_drift","Output":"    durable138_test.go:119: AUDIT expected_allow=false actual_allow=false model_requests=2\n"}
+{"Time":"2026-12-15T02:03:58.718544756Z","Action":"output","Package":"opencode-studio","Test":"Test138RecoveryAudit/contract_source_drift","Output":"--- PASS: Test138RecoveryAudit/contract_source_drift (0.03s)\n"}
+{"Time":"2026-12-15T02:03:58.718718482Z","Action":"pass","Package":"opencode-studio","Test":"Test138RecoveryAudit/contract_source_drift","Elapsed":0.03}
+{"Time":"2026-12-15T02:03:58.71873102Z","Action":"run","Package":"opencode-studio","Test":"Test138RecoveryAudit/contract_protected_drift"}
+{"Time":"2026-12-15T02:03:58.718734445Z","Action":"output","Package":"opencode-studio","Test":"Test138RecoveryAudit/contract_protected_drift","Output":"=== RUN   Test138RecoveryAudit/contract_protected_drift\n"}
+{"Time":"2026-12-15T02:03:58.74470102Z","Action":"output","Package":"opencode-studio","Test":"Test138RecoveryAudit/contract_protected_drift","Output":"    durable138_test.go:119: AUDIT expected_allow=false actual_allow=false model_requests=2\n"}
+{"Time":"2026-12-15T02:03:58.745192072Z","Action":"output","Package":"opencode-studio","Test":"Test138RecoveryAudit/contract_protected_drift","Output":"--- PASS: Test138RecoveryAudit/contract_protected_drift (0.03s)\n"}
+{"Time":"2026-12-15T02:03:58.745200184Z","Action":"pass","Package":"opencode-studio","Test":"Test138RecoveryAudit/contract_protected_drift","Elapsed":0.03}
+{"Time":"2026-12-15T02:03:58.745206503Z","Action":"run","Package":"opencode-studio","Test":"Test138RecoveryAudit/contract_forbidden_path"}
+{"Time":"2026-12-15T02:03:58.745209337Z","Action":"output","Package":"opencode-studio","Test":"Test138RecoveryAudit/contract_forbidden_path","Output":"=== RUN   Test138RecoveryAudit/contract_forbidden_path\n"}
+{"Time":"2026-12-15T02:03:58.777077763Z","Action":"output","Package":"opencode-studio","Test":"Test138RecoveryAudit/contract_forbidden_path","Output":"    durable138_test.go:119: AUDIT expected_allow=false actual_allow=false model_requests=2\n"}
+{"Time":"2026-12-15T02:03:58.777736772Z","Action":"output","Package":"opencode-studio","Test":"Test138RecoveryAudit/contract_forbidden_path","Output":"--- PASS: Test138RecoveryAudit/contract_forbidden_path (0.03s)\n"}
+{"Time":"2026-12-15T02:03:58.777774298Z","Action":"pass","Package":"opencode-studio","Test":"Test138RecoveryAudit/contract_forbidden_path","Elapsed":0.03}
+{"Time":"2026-12-15T02:03:58.777784963Z","Action":"run","Package":"opencode-studio","Test":"Test138RecoveryAudit/contract_completed_drift"}
+{"Time":"2026-12-15T02:03:58.777787697Z","Action":"output","Package":"opencode-studio","Test":"Test138RecoveryAudit/contract_completed_drift","Output":"=== RUN   Test138RecoveryAudit/contract_completed_drift\n"}
+{"Time":"2026-12-15T02:03:58.804863864Z","Action":"output","Package":"opencode-studio","Test":"Test138RecoveryAudit/contract_completed_drift","Output":"    durable138_test.go:119: AUDIT expected_allow=false actual_allow=false model_requests=2\n"}
+{"Time":"2026-12-15T02:03:58.805358952Z","Action":"output","Package":"opencode-studio","Test":"Test138RecoveryAudit/contract_completed_drift","Output":"--- PASS: Test138RecoveryAudit/contract_completed_drift (0.03s)\n"}
+{"Time":"2026-12-15T02:03:58.805374064Z","Action":"pass","Package":"opencode-studio","Test":"Test138RecoveryAudit/contract_completed_drift","Elapsed":0.03}
+{"Time":"2026-12-15T02:03:58.805385942Z","Action":"run","Package":"opencode-studio","Test":"Test138RecoveryAudit/plain_clean"}
+{"Time":"2026-12-15T02:03:58.805389537Z","Action":"output","Package":"opencode-studio","Test":"Test138RecoveryAudit/plain_clean","Output":"=== RUN   Test138RecoveryAudit/plain_clean\n"}
+{"Time":"2026-12-15T02:03:58.840576043Z","Action":"output","Package":"opencode-studio","Test":"Test138RecoveryAudit/plain_clean","Output":"    durable138_test.go:119: AUDIT expected_allow=true actual_allow=true model_requests=2\n"}
+{"Time":"2026-12-15T02:03:58.864128722Z","Action":"output","Package":"opencode-studio","Test":"Test138RecoveryAudit/plain_clean","Output":"    durable138_test.go:153: AUDIT independent=true model_requests=4\n"}
+{"Time":"2026-12-15T02:03:58.864180428Z","Action":"output","Package":"opencode-studio","Test":"Test138RecoveryAudit/plain_clean","Output":"--- PASS: Test138RecoveryAudit/plain_clean (0.06s)\n"}
+{"Time":"2026-12-15T02:03:58.864185215Z","Action":"pass","Package":"opencode-studio","Test":"Test138RecoveryAudit/plain_clean","Elapsed":0.06}
+{"Time":"2026-12-15T02:03:58.864190563Z","Action":"run","Package":"opencode-studio","Test":"Test138RecoveryAudit/plain_same_mtime_drift"}
+{"Time":"2026-12-15T02:03:58.864192907Z","Action":"output","Package":"opencode-studio","Test":"Test138RecoveryAudit/plain_same_mtime_drift","Output":"=== RUN   Test138RecoveryAudit/plain_same_mtime_drift\n"}
+{"Time":"2026-12-15T02:03:58.890769994Z","Action":"output","Package":"opencode-studio","Test":"Test138RecoveryAudit/plain_same_mtime_drift","Output":"    durable138_test.go:119: AUDIT expected_allow=false actual_allow=true model_requests=2\n"}
+{"Time":"2026-12-15T02:03:58.890808851Z","Action":"output","Package":"opencode-studio","Test":"Test138RecoveryAudit/plain_same_mtime_drift","Output":"    durable138_test.go:121: resume availability mismatch: \n"}
+{"Time":"2026-12-15T02:03:58.89132488Z","Action":"output","Package":"opencode-studio","Test":"Test138RecoveryAudit/plain_same_mtime_drift","Output":"--- FAIL: Test138RecoveryAudit/plain_same_mtime_drift (0.03s)\n"}
+{"Time":"2026-12-15T02:03:58.891334865Z","Action":"fail","Package":"opencode-studio","Test":"Test138RecoveryAudit/plain_same_mtime_drift","Elapsed":0.03}
+{"Time":"2026-12-15T02:03:58.891341124Z","Action":"run","Package":"opencode-studio","Test":"Test138RecoveryAudit/plain_deleted_result"}
+{"Time":"2026-12-15T02:03:58.891343908Z","Action":"output","Package":"opencode-studio","Test":"Test138RecoveryAudit/plain_deleted_result","Output":"=== RUN   Test138RecoveryAudit/plain_deleted_result\n"}
+{"Time":"2026-12-15T02:03:58.92195209Z","Action":"output","Package":"opencode-studio","Test":"Test138RecoveryAudit/plain_deleted_result","Output":"    durable138_test.go:119: AUDIT expected_allow=false actual_allow=true model_requests=2\n"}
+{"Time":"2026-12-15T02:03:58.922024968Z","Action":"output","Package":"opencode-studio","Test":"Test138RecoveryAudit/plain_deleted_result","Output":"    durable138_test.go:121: resume availability mismatch: \n"}
+{"Time":"2026-12-15T02:03:58.922437344Z","Action":"output","Package":"opencode-studio","Test":"Test138RecoveryAudit/plain_deleted_result","Output":"--- FAIL: Test138RecoveryAudit/plain_deleted_result (0.03s)\n"}
+{"Time":"2026-12-15T02:03:58.922470182Z","Action":"fail","Package":"opencode-studio","Test":"Test138RecoveryAudit/plain_deleted_result","Elapsed":0.03}
+{"Time":"2026-12-15T02:03:58.922491654Z","Action":"output","Package":"opencode-studio","Test":"Test138RecoveryAudit","Output":"--- FAIL: Test138RecoveryAudit (0.27s)\n"}
+{"Time":"2026-12-15T02:03:58.922496972Z","Action":"fail","Package":"opencode-studio","Test":"Test138RecoveryAudit","Elapsed":0.27}
+{"Time":"2026-12-15T02:03:58.922503081Z","Action":"output","Package":"opencode-studio","Output":"FAIL\n"}
+{"Time":"2026-12-15T02:03:58.923579619Z","Action":"output","Package":"opencode-studio","Output":"FAIL\topencode-studio\t0.273s\n"}
+{"Time":"2026-12-15T02:03:58.923593239Z","Action":"fail","Package":"opencode-studio","Elapsed":0.274}

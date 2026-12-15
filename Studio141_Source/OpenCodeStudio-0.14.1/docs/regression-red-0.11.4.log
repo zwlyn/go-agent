@@ -1,0 +1,44 @@
+panic: private detail
+
+goroutine 7 [running]:
+opencode-studio/internal/jobs.TestWorkerPanicIsIsolated114.func3({0x6aa5b8?, 0x4ec42d?}, {0xc00010a980, {0xc00001a380, 0x20}, {0x5d66c8, 0x1}})
+	/mnt/data/OpenCodeStudio-0.11.3/internal/jobs/regression114_test.go:18 +0x3a
+opencode-studio/internal/jobs.(*Manager).Launch.func1()
+	/mnt/data/OpenCodeStudio-0.11.3/internal/jobs/service.go:145 +0x103
+created by opencode-studio/internal/jobs.(*Manager).Launch in goroutine 6
+	/mnt/data/OpenCodeStudio-0.11.3/internal/jobs/service.go:143 +0xa2f
+FAIL	opencode-studio/internal/jobs	0.055s
+--- FAIL: TestUnawaitedCancellationReleasesRequest114 (1.00s)
+    regression114_test.go:27: cancelled request retained without waiter
+FAIL
+FAIL	opencode-studio/internal/permission	1.002s
+--- FAIL: TestHandlerPanicIsUnknown114 (0.00s)
+panic: private detail [recovered]
+	panic: private detail
+
+goroutine 18 [running]:
+testing.tRunner.func1.2({0x565d60, 0x5d2230})
+	/usr/local/go/src/testing/testing.go:1632 +0x230
+testing.tRunner.func1()
+	/usr/local/go/src/testing/testing.go:1635 +0x35e
+panic({0x565d60?, 0x5d2230?})
+	/usr/local/go/src/runtime/panic.go:785 +0x132
+opencode-studio/internal/toolengine.TestHandlerPanicIsUnknown114.func1({0x56e500?, 0xc00011a570?}, 0x595eab?, {{0x0, 0x0}, {0x595eab, 0x5}, {0x597c2e, 0xd}})
+	/mnt/data/OpenCodeStudio-0.11.3/internal/toolengine/regression114_test.go:11 +0x65
+opencode-studio/internal/toolengine.(*Registry[...]).execute(0x5d52e0, {0x5d3f60, 0x6edc80}, 0x0, {{0x0, 0x0}, {0x595eab, 0x5}, {0x597c2e, 0xd}}, ...)
+	/mnt/data/OpenCodeStudio-0.11.3/internal/toolengine/registry.go:246 +0x3ff
+opencode-studio/internal/toolengine.(*Registry[...]).Execute(...)
+	/mnt/data/OpenCodeStudio-0.11.3/internal/toolengine/registry.go:204
+opencode-studio/internal/toolengine.TestHandlerPanicIsUnknown114(0xc0001424e0)
+	/mnt/data/OpenCodeStudio-0.11.3/internal/toolengine/regression114_test.go:19 +0x615
+testing.tRunner(0xc0001424e0, 0x5a3a10)
+	/usr/local/go/src/testing/testing.go:1690 +0xf4
+created by testing.(*T).Run in goroutine 1
+	/usr/local/go/src/testing/testing.go:1743 +0x390
+FAIL	opencode-studio/internal/toolengine	0.004s
+FAIL
+--- FAIL: TestMCPMalformedHTTPResponseInvalidatesConnection114 (0.01s)
+    regression114_test.go:48: uncertain transport still connected
+FAIL
+FAIL	opencode-studio	0.013s
+FAIL

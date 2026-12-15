@@ -1,0 +1,49 @@
+=== RUN   TestSingleFileDistributionNotices
+--- PASS: TestSingleFileDistributionNotices (0.00s)
+=== RUN   TestBackgroundSubagentIsolatedAndReadOnly
+--- PASS: TestBackgroundSubagentIsolatedAndReadOnly (0.05s)
+=== RUN   Test136GroupSchema
+--- PASS: Test136GroupSchema (0.00s)
+=== RUN   Test136SharedReadEvidence
+    investigation136_test.go:91: shared reads: parses=2 cache_hits=1 unique=2 report_estimate=795
+--- PASS: Test136SharedReadEvidence (0.00s)
+=== RUN   Test136BranchScheduling
+=== RUN   Test136BranchScheduling/1
+=== RUN   Test136BranchScheduling/2
+--- PASS: Test136BranchScheduling (0.05s)
+    --- PASS: Test136BranchScheduling/1 (0.03s)
+    --- PASS: Test136BranchScheduling/2 (0.02s)
+=== RUN   Test136InvestigationRuntime
+=== RUN   Test136InvestigationRuntime/parallel0_reusefalse
+    investigation136_test.go:208: separate reports: 353 estimated tokens, 3 tools; 6 child turns
+    investigation136_test.go:266: comparison: parent=3 child=6 cumulative input estimate=20548
+=== RUN   Test136InvestigationRuntime/parallel1_reusefalse
+    investigation136_test.go:233: parent group report: 640 estimated tokens, 1 parses, 2 hits; 6 child turns
+    investigation136_test.go:266: comparison: parent=3 child=6 cumulative input estimate=21749
+=== RUN   Test136InvestigationRuntime/parallel2_reusefalse
+    investigation136_test.go:233: parent group report: 640 estimated tokens, 1 parses, 2 hits; 6 child turns
+    investigation136_test.go:266: comparison: parent=3 child=6 cumulative input estimate=21749
+=== RUN   Test136InvestigationRuntime/parallel0_reusetrue
+    investigation136_test.go:208: separate reports: 376 estimated tokens, 3 tools; 6 child turns
+    investigation136_test.go:266: comparison: parent=3 child=6 cumulative input estimate=20662
+=== RUN   Test136InvestigationRuntime/parallel1_reusetrue
+    investigation136_test.go:233: parent group report: 650 estimated tokens, 1 parses, 2 hits; 4 child turns
+    investigation136_test.go:266: comparison: parent=3 child=4 cumulative input estimate=19993
+=== RUN   Test136InvestigationRuntime/parallel2_reusetrue
+    investigation136_test.go:233: parent group report: 650 estimated tokens, 1 parses, 2 hits; 5 child turns
+    investigation136_test.go:266: comparison: parent=3 child=5 cumulative input estimate=20906
+--- PASS: Test136InvestigationRuntime (0.22s)
+    --- PASS: Test136InvestigationRuntime/parallel0_reusefalse (0.03s)
+    --- PASS: Test136InvestigationRuntime/parallel1_reusefalse (0.04s)
+    --- PASS: Test136InvestigationRuntime/parallel2_reusefalse (0.04s)
+    --- PASS: Test136InvestigationRuntime/parallel0_reusetrue (0.03s)
+    --- PASS: Test136InvestigationRuntime/parallel1_reusetrue (0.04s)
+    --- PASS: Test136InvestigationRuntime/parallel2_reusetrue (0.04s)
+=== RUN   Test136ProjectionFreshness
+--- PASS: Test136ProjectionFreshness (0.00s)
+=== RUN   Test136GlobalChildSlots
+--- PASS: Test136GlobalChildSlots (0.02s)
+=== RUN   TestToolCatalogCompatibility112
+--- PASS: TestToolCatalogCompatibility112 (0.08s)
+PASS
+ok  	opencode-studio	0.435s

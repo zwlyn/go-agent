@@ -1,0 +1,156 @@
+{"Time":"2026-12-15T00:20:51.657071358Z","Action":"start","Package":"opencode-studio"}
+{"Time":"2026-12-15T00:20:51.662635136Z","Action":"run","Package":"opencode-studio","Test":"Test127ExplicitContractRuntime"}
+{"Time":"2026-12-15T00:20:51.662649988Z","Action":"output","Package":"opencode-studio","Test":"Test127ExplicitContractRuntime","Output":"=== RUN   Test127ExplicitContractRuntime\n"}
+{"Time":"2026-12-15T00:20:51.662682216Z","Action":"run","Package":"opencode-studio","Test":"Test127ExplicitContractRuntime/exact_command"}
+{"Time":"2026-12-15T00:20:51.66268483Z","Action":"output","Package":"opencode-studio","Test":"Test127ExplicitContractRuntime/exact_command","Output":"=== RUN   Test127ExplicitContractRuntime/exact_command\n"}
+{"Time":"2026-12-15T00:20:52.584323243Z","Action":"output","Package":"opencode-studio","Test":"Test127ExplicitContractRuntime/exact_command","Output":"    task_contract127_test.go:197: CONTRACT127 case=exact_command state=succeeded requests=3\n"}
+{"Time":"2026-12-15T00:20:52.585299413Z","Action":"output","Package":"opencode-studio","Test":"Test127ExplicitContractRuntime/exact_command","Output":"--- PASS: Test127ExplicitContractRuntime/exact_command (0.92s)\n"}
+{"Time":"2026-12-15T00:20:52.5853312Z","Action":"pass","Package":"opencode-studio","Test":"Test127ExplicitContractRuntime/exact_command","Elapsed":0.92}
+{"Time":"2026-12-15T00:20:52.585349147Z","Action":"run","Package":"opencode-studio","Test":"Test127ExplicitContractRuntime/unrelated_success_with_correct_artifact"}
+{"Time":"2026-12-15T00:20:52.585352972Z","Action":"output","Package":"opencode-studio","Test":"Test127ExplicitContractRuntime/unrelated_success_with_correct_artifact","Output":"=== RUN   Test127ExplicitContractRuntime/unrelated_success_with_correct_artifact\n"}
+{"Time":"2026-12-15T00:20:53.337077787Z","Action":"output","Package":"opencode-studio","Test":"Test127ExplicitContractRuntime/unrelated_success_with_correct_artifact","Output":"    task_contract127_test.go:197: CONTRACT127 case=unrelated_success_with_correct_artifact state=failed requests=5\n"}
+{"Time":"2026-12-15T00:20:53.337380807Z","Action":"output","Package":"opencode-studio","Test":"Test127ExplicitContractRuntime/unrelated_success_with_correct_artifact","Output":"--- PASS: Test127ExplicitContractRuntime/unrelated_success_with_correct_artifact (0.75s)\n"}
+{"Time":"2026-12-15T00:20:53.337393346Z","Action":"pass","Package":"opencode-studio","Test":"Test127ExplicitContractRuntime/unrelated_success_with_correct_artifact","Elapsed":0.75}
+{"Time":"2026-12-15T00:20:53.337403341Z","Action":"run","Package":"opencode-studio","Test":"Test127ExplicitContractRuntime/post_validation_mutation"}
+{"Time":"2026-12-15T00:20:53.337407297Z","Action":"output","Package":"opencode-studio","Test":"Test127ExplicitContractRuntime/post_validation_mutation","Output":"=== RUN   Test127ExplicitContractRuntime/post_validation_mutation\n"}
+{"Time":"2026-12-15T00:20:54.178301419Z","Action":"output","Package":"opencode-studio","Test":"Test127ExplicitContractRuntime/post_validation_mutation","Output":"    task_contract127_test.go:197: CONTRACT127 case=post_validation_mutation state=failed requests=6\n"}
+{"Time":"2026-12-15T00:20:54.178719039Z","Action":"output","Package":"opencode-studio","Test":"Test127ExplicitContractRuntime/post_validation_mutation","Output":"--- PASS: Test127ExplicitContractRuntime/post_validation_mutation (0.84s)\n"}
+{"Time":"2026-12-15T00:20:54.1787395Z","Action":"pass","Package":"opencode-studio","Test":"Test127ExplicitContractRuntime/post_validation_mutation","Elapsed":0.84}
+{"Time":"2026-12-15T00:20:54.178794992Z","Action":"run","Package":"opencode-studio","Test":"Test127ExplicitContractRuntime/revalidate_after_edit"}
+{"Time":"2026-12-15T00:20:54.178797816Z","Action":"output","Package":"opencode-studio","Test":"Test127ExplicitContractRuntime/revalidate_after_edit","Output":"=== RUN   Test127ExplicitContractRuntime/revalidate_after_edit\n"}
+{"Time":"2026-12-15T00:20:55.686747935Z","Action":"output","Package":"opencode-studio","Test":"Test127ExplicitContractRuntime/revalidate_after_edit","Output":"    task_contract127_test.go:197: CONTRACT127 case=revalidate_after_edit state=succeeded requests=5\n"}
+{"Time":"2026-12-15T00:20:55.687067068Z","Action":"output","Package":"opencode-studio","Test":"Test127ExplicitContractRuntime/revalidate_after_edit","Output":"--- PASS: Test127ExplicitContractRuntime/revalidate_after_edit (1.51s)\n"}
+{"Time":"2026-12-15T00:20:55.68707459Z","Action":"pass","Package":"opencode-studio","Test":"Test127ExplicitContractRuntime/revalidate_after_edit","Elapsed":1.51}
+{"Time":"2026-12-15T00:20:55.687113858Z","Action":"run","Package":"opencode-studio","Test":"Test127ExplicitContractRuntime/wrong_content"}
+{"Time":"2026-12-15T00:20:55.687129431Z","Action":"output","Package":"opencode-studio","Test":"Test127ExplicitContractRuntime/wrong_content","Output":"=== RUN   Test127ExplicitContractRuntime/wrong_content\n"}
+{"Time":"2026-12-15T00:20:56.374372864Z","Action":"output","Package":"opencode-studio","Test":"Test127ExplicitContractRuntime/wrong_content","Output":"    task_contract127_test.go:197: CONTRACT127 case=wrong_content state=failed requests=5\n"}
+{"Time":"2026-12-15T00:20:56.374983641Z","Action":"output","Package":"opencode-studio","Test":"Test127ExplicitContractRuntime/wrong_content","Output":"--- PASS: Test127ExplicitContractRuntime/wrong_content (0.69s)\n"}
+{"Time":"2026-12-15T00:20:56.374997261Z","Action":"pass","Package":"opencode-studio","Test":"Test127ExplicitContractRuntime/wrong_content","Elapsed":0.69}
+{"Time":"2026-12-15T00:20:56.37510452Z","Action":"run","Package":"opencode-studio","Test":"Test127ExplicitContractRuntime/failed_write_other_target"}
+{"Time":"2026-12-15T00:20:56.375109718Z","Action":"output","Package":"opencode-studio","Test":"Test127ExplicitContractRuntime/failed_write_other_target","Output":"=== RUN   Test127ExplicitContractRuntime/failed_write_other_target\n"}
+{"Time":"2026-12-15T00:20:57.216767559Z","Action":"output","Package":"opencode-studio","Test":"Test127ExplicitContractRuntime/failed_write_other_target","Output":"    task_contract127_test.go:197: CONTRACT127 case=failed_write_other_target state=failed requests=6\n"}
+{"Time":"2026-12-15T00:20:57.217020846Z","Action":"output","Package":"opencode-studio","Test":"Test127ExplicitContractRuntime/failed_write_other_target","Output":"--- PASS: Test127ExplicitContractRuntime/failed_write_other_target (0.84s)\n"}
+{"Time":"2026-12-15T00:20:57.217028257Z","Action":"pass","Package":"opencode-studio","Test":"Test127ExplicitContractRuntime/failed_write_other_target","Elapsed":0.84}
+{"Time":"2026-12-15T00:20:57.217062047Z","Action":"run","Package":"opencode-studio","Test":"Test127ExplicitContractRuntime/retry_same_write_target"}
+{"Time":"2026-12-15T00:20:57.217065312Z","Action":"output","Package":"opencode-studio","Test":"Test127ExplicitContractRuntime/retry_same_write_target","Output":"=== RUN   Test127ExplicitContractRuntime/retry_same_write_target\n"}
+{"Time":"2026-12-15T00:20:57.932249001Z","Action":"output","Package":"opencode-studio","Test":"Test127ExplicitContractRuntime/retry_same_write_target","Output":"    task_contract127_test.go:197: CONTRACT127 case=retry_same_write_target state=succeeded requests=5\n"}
+{"Time":"2026-12-15T00:20:57.93249081Z","Action":"output","Package":"opencode-studio","Test":"Test127ExplicitContractRuntime/retry_same_write_target","Output":"--- PASS: Test127ExplicitContractRuntime/retry_same_write_target (0.72s)\n"}
+{"Time":"2026-12-15T00:20:57.932501035Z","Action":"pass","Package":"opencode-studio","Test":"Test127ExplicitContractRuntime/retry_same_write_target","Elapsed":0.72}
+{"Time":"2026-12-15T00:20:57.93251106Z","Action":"output","Package":"opencode-studio","Test":"Test127ExplicitContractRuntime","Output":"--- PASS: Test127ExplicitContractRuntime (6.27s)\n"}
+{"Time":"2026-12-15T00:20:57.932518221Z","Action":"pass","Package":"opencode-studio","Test":"Test127ExplicitContractRuntime","Elapsed":6.27}
+{"Time":"2026-12-15T00:20:57.932524169Z","Action":"run","Package":"opencode-studio","Test":"Test127ScopedRecoveryIdentity"}
+{"Time":"2026-12-15T00:20:57.932527554Z","Action":"output","Package":"opencode-studio","Test":"Test127ScopedRecoveryIdentity","Output":"=== RUN   Test127ScopedRecoveryIdentity\n"}
+{"Time":"2026-12-15T00:20:57.932838957Z","Action":"output","Package":"opencode-studio","Test":"Test127ScopedRecoveryIdentity","Output":"--- PASS: Test127ScopedRecoveryIdentity (0.00s)\n"}
+{"Time":"2026-12-15T00:20:57.932848Z","Action":"pass","Package":"opencode-studio","Test":"Test127ScopedRecoveryIdentity","Elapsed":0}
+{"Time":"2026-12-15T00:20:57.932853198Z","Action":"run","Package":"opencode-studio","Test":"Test125WorkingMemoryRuntime"}
+{"Time":"2026-12-15T00:20:57.932855761Z","Action":"output","Package":"opencode-studio","Test":"Test125WorkingMemoryRuntime","Output":"=== RUN   Test125WorkingMemoryRuntime\n"}
+{"Time":"2026-12-15T00:20:57.985396953Z","Action":"output","Package":"opencode-studio","Test":"Test125WorkingMemoryRuntime","Output":"    taskstate125_test.go:116: rounds=6 summary=2 main_input_est=43939 summary_input_est=2051 state=succeeded memory=true stale=true\n"}
+{"Time":"2026-12-15T00:20:57.988476061Z","Action":"output","Package":"opencode-studio","Test":"Test125WorkingMemoryRuntime","Output":"--- PASS: Test125WorkingMemoryRuntime (0.06s)\n"}
+{"Time":"2026-12-15T00:20:57.988490142Z","Action":"pass","Package":"opencode-studio","Test":"Test125WorkingMemoryRuntime","Elapsed":0.06}
+{"Time":"2026-12-15T00:20:57.988500478Z","Action":"run","Package":"opencode-studio","Test":"TestTerminalByteCursorAndRetention"}
+{"Time":"2026-12-15T00:20:57.988503923Z","Action":"output","Package":"opencode-studio","Test":"TestTerminalByteCursorAndRetention","Output":"=== RUN   TestTerminalByteCursorAndRetention\n"}
+{"Time":"2026-12-15T00:20:57.99111051Z","Action":"output","Package":"opencode-studio","Test":"TestTerminalByteCursorAndRetention","Output":"--- PASS: TestTerminalByteCursorAndRetention (0.00s)\n"}
+{"Time":"2026-12-15T00:20:57.991147215Z","Action":"pass","Package":"opencode-studio","Test":"TestTerminalByteCursorAndRetention","Elapsed":0}
+{"Time":"2026-12-15T00:20:57.991151972Z","Action":"run","Package":"opencode-studio","Test":"TestBrowserAddressIsolation"}
+{"Time":"2026-12-15T00:20:57.991154465Z","Action":"output","Package":"opencode-studio","Test":"TestBrowserAddressIsolation","Output":"=== RUN   TestBrowserAddressIsolation\n"}
+{"Time":"2026-12-15T00:20:57.991158161Z","Action":"output","Package":"opencode-studio","Test":"TestBrowserAddressIsolation","Output":"--- PASS: TestBrowserAddressIsolation (0.00s)\n"}
+{"Time":"2026-12-15T00:20:57.991161506Z","Action":"pass","Package":"opencode-studio","Test":"TestBrowserAddressIsolation","Elapsed":0}
+{"Time":"2026-12-15T00:20:57.991163849Z","Action":"run","Package":"opencode-studio","Test":"TestInteractivePTYRealSession"}
+{"Time":"2026-12-15T00:20:57.991165722Z","Action":"output","Package":"opencode-studio","Test":"TestInteractivePTYRealSession","Output":"=== RUN   TestInteractivePTYRealSession\n"}
+{"Time":"2026-12-15T00:20:58.016646038Z","Action":"output","Package":"opencode-studio","Test":"TestInteractivePTYRealSession","Output":"--- PASS: TestInteractivePTYRealSession (0.03s)\n"}
+{"Time":"2026-12-15T00:20:58.016666478Z","Action":"pass","Package":"opencode-studio","Test":"TestInteractivePTYRealSession","Elapsed":0.03}
+{"Time":"2026-12-15T00:20:58.016672267Z","Action":"run","Package":"opencode-studio","Test":"TestInteractivePTYStop"}
+{"Time":"2026-12-15T00:20:58.01667484Z","Action":"output","Package":"opencode-studio","Test":"TestInteractivePTYStop","Output":"=== RUN   TestInteractivePTYStop\n"}
+{"Time":"2026-12-15T00:20:58.130624059Z","Action":"output","Package":"opencode-studio","Test":"TestInteractivePTYStop","Output":"--- PASS: TestInteractivePTYStop (0.11s)\n"}
+{"Time":"2026-12-15T00:20:58.130662937Z","Action":"pass","Package":"opencode-studio","Test":"TestInteractivePTYStop","Elapsed":0.11}
+{"Time":"2026-12-15T00:20:58.130669417Z","Action":"run","Package":"opencode-studio","Test":"TestAgentPTYApprovalAndIsolation"}
+{"Time":"2026-12-15T00:20:58.130672321Z","Action":"output","Package":"opencode-studio","Test":"TestAgentPTYApprovalAndIsolation","Output":"=== RUN   TestAgentPTYApprovalAndIsolation\n"}
+{"Time":"2026-12-15T00:20:58.351940716Z","Action":"output","Package":"opencode-studio","Test":"TestAgentPTYApprovalAndIsolation","Output":"--- PASS: TestAgentPTYApprovalAndIsolation (0.22s)\n"}
+{"Time":"2026-12-15T00:20:58.351978643Z","Action":"pass","Package":"opencode-studio","Test":"TestAgentPTYApprovalAndIsolation","Elapsed":0.22}
+{"Time":"2026-12-15T00:20:58.351986705Z","Action":"run","Package":"opencode-studio","Test":"TestFullAccessAgentPTY116"}
+{"Time":"2026-12-15T00:20:58.351989539Z","Action":"output","Package":"opencode-studio","Test":"TestFullAccessAgentPTY116","Output":"=== RUN   TestFullAccessAgentPTY116\n"}
+{"Time":"2026-12-15T00:20:58.656529148Z","Action":"output","Package":"opencode-studio","Test":"TestFullAccessAgentPTY116","Output":"--- PASS: TestFullAccessAgentPTY116 (0.30s)\n"}
+{"Time":"2026-12-15T00:20:58.656569478Z","Action":"pass","Package":"opencode-studio","Test":"TestFullAccessAgentPTY116","Elapsed":0.3}
+{"Time":"2026-12-15T00:20:58.65657763Z","Action":"run","Package":"opencode-studio","Test":"TestToolCatalogCompatibility112"}
+{"Time":"2026-12-15T00:20:58.656580815Z","Action":"output","Package":"opencode-studio","Test":"TestToolCatalogCompatibility112","Output":"=== RUN   TestToolCatalogCompatibility112\n"}
+{"Time":"2026-12-15T00:20:58.729920704Z","Action":"output","Package":"opencode-studio","Test":"TestToolCatalogCompatibility112","Output":"--- PASS: TestToolCatalogCompatibility112 (0.07s)\n"}
+{"Time":"2026-12-15T00:20:58.729967793Z","Action":"pass","Package":"opencode-studio","Test":"TestToolCatalogCompatibility112","Elapsed":0.07}
+{"Time":"2026-12-15T00:20:58.729973572Z","Action":"run","Package":"opencode-studio","Test":"TestToolRegistryChildAndOptionalTools112"}
+{"Time":"2026-12-15T00:20:58.729975755Z","Action":"output","Package":"opencode-studio","Test":"TestToolRegistryChildAndOptionalTools112","Output":"=== RUN   TestToolRegistryChildAndOptionalTools112\n"}
+{"Time":"2026-12-15T00:20:58.730548856Z","Action":"output","Package":"opencode-studio","Test":"TestToolRegistryChildAndOptionalTools112","Output":"--- PASS: TestToolRegistryChildAndOptionalTools112 (0.00s)\n"}
+{"Time":"2026-12-15T00:20:58.730556958Z","Action":"pass","Package":"opencode-studio","Test":"TestToolRegistryChildAndOptionalTools112","Elapsed":0}
+{"Time":"2026-12-15T00:20:58.730560793Z","Action":"run","Package":"opencode-studio","Test":"TestToolAdapterTypedReadAndIndependentScope112"}
+{"Time":"2026-12-15T00:20:58.730563027Z","Action":"output","Package":"opencode-studio","Test":"TestToolAdapterTypedReadAndIndependentScope112","Output":"=== RUN   TestToolAdapterTypedReadAndIndependentScope112\n"}
+{"Time":"2026-12-15T00:20:58.731412747Z","Action":"output","Package":"opencode-studio","Test":"TestToolAdapterTypedReadAndIndependentScope112","Output":"--- PASS: TestToolAdapterTypedReadAndIndependentScope112 (0.00s)\n"}
+{"Time":"2026-12-15T00:20:58.731548749Z","Action":"pass","Package":"opencode-studio","Test":"TestToolAdapterTypedReadAndIndependentScope112","Elapsed":0}
+{"Time":"2026-12-15T00:20:58.731557011Z","Action":"run","Package":"opencode-studio","Test":"TestMCPDirectToolConnectionBinding112"}
+{"Time":"2026-12-15T00:20:58.731560146Z","Action":"output","Package":"opencode-studio","Test":"TestMCPDirectToolConnectionBinding112","Output":"=== RUN   TestMCPDirectToolConnectionBinding112\n"}
+{"Time":"2026-12-15T00:20:58.7316637Z","Action":"output","Package":"opencode-studio","Test":"TestMCPDirectToolConnectionBinding112","Output":"--- PASS: TestMCPDirectToolConnectionBinding112 (0.00s)\n"}
+{"Time":"2026-12-15T00:20:58.731669639Z","Action":"pass","Package":"opencode-studio","Test":"TestMCPDirectToolConnectionBinding112","Elapsed":0}
+{"Time":"2026-12-15T00:20:58.731675287Z","Action":"run","Package":"opencode-studio","Test":"TestLegacyModelImageModeMigration"}
+{"Time":"2026-12-15T00:20:58.731683239Z","Action":"output","Package":"opencode-studio","Test":"TestLegacyModelImageModeMigration","Output":"=== RUN   TestLegacyModelImageModeMigration\n"}
+{"Time":"2026-12-15T00:20:58.731687866Z","Action":"run","Package":"opencode-studio","Test":"TestLegacyModelImageModeMigration/chat_completions"}
+{"Time":"2026-12-15T00:20:58.73169778Z","Action":"output","Package":"opencode-studio","Test":"TestLegacyModelImageModeMigration/chat_completions","Output":"=== RUN   TestLegacyModelImageModeMigration/chat_completions\n"}
+{"Time":"2026-12-15T00:20:58.747420083Z","Action":"output","Package":"opencode-studio","Test":"TestLegacyModelImageModeMigration/chat_completions","Output":"--- PASS: TestLegacyModelImageModeMigration/chat_completions (0.02s)\n"}
+{"Time":"2026-12-15T00:20:58.747440343Z","Action":"pass","Package":"opencode-studio","Test":"TestLegacyModelImageModeMigration/chat_completions","Elapsed":0.02}
+{"Time":"2026-12-15T00:20:58.747447193Z","Action":"run","Package":"opencode-studio","Test":"TestLegacyModelImageModeMigration/responses"}
+{"Time":"2026-12-15T00:20:58.747450098Z","Action":"output","Package":"opencode-studio","Test":"TestLegacyModelImageModeMigration/responses","Output":"=== RUN   TestLegacyModelImageModeMigration/responses\n"}
+{"Time":"2026-12-15T00:20:58.762995212Z","Action":"output","Package":"opencode-studio","Test":"TestLegacyModelImageModeMigration/responses","Output":"--- PASS: TestLegacyModelImageModeMigration/responses (0.02s)\n"}
+{"Time":"2026-12-15T00:20:58.763011467Z","Action":"pass","Package":"opencode-studio","Test":"TestLegacyModelImageModeMigration/responses","Elapsed":0.02}
+{"Time":"2026-12-15T00:20:58.763015432Z","Action":"output","Package":"opencode-studio","Test":"TestLegacyModelImageModeMigration","Output":"--- PASS: TestLegacyModelImageModeMigration (0.03s)\n"}
+{"Time":"2026-12-15T00:20:58.763017926Z","Action":"pass","Package":"opencode-studio","Test":"TestLegacyModelImageModeMigration","Elapsed":0.03}
+{"Time":"2026-12-15T00:20:58.763024215Z","Action":"run","Package":"opencode-studio","Test":"TestVisionProbeChecksActualPixels"}
+{"Time":"2026-12-15T00:20:58.763026439Z","Action":"output","Package":"opencode-studio","Test":"TestVisionProbeChecksActualPixels","Output":"=== RUN   TestVisionProbeChecksActualPixels\n"}
+{"Time":"2026-12-15T00:20:58.763030224Z","Action":"run","Package":"opencode-studio","Test":"TestVisionProbeChecksActualPixels/chat_completions"}
+{"Time":"2026-12-15T00:20:58.763032948Z","Action":"output","Package":"opencode-studio","Test":"TestVisionProbeChecksActualPixels/chat_completions","Output":"=== RUN   TestVisionProbeChecksActualPixels/chat_completions\n"}
+{"Time":"2026-12-15T00:20:58.769839687Z","Action":"output","Package":"opencode-studio","Test":"TestVisionProbeChecksActualPixels/chat_completions","Output":"--- PASS: TestVisionProbeChecksActualPixels/chat_completions (0.01s)\n"}
+{"Time":"2026-12-15T00:20:58.769854489Z","Action":"pass","Package":"opencode-studio","Test":"TestVisionProbeChecksActualPixels/chat_completions","Elapsed":0.01}
+{"Time":"2026-12-15T00:20:58.769865526Z","Action":"run","Package":"opencode-studio","Test":"TestVisionProbeChecksActualPixels/responses"}
+{"Time":"2026-12-15T00:20:58.769869802Z","Action":"output","Package":"opencode-studio","Test":"TestVisionProbeChecksActualPixels/responses","Output":"=== RUN   TestVisionProbeChecksActualPixels/responses\n"}
+{"Time":"2026-12-15T00:20:58.776914565Z","Action":"output","Package":"opencode-studio","Test":"TestVisionProbeChecksActualPixels/responses","Output":"--- PASS: TestVisionProbeChecksActualPixels/responses (0.01s)\n"}
+{"Time":"2026-12-15T00:20:58.776928696Z","Action":"pass","Package":"opencode-studio","Test":"TestVisionProbeChecksActualPixels/responses","Elapsed":0.01}
+{"Time":"2026-12-15T00:20:58.776932532Z","Action":"output","Package":"opencode-studio","Test":"TestVisionProbeChecksActualPixels","Output":"--- PASS: TestVisionProbeChecksActualPixels (0.01s)\n"}
+{"Time":"2026-12-15T00:20:58.776938591Z","Action":"pass","Package":"opencode-studio","Test":"TestVisionProbeChecksActualPixels","Elapsed":0.01}
+{"Time":"2026-12-15T00:20:58.776944039Z","Action":"run","Package":"opencode-studio","Test":"TestPermissionModes"}
+{"Time":"2026-12-15T00:20:58.776950338Z","Action":"output","Package":"opencode-studio","Test":"TestPermissionModes","Output":"=== RUN   TestPermissionModes\n"}
+{"Time":"2026-12-15T00:20:58.794388606Z","Action":"output","Package":"opencode-studio","Test":"TestPermissionModes","Output":"--- PASS: TestPermissionModes (0.02s)\n"}
+{"Time":"2026-12-15T00:20:58.794408195Z","Action":"pass","Package":"opencode-studio","Test":"TestPermissionModes","Elapsed":0.02}
+{"Time":"2026-12-15T00:20:58.794413914Z","Action":"run","Package":"opencode-studio","Test":"TestQueueLifecycleAndApprovalStatus"}
+{"Time":"2026-12-15T00:20:58.794416127Z","Action":"output","Package":"opencode-studio","Test":"TestQueueLifecycleAndApprovalStatus","Output":"=== RUN   TestQueueLifecycleAndApprovalStatus\n"}
+{"Time":"2026-12-15T00:20:58.823390767Z","Action":"output","Package":"opencode-studio","Test":"TestQueueLifecycleAndApprovalStatus","Output":"--- PASS: TestQueueLifecycleAndApprovalStatus (0.03s)\n"}
+{"Time":"2026-12-15T00:20:58.823413611Z","Action":"pass","Package":"opencode-studio","Test":"TestQueueLifecycleAndApprovalStatus","Elapsed":0.03}
+{"Time":"2026-12-15T00:20:58.823420601Z","Action":"run","Package":"opencode-studio","Test":"TestInterruptedQueuePaused"}
+{"Time":"2026-12-15T00:20:58.823423596Z","Action":"output","Package":"opencode-studio","Test":"TestInterruptedQueuePaused","Output":"=== RUN   TestInterruptedQueuePaused\n"}
+{"Time":"2026-12-15T00:20:58.86046157Z","Action":"output","Package":"opencode-studio","Test":"TestInterruptedQueuePaused","Output":"--- PASS: TestInterruptedQueuePaused (0.04s)\n"}
+{"Time":"2026-12-15T00:20:58.860491574Z","Action":"pass","Package":"opencode-studio","Test":"TestInterruptedQueuePaused","Elapsed":0.04}
+{"Time":"2026-12-15T00:20:58.860499816Z","Action":"run","Package":"opencode-studio","Test":"TestWorkspaceTreeAndSnapshot"}
+{"Time":"2026-12-15T00:20:58.860502711Z","Action":"output","Package":"opencode-studio","Test":"TestWorkspaceTreeAndSnapshot","Output":"=== RUN   TestWorkspaceTreeAndSnapshot\n"}
+{"Time":"2026-12-15T00:20:58.861766846Z","Action":"output","Package":"opencode-studio","Test":"TestWorkspaceTreeAndSnapshot","Output":"--- PASS: TestWorkspaceTreeAndSnapshot (0.00s)\n"}
+{"Time":"2026-12-15T00:20:58.861774107Z","Action":"pass","Package":"opencode-studio","Test":"TestWorkspaceTreeAndSnapshot","Elapsed":0}
+{"Time":"2026-12-15T00:20:58.861806165Z","Action":"run","Package":"opencode-studio","Test":"TestAttachmentValidationAndBudget"}
+{"Time":"2026-12-15T00:20:58.861808608Z","Action":"output","Package":"opencode-studio","Test":"TestAttachmentValidationAndBudget","Output":"=== RUN   TestAttachmentValidationAndBudget\n"}
+{"Time":"2026-12-15T00:20:58.862433075Z","Action":"output","Package":"opencode-studio","Test":"TestAttachmentValidationAndBudget","Output":"--- PASS: TestAttachmentValidationAndBudget (0.00s)\n"}
+{"Time":"2026-12-15T00:20:58.862439795Z","Action":"pass","Package":"opencode-studio","Test":"TestAttachmentValidationAndBudget","Elapsed":0}
+{"Time":"2026-12-15T00:20:58.862469018Z","Action":"run","Package":"opencode-studio","Test":"TestWorkspaceCreateEditConflict"}
+{"Time":"2026-12-15T00:20:58.862471442Z","Action":"output","Package":"opencode-studio","Test":"TestWorkspaceCreateEditConflict","Output":"=== RUN   TestWorkspaceCreateEditConflict\n"}
+{"Time":"2026-12-15T00:20:58.866741518Z","Action":"output","Package":"opencode-studio","Test":"TestWorkspaceCreateEditConflict","Output":"--- PASS: TestWorkspaceCreateEditConflict (0.00s)\n"}
+{"Time":"2026-12-15T00:20:58.866754337Z","Action":"pass","Package":"opencode-studio","Test":"TestWorkspaceCreateEditConflict","Elapsed":0}
+{"Time":"2026-12-15T00:20:58.866772293Z","Action":"run","Package":"opencode-studio","Test":"TestAttachmentBothProviderProtocols"}
+{"Time":"2026-12-15T00:20:58.866774697Z","Action":"output","Package":"opencode-studio","Test":"TestAttachmentBothProviderProtocols","Output":"=== RUN   TestAttachmentBothProviderProtocols\n"}
+{"Time":"2026-12-15T00:20:58.86681695Z","Action":"run","Package":"opencode-studio","Test":"TestAttachmentBothProviderProtocols/responses"}
+{"Time":"2026-12-15T00:20:58.866818792Z","Action":"output","Package":"opencode-studio","Test":"TestAttachmentBothProviderProtocols/responses","Output":"=== RUN   TestAttachmentBothProviderProtocols/responses\n"}
+{"Time":"2026-12-15T00:20:58.88233897Z","Action":"output","Package":"opencode-studio","Test":"TestAttachmentBothProviderProtocols/responses","Output":"--- PASS: TestAttachmentBothProviderProtocols/responses (0.02s)\n"}
+{"Time":"2026-12-15T00:20:58.882366771Z","Action":"pass","Package":"opencode-studio","Test":"TestAttachmentBothProviderProtocols/responses","Elapsed":0.02}
+{"Time":"2026-12-15T00:20:58.882374683Z","Action":"run","Package":"opencode-studio","Test":"TestAttachmentBothProviderProtocols/chat_completions"}
+{"Time":"2026-12-15T00:20:58.882377697Z","Action":"output","Package":"opencode-studio","Test":"TestAttachmentBothProviderProtocols/chat_completions","Output":"=== RUN   TestAttachmentBothProviderProtocols/chat_completions\n"}
+{"Time":"2026-12-15T00:20:58.898226613Z","Action":"output","Package":"opencode-studio","Test":"TestAttachmentBothProviderProtocols/chat_completions","Output":"--- PASS: TestAttachmentBothProviderProtocols/chat_completions (0.02s)\n"}
+{"Time":"2026-12-15T00:20:58.898250809Z","Action":"pass","Package":"opencode-studio","Test":"TestAttachmentBothProviderProtocols/chat_completions","Elapsed":0.02}
+{"Time":"2026-12-15T00:20:58.898256197Z","Action":"output","Package":"opencode-studio","Test":"TestAttachmentBothProviderProtocols","Output":"--- PASS: TestAttachmentBothProviderProtocols (0.03s)\n"}
+{"Time":"2026-12-15T00:20:58.898259361Z","Action":"pass","Package":"opencode-studio","Test":"TestAttachmentBothProviderProtocols","Elapsed":0.03}
+{"Time":"2026-12-15T00:20:58.898263798Z","Action":"run","Package":"opencode-studio","Test":"TestQueuedAttachmentSnapshot"}
+{"Time":"2026-12-15T00:20:58.898266522Z","Action":"output","Package":"opencode-studio","Test":"TestQueuedAttachmentSnapshot","Output":"=== RUN   TestQueuedAttachmentSnapshot\n"}
+{"Time":"2026-12-15T00:20:58.915804783Z","Action":"output","Package":"opencode-studio","Test":"TestQueuedAttachmentSnapshot","Output":"--- PASS: TestQueuedAttachmentSnapshot (0.02s)\n"}
+{"Time":"2026-12-15T00:20:58.915840627Z","Action":"pass","Package":"opencode-studio","Test":"TestQueuedAttachmentSnapshot","Elapsed":0.02}
+{"Time":"2026-12-15T00:20:58.915846005Z","Action":"output","Package":"opencode-studio","Output":"PASS\n"}
+{"Time":"2026-12-15T00:20:58.917260674Z","Action":"output","Package":"opencode-studio","Output":"ok  \topencode-studio\t7.260s\n"}
+{"Time":"2026-12-15T00:20:58.917290588Z","Action":"pass","Package":"opencode-studio","Elapsed":7.26}

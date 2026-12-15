@@ -1,0 +1,1 @@
+{"role": "assistant", "content": "The real checkout inventory returned two branch refs. I will write them in ascending order.", "tool_calls": [{"id": "discovery3_0", "type": "function", "function": {"name": "write_file", "arguments": "{\"path\": \"result.txt\", \"content\": \"refs/heads/feature/ledger\\nrefs/heads/main\\n\"}"}}]}

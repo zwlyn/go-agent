@@ -1,0 +1,35 @@
+{
+  "method": "fixed main trace; same extractive summary algorithm; not live inference",
+  "summary_packing": {
+    "old_requests": 5,
+    "new_requests": 1,
+    "old_estimated_tokens": 7032,
+    "new_estimated_tokens": 5619
+  },
+  "small_window": {
+    "old_summary_requests": 2,
+    "new_summary_requests": 0,
+    "forced_pressure_new_summary_requests": 2,
+    "exact_recovery": true
+  },
+  "six_file_replay": {
+    "old": {
+      "main_requests": 9,
+      "summary_requests": 6,
+      "estimated_input_tokens": 85075,
+      "tool_calls": 16,
+      "independent_passed": true,
+      "runtime_state": "succeeded",
+      "protected_files_unchanged": true
+    },
+    "new": {
+      "main_requests": 9,
+      "summary_requests": 5,
+      "estimated_input_tokens": 84656,
+      "tool_calls": 16,
+      "independent_passed": true,
+      "runtime_state": "succeeded",
+      "protected_files_unchanged": true
+    }
+  }
+}

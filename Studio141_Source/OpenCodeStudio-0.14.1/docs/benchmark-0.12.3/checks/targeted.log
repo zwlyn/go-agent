@@ -1,0 +1,44 @@
+=== RUN   Test118SteeringSkipsUnstartedWrites
+--- PASS: Test118SteeringSkipsUnstartedWrites (0.06s)
+=== RUN   Test119CommandRecovery
+=== RUN   Test119CommandRecovery/unrelated_success
+    quality119_test.go:92: unrelated_success: turns=5 actual exit codes=[1 0] state=failed
+=== RUN   Test119CommandRecovery/same_command_repaired
+    quality119_test.go:92: same_command_repaired: turns=3 actual exit codes=[1 0] state=succeeded
+=== RUN   Test119CommandRecovery/preflight_corrected
+    quality119_test.go:92: preflight_corrected: turns=3 actual exit codes=[ 0] state=succeeded
+--- PASS: Test119CommandRecovery (0.18s)
+    --- PASS: Test119CommandRecovery/unrelated_success (0.07s)
+    --- PASS: Test119CommandRecovery/same_command_repaired (0.06s)
+    --- PASS: Test119CommandRecovery/preflight_corrected (0.05s)
+=== RUN   Test115CompletionGate
+=== RUN   Test115CompletionGate/normal_checklist
+=== RUN   Test115CompletionGate/goal_no_evidence
+=== RUN   Test115CompletionGate/failed_write
+=== RUN   Test115CompletionGate/repair_write
+=== RUN   Test115CompletionGate/empty_reply
+=== RUN   Test115CompletionGate/cleared_checklist
+=== RUN   Test115CompletionGate/failed_loop
+--- PASS: Test115CompletionGate (0.33s)
+    --- PASS: Test115CompletionGate/normal_checklist (0.05s)
+    --- PASS: Test115CompletionGate/goal_no_evidence (0.04s)
+    --- PASS: Test115CompletionGate/failed_write (0.04s)
+    --- PASS: Test115CompletionGate/repair_write (0.05s)
+    --- PASS: Test115CompletionGate/empty_reply (0.04s)
+    --- PASS: Test115CompletionGate/cleared_checklist (0.05s)
+    --- PASS: Test115CompletionGate/failed_loop (0.07s)
+=== RUN   Test123EquivalentGoRecoveryIdentity
+--- PASS: Test123EquivalentGoRecoveryIdentity (0.00s)
+=== RUN   Test123FreshGoCommandRealRuntime
+--- PASS: Test123FreshGoCommandRealRuntime (0.62s)
+=== RUN   Test123SmallWindowHistory
+    stress123_test.go:180: main=5 summaries=2 checkpoint=5 exact=true
+--- PASS: Test123SmallWindowHistory (0.07s)
+=== RUN   Test123SpecificCheckoutPreload
+--- PASS: Test123SpecificCheckoutPreload (0.00s)
+=== RUN   TestToolCatalogCompatibility112
+--- PASS: TestToolCatalogCompatibility112 (0.10s)
+=== RUN   TestToolRegistryChildAndOptionalTools112
+--- PASS: TestToolRegistryChildAndOptionalTools112 (0.00s)
+PASS
+ok  	opencode-studio	1.377s

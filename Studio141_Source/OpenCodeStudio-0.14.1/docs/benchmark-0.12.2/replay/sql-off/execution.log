@@ -1,0 +1,7 @@
+Round 1: 22 tools; write /tmp/studio122replays/sql-off/001.response.json atomically
+Round 2: 23 tools; write /tmp/studio122replays/sql-off/002.response.json atomically
+Round 3: 23 tools; write /tmp/studio122replays/sql-off/003.response.json atomically
+Round 4: 23 tools; write /tmp/studio122replays/sql-off/004.response.json atomically
+Round 5: 23 tools; write /tmp/studio122replays/sql-off/005.response.json atomically
+Round 6: 23 tools; write /tmp/studio122replays/sql-off/006.response.json atomically
+Runtime=succeeded independent=true protected=true success=true

@@ -1,0 +1,1 @@
+{"role": "assistant", "content": "Fixed pricing.go using exact integer arithmetic and final half-up rounding, with validation of inputs and rounded int64 overflow. The original go test ./... failed before the fix and now passes. go.mod and pricing_test.go were not modified."}

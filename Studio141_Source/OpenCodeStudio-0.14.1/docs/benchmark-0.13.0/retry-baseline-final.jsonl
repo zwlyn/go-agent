@@ -1,0 +1,91 @@
+{"Time":"2026-12-14T15:14:29.30981479Z","Action":"start","Package":"opencode-studio"}
+{"Time":"2026-12-14T15:14:29.315370709Z","Action":"run","Package":"opencode-studio","Test":"Test130ProviderRetryAdvice"}
+{"Time":"2026-12-14T15:14:29.315513778Z","Action":"output","Package":"opencode-studio","Test":"Test130ProviderRetryAdvice","Output":"=== RUN   Test130ProviderRetryAdvice\n"}
+{"Time":"2026-12-14T15:14:29.31566854Z","Action":"run","Package":"opencode-studio","Test":"Test130ProviderRetryAdvice/server_veto"}
+{"Time":"2026-12-14T15:14:29.315691007Z","Action":"output","Package":"opencode-studio","Test":"Test130ProviderRetryAdvice/server_veto","Output":"=== RUN   Test130ProviderRetryAdvice/server_veto\n"}
+{"Time":"2026-12-14T15:14:29.315696288Z","Action":"output","Package":"opencode-studio","Test":"Test130ProviderRetryAdvice/server_veto","Output":"    provider_retry130_test.go:43: retry=true delay=1s want retry=false range=[0s,0s]\n"}
+{"Time":"2026-12-14T15:14:29.315744139Z","Action":"output","Package":"opencode-studio","Test":"Test130ProviderRetryAdvice/server_veto","Output":"--- FAIL: Test130ProviderRetryAdvice/server_veto (0.00s)\n"}
+{"Time":"2026-12-14T15:14:29.315766618Z","Action":"fail","Package":"opencode-studio","Test":"Test130ProviderRetryAdvice/server_veto","Elapsed":0}
+{"Time":"2026-12-14T15:14:29.315798562Z","Action":"run","Package":"opencode-studio","Test":"Test130ProviderRetryAdvice/millisecond_priority"}
+{"Time":"2026-12-14T15:14:29.31580199Z","Action":"output","Package":"opencode-studio","Test":"Test130ProviderRetryAdvice/millisecond_priority","Output":"=== RUN   Test130ProviderRetryAdvice/millisecond_priority\n"}
+{"Time":"2026-12-14T15:14:29.315826548Z","Action":"output","Package":"opencode-studio","Test":"Test130ProviderRetryAdvice/millisecond_priority","Output":"    provider_retry130_test.go:43: retry=true delay=30s want retry=true range=[2.4s,2.6s]\n"}
+{"Time":"2026-12-14T15:14:29.315848982Z","Action":"output","Package":"opencode-studio","Test":"Test130ProviderRetryAdvice/millisecond_priority","Output":"--- FAIL: Test130ProviderRetryAdvice/millisecond_priority (0.00s)\n"}
+{"Time":"2026-12-14T15:14:29.315855251Z","Action":"fail","Package":"opencode-studio","Test":"Test130ProviderRetryAdvice/millisecond_priority","Elapsed":0}
+{"Time":"2026-12-14T15:14:29.315876541Z","Action":"run","Package":"opencode-studio","Test":"Test130ProviderRetryAdvice/fractional_seconds"}
+{"Time":"2026-12-14T15:14:29.315881577Z","Action":"output","Package":"opencode-studio","Test":"Test130ProviderRetryAdvice/fractional_seconds","Output":"=== RUN   Test130ProviderRetryAdvice/fractional_seconds\n"}
+{"Time":"2026-12-14T15:14:29.315885114Z","Action":"output","Package":"opencode-studio","Test":"Test130ProviderRetryAdvice/fractional_seconds","Output":"    provider_retry130_test.go:43: retry=true delay=1s want retry=true range=[2.4s,2.6s]\n"}
+{"Time":"2026-12-14T15:14:29.315907413Z","Action":"output","Package":"opencode-studio","Test":"Test130ProviderRetryAdvice/fractional_seconds","Output":"--- FAIL: Test130ProviderRetryAdvice/fractional_seconds (0.00s)\n"}
+{"Time":"2026-12-14T15:14:29.315911386Z","Action":"fail","Package":"opencode-studio","Test":"Test130ProviderRetryAdvice/fractional_seconds","Elapsed":0}
+{"Time":"2026-12-14T15:14:29.315930092Z","Action":"run","Package":"opencode-studio","Test":"Test130ProviderRetryAdvice/over_budget_ms"}
+{"Time":"2026-12-14T15:14:29.315934588Z","Action":"output","Package":"opencode-studio","Test":"Test130ProviderRetryAdvice/over_budget_ms","Output":"=== RUN   Test130ProviderRetryAdvice/over_budget_ms\n"}
+{"Time":"2026-12-14T15:14:29.315937778Z","Action":"output","Package":"opencode-studio","Test":"Test130ProviderRetryAdvice/over_budget_ms","Output":"    provider_retry130_test.go:43: retry=true delay=1s want retry=false range=[0s,0s]\n"}
+{"Time":"2026-12-14T15:14:29.315980507Z","Action":"output","Package":"opencode-studio","Test":"Test130ProviderRetryAdvice/over_budget_ms","Output":"--- FAIL: Test130ProviderRetryAdvice/over_budget_ms (0.00s)\n"}
+{"Time":"2026-12-14T15:14:29.315988425Z","Action":"fail","Package":"opencode-studio","Test":"Test130ProviderRetryAdvice/over_budget_ms","Elapsed":0}
+{"Time":"2026-12-14T15:14:29.316014491Z","Action":"run","Package":"opencode-studio","Test":"Test130ProviderRetryAdvice/overflow_seconds"}
+{"Time":"2026-12-14T15:14:29.316037215Z","Action":"output","Package":"opencode-studio","Test":"Test130ProviderRetryAdvice/overflow_seconds","Output":"=== RUN   Test130ProviderRetryAdvice/overflow_seconds\n"}
+{"Time":"2026-12-14T15:14:29.316041549Z","Action":"output","Package":"opencode-studio","Test":"Test130ProviderRetryAdvice/overflow_seconds","Output":"    provider_retry130_test.go:43: retry=true delay=1s want retry=false range=[0s,0s]\n"}
+{"Time":"2026-12-14T15:14:29.316061916Z","Action":"output","Package":"opencode-studio","Test":"Test130ProviderRetryAdvice/overflow_seconds","Output":"--- FAIL: Test130ProviderRetryAdvice/overflow_seconds (0.00s)\n"}
+{"Time":"2026-12-14T15:14:29.316067377Z","Action":"fail","Package":"opencode-studio","Test":"Test130ProviderRetryAdvice/overflow_seconds","Elapsed":0}
+{"Time":"2026-12-14T15:14:29.316070384Z","Action":"run","Package":"opencode-studio","Test":"Test130ProviderRetryAdvice/invalid_ms_falls_back"}
+{"Time":"2026-12-14T15:14:29.316072516Z","Action":"output","Package":"opencode-studio","Test":"Test130ProviderRetryAdvice/invalid_ms_falls_back","Output":"=== RUN   Test130ProviderRetryAdvice/invalid_ms_falls_back\n"}
+{"Time":"2026-12-14T15:14:29.316095431Z","Action":"output","Package":"opencode-studio","Test":"Test130ProviderRetryAdvice/invalid_ms_falls_back","Output":"--- PASS: Test130ProviderRetryAdvice/invalid_ms_falls_back (0.00s)\n"}
+{"Time":"2026-12-14T15:14:29.316099309Z","Action":"pass","Package":"opencode-studio","Test":"Test130ProviderRetryAdvice/invalid_ms_falls_back","Elapsed":0}
+{"Time":"2026-12-14T15:14:29.316120559Z","Action":"run","Package":"opencode-studio","Test":"Test130ProviderRetryAdvice/auth_override_forbidden"}
+{"Time":"2026-12-14T15:14:29.316124958Z","Action":"output","Package":"opencode-studio","Test":"Test130ProviderRetryAdvice/auth_override_forbidden","Output":"=== RUN   Test130ProviderRetryAdvice/auth_override_forbidden\n"}
+{"Time":"2026-12-14T15:14:29.316145613Z","Action":"output","Package":"opencode-studio","Test":"Test130ProviderRetryAdvice/auth_override_forbidden","Output":"--- PASS: Test130ProviderRetryAdvice/auth_override_forbidden (0.00s)\n"}
+{"Time":"2026-12-14T15:14:29.316150008Z","Action":"pass","Package":"opencode-studio","Test":"Test130ProviderRetryAdvice/auth_override_forbidden","Elapsed":0}
+{"Time":"2026-12-14T15:14:29.316153456Z","Action":"run","Package":"opencode-studio","Test":"Test130ProviderRetryAdvice/bad_request_override_forbidden"}
+{"Time":"2026-12-14T15:14:29.316156065Z","Action":"output","Package":"opencode-studio","Test":"Test130ProviderRetryAdvice/bad_request_override_forbidden","Output":"=== RUN   Test130ProviderRetryAdvice/bad_request_override_forbidden\n"}
+{"Time":"2026-12-14T15:14:29.316160112Z","Action":"output","Package":"opencode-studio","Test":"Test130ProviderRetryAdvice/bad_request_override_forbidden","Output":"--- PASS: Test130ProviderRetryAdvice/bad_request_override_forbidden (0.00s)\n"}
+{"Time":"2026-12-14T15:14:29.316163621Z","Action":"pass","Package":"opencode-studio","Test":"Test130ProviderRetryAdvice/bad_request_override_forbidden","Elapsed":0}
+{"Time":"2026-12-14T15:14:29.316166495Z","Action":"run","Package":"opencode-studio","Test":"Test130ProviderRetryAdvice/ordinary_transient"}
+{"Time":"2026-12-14T15:14:29.316168792Z","Action":"output","Package":"opencode-studio","Test":"Test130ProviderRetryAdvice/ordinary_transient","Output":"=== RUN   Test130ProviderRetryAdvice/ordinary_transient\n"}
+{"Time":"2026-12-14T15:14:29.316172Z","Action":"output","Package":"opencode-studio","Test":"Test130ProviderRetryAdvice/ordinary_transient","Output":"--- PASS: Test130ProviderRetryAdvice/ordinary_transient (0.00s)\n"}
+{"Time":"2026-12-14T15:14:29.316174812Z","Action":"pass","Package":"opencode-studio","Test":"Test130ProviderRetryAdvice/ordinary_transient","Elapsed":0}
+{"Time":"2026-12-14T15:14:29.316178279Z","Action":"output","Package":"opencode-studio","Test":"Test130ProviderRetryAdvice","Output":"--- FAIL: Test130ProviderRetryAdvice (0.00s)\n"}
+{"Time":"2026-12-14T15:14:29.316193208Z","Action":"fail","Package":"opencode-studio","Test":"Test130ProviderRetryAdvice","Elapsed":0}
+{"Time":"2026-12-14T15:14:29.316195953Z","Action":"run","Package":"opencode-studio","Test":"Test130RetryDeadlineDoesNotRestart"}
+{"Time":"2026-12-14T15:14:29.316198662Z","Action":"output","Package":"opencode-studio","Test":"Test130RetryDeadlineDoesNotRestart","Output":"=== RUN   Test130RetryDeadlineDoesNotRestart\n"}
+{"Time":"2026-12-14T15:14:29.316201168Z","Action":"output","Package":"opencode-studio","Test":"Test130RetryDeadlineDoesNotRestart","Output":"    provider_retry130_test.go:56: retry=true remaining=10s want ~2s\n"}
+{"Time":"2026-12-14T15:14:29.316204553Z","Action":"output","Package":"opencode-studio","Test":"Test130RetryDeadlineDoesNotRestart","Output":"--- FAIL: Test130RetryDeadlineDoesNotRestart (0.00s)\n"}
+{"Time":"2026-12-14T15:14:29.316207507Z","Action":"fail","Package":"opencode-studio","Test":"Test130RetryDeadlineDoesNotRestart","Elapsed":0}
+{"Time":"2026-12-14T15:14:29.316209914Z","Action":"run","Package":"opencode-studio","Test":"Test130RetryAcrossProtocols"}
+{"Time":"2026-12-14T15:14:29.316212388Z","Action":"output","Package":"opencode-studio","Test":"Test130RetryAcrossProtocols","Output":"=== RUN   Test130RetryAcrossProtocols\n"}
+{"Time":"2026-12-14T15:14:29.316215672Z","Action":"run","Package":"opencode-studio","Test":"Test130RetryAcrossProtocols/chat_completions/veto=false"}
+{"Time":"2026-12-14T15:14:29.316217978Z","Action":"output","Package":"opencode-studio","Test":"Test130RetryAcrossProtocols/chat_completions/veto=false","Output":"=== RUN   Test130RetryAcrossProtocols/chat_completions/veto=false\n"}
+{"Time":"2026-12-14T15:14:30.318622366Z","Action":"output","Package":"opencode-studio","Test":"Test130RetryAcrossProtocols/chat_completions/veto=false","Output":"--- PASS: Test130RetryAcrossProtocols/chat_completions/veto=false (1.00s)\n"}
+{"Time":"2026-12-14T15:14:30.31866052Z","Action":"pass","Package":"opencode-studio","Test":"Test130RetryAcrossProtocols/chat_completions/veto=false","Elapsed":1}
+{"Time":"2026-12-14T15:14:30.318676195Z","Action":"run","Package":"opencode-studio","Test":"Test130RetryAcrossProtocols/chat_completions/veto=true"}
+{"Time":"2026-12-14T15:14:30.318680586Z","Action":"output","Package":"opencode-studio","Test":"Test130RetryAcrossProtocols/chat_completions/veto=true","Output":"=== RUN   Test130RetryAcrossProtocols/chat_completions/veto=true\n"}
+{"Time":"2026-12-14T15:14:31.334577602Z","Action":"output","Package":"opencode-studio","Test":"Test130RetryAcrossProtocols/chat_completions/veto=true","Output":"    provider_retry130_test.go:88: calls=2 scheduled=1 err=模型 HTTP 401 · http://127.0.0.1:43379/v1/chat/completions\n"}
+{"Time":"2026-12-14T15:14:31.334972371Z","Action":"output","Package":"opencode-studio","Test":"Test130RetryAcrossProtocols/chat_completions/veto=true","Output":"        fixture\n"}
+{"Time":"2026-12-14T15:14:31.334976406Z","Action":"output","Package":"opencode-studio","Test":"Test130RetryAcrossProtocols/chat_completions/veto=true","Output":"        检查 API Key 和网关认证；若使用环境变量，请确认本程序能读取。 want calls=1\n"}
+{"Time":"2026-12-14T15:14:31.334987462Z","Action":"output","Package":"opencode-studio","Test":"Test130RetryAcrossProtocols/chat_completions/veto=true","Output":"--- FAIL: Test130RetryAcrossProtocols/chat_completions/veto=true (1.02s)\n"}
+{"Time":"2026-12-14T15:14:31.334990861Z","Action":"fail","Package":"opencode-studio","Test":"Test130RetryAcrossProtocols/chat_completions/veto=true","Elapsed":1.02}
+{"Time":"2026-12-14T15:14:31.335145571Z","Action":"run","Package":"opencode-studio","Test":"Test130RetryAcrossProtocols/responses/veto=false"}
+{"Time":"2026-12-14T15:14:31.335178508Z","Action":"output","Package":"opencode-studio","Test":"Test130RetryAcrossProtocols/responses/veto=false","Output":"=== RUN   Test130RetryAcrossProtocols/responses/veto=false\n"}
+{"Time":"2026-12-14T15:14:32.337110622Z","Action":"output","Package":"opencode-studio","Test":"Test130RetryAcrossProtocols/responses/veto=false","Output":"--- PASS: Test130RetryAcrossProtocols/responses/veto=false (1.00s)\n"}
+{"Time":"2026-12-14T15:14:32.33714574Z","Action":"pass","Package":"opencode-studio","Test":"Test130RetryAcrossProtocols/responses/veto=false","Elapsed":1}
+{"Time":"2026-12-14T15:14:32.337153759Z","Action":"run","Package":"opencode-studio","Test":"Test130RetryAcrossProtocols/responses/veto=true"}
+{"Time":"2026-12-14T15:14:32.337156282Z","Action":"output","Package":"opencode-studio","Test":"Test130RetryAcrossProtocols/responses/veto=true","Output":"=== RUN   Test130RetryAcrossProtocols/responses/veto=true\n"}
+{"Time":"2026-12-14T15:14:33.338509284Z","Action":"output","Package":"opencode-studio","Test":"Test130RetryAcrossProtocols/responses/veto=true","Output":"    provider_retry130_test.go:88: calls=2 scheduled=1 err=模型 HTTP 401 · http://127.0.0.1:43829/v1/responses\n"}
+{"Time":"2026-12-14T15:14:33.338538349Z","Action":"output","Package":"opencode-studio","Test":"Test130RetryAcrossProtocols/responses/veto=true","Output":"        fixture\n"}
+{"Time":"2026-12-14T15:14:33.338541656Z","Action":"output","Package":"opencode-studio","Test":"Test130RetryAcrossProtocols/responses/veto=true","Output":"        检查 API Key 和网关认证；若使用环境变量，请确认本程序能读取。 want calls=1\n"}
+{"Time":"2026-12-14T15:14:33.338550066Z","Action":"output","Package":"opencode-studio","Test":"Test130RetryAcrossProtocols/responses/veto=true","Output":"--- FAIL: Test130RetryAcrossProtocols/responses/veto=true (1.00s)\n"}
+{"Time":"2026-12-14T15:14:33.338553816Z","Action":"fail","Package":"opencode-studio","Test":"Test130RetryAcrossProtocols/responses/veto=true","Elapsed":1}
+{"Time":"2026-12-14T15:14:33.33855994Z","Action":"run","Package":"opencode-studio","Test":"Test130RetryAcrossProtocols/anthropic_messages/veto=false"}
+{"Time":"2026-12-14T15:14:33.338564667Z","Action":"output","Package":"opencode-studio","Test":"Test130RetryAcrossProtocols/anthropic_messages/veto=false","Output":"=== RUN   Test130RetryAcrossProtocols/anthropic_messages/veto=false\n"}
+{"Time":"2026-12-14T15:14:34.339780716Z","Action":"output","Package":"opencode-studio","Test":"Test130RetryAcrossProtocols/anthropic_messages/veto=false","Output":"--- PASS: Test130RetryAcrossProtocols/anthropic_messages/veto=false (1.00s)\n"}
+{"Time":"2026-12-14T15:14:34.339832826Z","Action":"pass","Package":"opencode-studio","Test":"Test130RetryAcrossProtocols/anthropic_messages/veto=false","Elapsed":1}
+{"Time":"2026-12-14T15:14:34.339839369Z","Action":"run","Package":"opencode-studio","Test":"Test130RetryAcrossProtocols/anthropic_messages/veto=true"}
+{"Time":"2026-12-14T15:14:34.339841582Z","Action":"output","Package":"opencode-studio","Test":"Test130RetryAcrossProtocols/anthropic_messages/veto=true","Output":"=== RUN   Test130RetryAcrossProtocols/anthropic_messages/veto=true\n"}
+{"Time":"2026-12-14T15:14:35.341243965Z","Action":"output","Package":"opencode-studio","Test":"Test130RetryAcrossProtocols/anthropic_messages/veto=true","Output":"    provider_retry130_test.go:88: calls=2 scheduled=1 err=模型 HTTP 401 · http://127.0.0.1:44373/v1/messages\n"}
+{"Time":"2026-12-14T15:14:35.341278759Z","Action":"output","Package":"opencode-studio","Test":"Test130RetryAcrossProtocols/anthropic_messages/veto=true","Output":"        fixture\n"}
+{"Time":"2026-12-14T15:14:35.341282243Z","Action":"output","Package":"opencode-studio","Test":"Test130RetryAcrossProtocols/anthropic_messages/veto=true","Output":"        检查 API Key 和网关认证；若使用环境变量，请确认本程序能读取。 want calls=1\n"}
+{"Time":"2026-12-14T15:14:35.341290566Z","Action":"output","Package":"opencode-studio","Test":"Test130RetryAcrossProtocols/anthropic_messages/veto=true","Output":"--- FAIL: Test130RetryAcrossProtocols/anthropic_messages/veto=true (1.00s)\n"}
+{"Time":"2026-12-14T15:14:35.341293713Z","Action":"fail","Package":"opencode-studio","Test":"Test130RetryAcrossProtocols/anthropic_messages/veto=true","Elapsed":1}
+{"Time":"2026-12-14T15:14:35.341303938Z","Action":"output","Package":"opencode-studio","Test":"Test130RetryAcrossProtocols","Output":"--- FAIL: Test130RetryAcrossProtocols (6.03s)\n"}
+{"Time":"2026-12-14T15:14:35.341307217Z","Action":"fail","Package":"opencode-studio","Test":"Test130RetryAcrossProtocols","Elapsed":6.03}
+{"Time":"2026-12-14T15:14:35.341310297Z","Action":"output","Package":"opencode-studio","Output":"FAIL\n"}
+{"Time":"2026-12-14T15:14:35.342883426Z","Action":"output","Package":"opencode-studio","Output":"FAIL\topencode-studio\t6.032s\n"}
+{"Time":"2026-12-14T15:14:35.342935907Z","Action":"fail","Package":"opencode-studio","Elapsed":6.033}

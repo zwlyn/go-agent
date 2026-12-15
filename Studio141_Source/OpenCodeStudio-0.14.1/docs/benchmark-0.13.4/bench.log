@@ -1,0 +1,15 @@
+goos: linux
+goarch: amd64
+pkg: opencode-studio
+cpu: AMD EPYC 9V74 80-Core Processor                
+BenchmarkRepoMapHybrid134/graph-5         	       9	  23865835 ns/op	18718528 B/op	   90934 allocs/op
+BenchmarkRepoMapHybrid134/graph-5         	       9	  24595917 ns/op	18731460 B/op	   92070 allocs/op
+BenchmarkRepoMapHybrid134/graph-5         	       8	  25056213 ns/op	18778438 B/op	   95109 allocs/op
+BenchmarkRepoMapHybrid134/hybrid-5        	       7	  30471231 ns/op	20920704 B/op	  196643 allocs/op
+BenchmarkRepoMapHybrid134/hybrid-5        	       7	  36779350 ns/op	20878001 B/op	  193656 allocs/op
+BenchmarkRepoMapHybrid134/hybrid-5        	       6	  41137790 ns/op	20834358 B/op	  192112 allocs/op
+BenchmarkRepoMapHybrid134/impact-5        	      68	   3541025 ns/op	 3360013 B/op	    6796 allocs/op
+BenchmarkRepoMapHybrid134/impact-5        	      64	   4035329 ns/op	 3360511 B/op	    6796 allocs/op
+BenchmarkRepoMapHybrid134/impact-5        	      63	   3873236 ns/op	 3359075 B/op	    6795 allocs/op
+PASS
+ok  	opencode-studio	2.914s

@@ -1,0 +1,48 @@
+=== RUN   TestFullAccessEveryApproval116
+=== RUN   TestFullAccessEveryApproval116/write_file
+=== RUN   TestFullAccessEveryApproval116/edit_file
+=== RUN   TestFullAccessEveryApproval116/edit_ranges
+=== RUN   TestFullAccessEveryApproval116/patch
+=== RUN   TestFullAccessEveryApproval116/export_spreadsheet_analysis
+=== RUN   TestFullAccessEveryApproval116/run_command
+=== RUN   TestFullAccessEveryApproval116/webfetch
+=== RUN   TestFullAccessEveryApproval116/websearch
+=== RUN   TestFullAccessEveryApproval116/get_weather
+=== RUN   TestFullAccessEveryApproval116/browser
+=== RUN   TestFullAccessEveryApproval116/mcp_call
+=== RUN   TestFullAccessEveryApproval116/terminal_exec
+=== RUN   TestFullAccessEveryApproval116/write_stdin
+=== RUN   TestFullAccessEveryApproval116/subagent
+=== RUN   TestFullAccessEveryApproval116/opencode_worktree_create
+=== RUN   TestFullAccessEveryApproval116/opencode_worktree_remove
+=== RUN   TestFullAccessEveryApproval116/opencode_session_move
+--- PASS: TestFullAccessEveryApproval116 (0.01s)
+    --- PASS: TestFullAccessEveryApproval116/write_file (0.00s)
+    --- PASS: TestFullAccessEveryApproval116/edit_file (0.00s)
+    --- PASS: TestFullAccessEveryApproval116/edit_ranges (0.00s)
+    --- PASS: TestFullAccessEveryApproval116/patch (0.00s)
+    --- PASS: TestFullAccessEveryApproval116/export_spreadsheet_analysis (0.00s)
+    --- PASS: TestFullAccessEveryApproval116/run_command (0.00s)
+    --- PASS: TestFullAccessEveryApproval116/webfetch (0.00s)
+    --- PASS: TestFullAccessEveryApproval116/websearch (0.00s)
+    --- PASS: TestFullAccessEveryApproval116/get_weather (0.00s)
+    --- PASS: TestFullAccessEveryApproval116/browser (0.00s)
+    --- PASS: TestFullAccessEveryApproval116/mcp_call (0.00s)
+    --- PASS: TestFullAccessEveryApproval116/terminal_exec (0.00s)
+    --- PASS: TestFullAccessEveryApproval116/write_stdin (0.00s)
+    --- PASS: TestFullAccessEveryApproval116/subagent (0.00s)
+    --- PASS: TestFullAccessEveryApproval116/opencode_worktree_create (0.00s)
+    --- PASS: TestFullAccessEveryApproval116/opencode_worktree_remove (0.00s)
+    --- PASS: TestFullAccessEveryApproval116/opencode_session_move (0.00s)
+=== RUN   TestFullAccessWebTools116
+=== RUN   TestFullAccessWebTools116/webfetch
+=== RUN   TestFullAccessWebTools116/websearch
+=== RUN   TestFullAccessWebTools116/get_weather
+--- PASS: TestFullAccessWebTools116 (0.00s)
+    --- PASS: TestFullAccessWebTools116/webfetch (0.00s)
+    --- PASS: TestFullAccessWebTools116/websearch (0.00s)
+    --- PASS: TestFullAccessWebTools116/get_weather (0.00s)
+=== RUN   TestToolCatalogCompatibility112
+--- PASS: TestToolCatalogCompatibility112 (0.10s)
+PASS
+ok  	opencode-studio	0.124s

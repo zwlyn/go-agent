@@ -1,0 +1,1 @@
+{"role": "assistant", "content": "", "tool_calls": [{"type": "function", "id": "r2c0", "function": {"name": "run_command", "arguments": "{\"program\": \"go\", \"args\": [\"test\", \"./...\"]}"}}]}

@@ -1,0 +1,16 @@
+--- FAIL: Test130ProviderRetryAdvice (0.00s)
+    --- FAIL: Test130ProviderRetryAdvice/server_veto (0.00s)
+        provider_retry130_test.go:30: retry=true delay=1s want retry=false range=[0s,0s]
+    --- FAIL: Test130ProviderRetryAdvice/millisecond_priority (0.00s)
+        provider_retry130_test.go:30: retry=true delay=30s want retry=true range=[2.4s,2.6s]
+    --- FAIL: Test130ProviderRetryAdvice/fractional_seconds (0.00s)
+        provider_retry130_test.go:30: retry=true delay=1s want retry=true range=[2.4s,2.6s]
+    --- FAIL: Test130ProviderRetryAdvice/over_budget_ms (0.00s)
+        provider_retry130_test.go:30: retry=true delay=1s want retry=false range=[0s,0s]
+    --- FAIL: Test130ProviderRetryAdvice/overflow_seconds (0.00s)
+        provider_retry130_test.go:30: retry=true delay=1s want retry=false range=[0s,0s]
+--- FAIL: Test130RetryDeadlineDoesNotRestart (0.00s)
+    provider_retry130_test.go:41: retry=true remaining=10s want ~2s
+FAIL
+FAIL	opencode-studio	0.005s
+FAIL

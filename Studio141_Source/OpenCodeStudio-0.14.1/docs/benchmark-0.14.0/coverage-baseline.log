@@ -1,0 +1,36 @@
+=== RUN   TestCoverage140Runtime
+=== RUN   TestCoverage140Runtime/repair
+coverage_runtime scenario=repair state=succeeded oracle=false builder=2 reviews=0
+    coverage140_runtime_test.go:149: state=succeeded want=succeeded oracle=false
+    coverage140_runtime_test.go:154: expected second review
+=== RUN   TestCoverage140Runtime/persistent_missing
+coverage_runtime scenario=persistent_missing state=succeeded oracle=false builder=2 reviews=0
+    coverage140_runtime_test.go:149: state=succeeded want=failed oracle=false
+    coverage140_runtime_test.go:166: review budget 0
+=== RUN   TestCoverage140Runtime/forged_id
+coverage_runtime scenario=forged_id state=succeeded oracle=false builder=2 reviews=0
+    coverage140_runtime_test.go:149: state=succeeded want=failed oracle=false
+    coverage140_runtime_test.go:166: review budget 0
+=== RUN   TestCoverage140Runtime/omitted_item
+coverage_runtime scenario=omitted_item state=succeeded oracle=false builder=2 reviews=0
+    coverage140_runtime_test.go:149: state=succeeded want=failed oracle=false
+    coverage140_runtime_test.go:166: review budget 0
+=== RUN   TestCoverage140Runtime/stale_command
+coverage_runtime scenario=stale_command state=succeeded oracle=false builder=2 reviews=0
+    coverage140_runtime_test.go:149: state=succeeded want=failed oracle=false
+=== RUN   TestCoverage140Runtime/complete
+coverage_runtime scenario=complete state=succeeded oracle=true builder=2 reviews=0
+    coverage140_runtime_test.go:158: expected one review
+=== RUN   TestCoverage140Runtime/simple
+coverage_runtime scenario=simple state=succeeded oracle=true builder=2 reviews=0
+--- FAIL: TestCoverage140Runtime (7.75s)
+    --- FAIL: TestCoverage140Runtime/repair (1.04s)
+    --- FAIL: TestCoverage140Runtime/persistent_missing (1.18s)
+    --- FAIL: TestCoverage140Runtime/forged_id (0.86s)
+    --- FAIL: TestCoverage140Runtime/omitted_item (1.21s)
+    --- FAIL: TestCoverage140Runtime/stale_command (1.17s)
+    --- FAIL: TestCoverage140Runtime/complete (1.10s)
+    --- PASS: TestCoverage140Runtime/simple (1.19s)
+FAIL
+FAIL	opencode-studio	7.756s
+FAIL

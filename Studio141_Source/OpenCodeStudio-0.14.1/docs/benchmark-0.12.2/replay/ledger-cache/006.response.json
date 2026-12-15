@@ -1,0 +1,1 @@
+{"role": "assistant", "content": "Fixed eligibility to require GRANT, exact grant month, and nonempty keys; combined representatives and inventory by hospital/product; preserved reversals and deterministic ordering. go test ./... passed.", "tool_calls": []}

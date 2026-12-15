@@ -1,0 +1,7 @@
+=== RUN   TestRepoMapImpactAdapter134
+--- PASS: TestRepoMapImpactAdapter134 (0.00s)
+=== RUN   TestRepoMapImpactHarness134
+    repomap134_test.go:131: impact_harness requests=5 input_estimate=27080 independent_artifact=pass
+--- PASS: TestRepoMapImpactHarness134 (0.04s)
+PASS
+ok  	opencode-studio	0.049s

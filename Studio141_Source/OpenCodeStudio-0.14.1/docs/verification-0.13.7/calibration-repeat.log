@@ -1,0 +1,11 @@
+=== RUN   Test137MeasuredBudgetRuntime
+    adaptive137_test.go:116: rounds=5 summaries=2 overflows=0 max_actual=9906 factor=1575 limit=10166 physical=14000 state=succeeded
+--- PASS: Test137MeasuredBudgetRuntime (0.06s)
+=== RUN   Test137MeasuredBudgetRuntime
+    adaptive137_test.go:116: rounds=5 summaries=2 overflows=0 max_actual=9904 factor=1575 limit=10166 physical=14000 state=succeeded
+--- PASS: Test137MeasuredBudgetRuntime (0.04s)
+=== RUN   Test137MeasuredBudgetRuntime
+    adaptive137_test.go:116: rounds=5 summaries=2 overflows=0 max_actual=9906 factor=1575 limit=10166 physical=14000 state=succeeded
+--- PASS: Test137MeasuredBudgetRuntime (0.04s)
+PASS
+ok  	opencode-studio	0.138s

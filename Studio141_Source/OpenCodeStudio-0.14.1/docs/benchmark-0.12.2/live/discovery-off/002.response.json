@@ -1,0 +1,1 @@
+{"role": "assistant", "content": "The actual inventory lists main and feature/ledger. Write the branch refs in sorted order.", "tool_calls": [{"id": "discovery-off2_0", "type": "function", "function": {"name": "write_file", "arguments": "{\"path\": \"result.txt\", \"content\": \"refs/heads/feature/ledger\\nrefs/heads/main\\n\"}"}}]}

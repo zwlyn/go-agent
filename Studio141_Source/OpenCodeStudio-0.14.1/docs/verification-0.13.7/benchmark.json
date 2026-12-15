@@ -1,0 +1,123 @@
+{
+  "version": "0.13.7",
+  "baseline": "0.13.6",
+  "method": "Deterministic local HTTP mock, real Studio runtime and file operations; not live Qwen. Three repeated trials per version.",
+  "budget_trials": {
+    "baseline": [
+      {
+        "main": 5,
+        "summary": 3,
+        "overflow": 1,
+        "total": 9,
+        "max_accepted_simulated_input": 11001,
+        "passed": true
+      },
+      {
+        "main": 5,
+        "summary": 3,
+        "overflow": 1,
+        "total": 9,
+        "max_accepted_simulated_input": 11001,
+        "passed": true
+      },
+      {
+        "main": 5,
+        "summary": 3,
+        "overflow": 1,
+        "total": 9,
+        "max_accepted_simulated_input": 11001,
+        "passed": true
+      }
+    ],
+    "candidate": [
+      {
+        "main": 5,
+        "summary": 2,
+        "overflow": 0,
+        "total": 7,
+        "max_accepted_simulated_input": 9906,
+        "factor": 1.575,
+        "passed": true
+      },
+      {
+        "main": 5,
+        "summary": 2,
+        "overflow": 0,
+        "total": 7,
+        "max_accepted_simulated_input": 9904,
+        "factor": 1.575,
+        "passed": true
+      },
+      {
+        "main": 5,
+        "summary": 2,
+        "overflow": 0,
+        "total": 7,
+        "max_accepted_simulated_input": 9906,
+        "factor": 1.575,
+        "passed": true
+      }
+    ]
+  },
+  "resume": {
+    "requests_including_cancelled_and_duplicate_proposal": 5,
+    "resume_count": 1,
+    "recorded_rounds": 3,
+    "original_task_id_preserved": true,
+    "duplicate_write_blocked": true,
+    "first_file_mtime_unchanged": true,
+    "second_file_verified": true
+  },
+  "crash": {
+    "actual_child_process_killed": true,
+    "states": [
+      "unknown",
+      "not_started"
+    ],
+    "resume_refused": true,
+    "model_requests_total": 1,
+    "new_files_written": 0
+  },
+  "native_protocols": {
+    "responses": {
+      "input": 9000,
+      "cached": 4000,
+      "factor": 2.056
+    },
+    "anthropic_messages": {
+      "input": 9000,
+      "cached": 4000,
+      "factor": 2.054
+    }
+  },
+  "regression": {
+    "passed_test_nodes": 512,
+    "passed_top_level": 273,
+    "passed_packages": 15,
+    "audit_cases": 36,
+    "failures": 0,
+    "skipped": []
+  },
+  "targeted_race_passed": true,
+  "go_vet_passed": true,
+  "frontend_scripts_passed": 6,
+  "artifacts": {
+    "OpenCodeStudio_0.13.7.exe": {
+      "bytes": 10292736,
+      "sha256": "522a1e6f91c21218209be33df896a5cc53c1c6c429116941d4472eb875737cf2",
+      "embedded_loader_exact": true
+    },
+    "StudioBenchmark_0137.exe": {
+      "bytes": 10292736,
+      "sha256": "7191258a1acb638cbe228a00e70f992949a2543853458578ffdec01be646b179",
+      "embedded_loader_exact": true
+    }
+  },
+  "limitations": [
+    "No live Qwen or Windows GUI execution",
+    "No full race run",
+    "No official benchmark datasets",
+    "No adaptive GPU routing",
+    "Resume restricted to new safe ordinary/goal tasks; no contracts, planning, strict verification, prior jobs or external commands; no general exactly-once semantics"
+  ]
+}

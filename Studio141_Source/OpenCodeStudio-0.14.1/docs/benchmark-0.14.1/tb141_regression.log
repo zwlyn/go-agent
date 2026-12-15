@@ -1,0 +1,51 @@
+=== RUN   TestCoverage140Runtime
+=== RUN   TestCoverage140Runtime/repair
+coverage_runtime scenario=repair state=succeeded oracle=true builder=4 reviews=2
+=== RUN   TestCoverage140Runtime/persistent_missing
+coverage_runtime scenario=persistent_missing state=failed oracle=false builder=4 reviews=3
+=== RUN   TestCoverage140Runtime/forged_id
+coverage_runtime scenario=forged_id state=failed oracle=false builder=4 reviews=3
+=== RUN   TestCoverage140Runtime/omitted_item
+coverage_runtime scenario=omitted_item state=failed oracle=false builder=4 reviews=3
+=== RUN   TestCoverage140Runtime/stale_command
+coverage_runtime scenario=stale_command state=failed oracle=false builder=4 reviews=0
+=== RUN   TestCoverage140Runtime/complete
+coverage_runtime scenario=complete state=succeeded oracle=true builder=2 reviews=1
+=== RUN   TestCoverage140Runtime/simple
+coverage_runtime scenario=simple state=succeeded oracle=true builder=2 reviews=0
+--- PASS: TestCoverage140Runtime (8.13s)
+    --- PASS: TestCoverage140Runtime/repair (1.89s)
+    --- PASS: TestCoverage140Runtime/persistent_missing (0.97s)
+    --- PASS: TestCoverage140Runtime/forged_id (1.05s)
+    --- PASS: TestCoverage140Runtime/omitted_item (0.97s)
+    --- PASS: TestCoverage140Runtime/stale_command (1.03s)
+    --- PASS: TestCoverage140Runtime/complete (1.23s)
+    --- PASS: TestCoverage140Runtime/simple (0.98s)
+=== RUN   TestCoverage140Parsing
+--- PASS: TestCoverage140Parsing (0.00s)
+=== RUN   TestCoverage140FreshAnchor
+--- PASS: TestCoverage140FreshAnchor (0.00s)
+=== RUN   TestPlanAndTodoEndToEnd
+--- PASS: TestPlanAndTodoEndToEnd (0.02s)
+=== RUN   TestTodoValidation
+--- PASS: TestTodoValidation (0.00s)
+=== RUN   TestProseRepair141Runtime
+=== RUN   TestProseRepair141Runtime/repair
+prose_repair_runtime scenario=repair state=succeeded oracle=true builder=4 reviews=2
+=== RUN   TestProseRepair141Runtime/persistent_missing
+prose_repair_runtime scenario=persistent_missing state=failed oracle=false builder=4 reviews=3
+=== RUN   TestProseRepair141Runtime/complete
+prose_repair_runtime scenario=complete state=succeeded oracle=true builder=2 reviews=1
+=== RUN   TestProseRepair141Runtime/simple
+prose_repair_runtime scenario=simple state=succeeded oracle=true builder=2 reviews=0
+--- PASS: TestProseRepair141Runtime (5.23s)
+    --- PASS: TestProseRepair141Runtime/repair (2.04s)
+    --- PASS: TestProseRepair141Runtime/persistent_missing (1.03s)
+    --- PASS: TestProseRepair141Runtime/complete (1.01s)
+    --- PASS: TestProseRepair141Runtime/simple (1.16s)
+=== RUN   TestProseRepair141Routing
+--- PASS: TestProseRepair141Routing (0.00s)
+=== RUN   TestTodo141ContractMatchesValidation
+--- PASS: TestTodo141ContractMatchesValidation (0.00s)
+PASS
+ok  	opencode-studio	13.388s

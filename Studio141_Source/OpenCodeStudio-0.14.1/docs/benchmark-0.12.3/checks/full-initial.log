@@ -1,0 +1,16 @@
+Round 1: 25 tools; write /tmp/Test121BridgeExchange388141582/001/001.response.json atomically
+Round 2: 25 tools; write /tmp/Test121BridgeExchange388141582/001/002.response.json atomically
+studio-command-output--- FAIL: TestSingleFileDistributionNotices (0.01s)
+    distribution_test.go:20: missing embedded document: README.md
+FAIL
+FAIL	opencode-studio	16.204s
+ok  	opencode-studio/internal/eventbus	0.007s
+ok  	opencode-studio/internal/jobs	0.175s
+ok  	opencode-studio/internal/message	0.021s
+ok  	opencode-studio/internal/permission	0.009s
+ok  	opencode-studio/internal/runcontrol	0.019s
+ok  	opencode-studio/internal/session	0.040s
+ok  	opencode-studio/internal/spreadsheet	0.014s
+ok  	opencode-studio/internal/storage	0.034s
+ok  	opencode-studio/internal/toolengine	0.006s
+FAIL

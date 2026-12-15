@@ -1,0 +1,21 @@
+=== RUN   Test123SmallWindowHistory
+=== RUN   Test123SmallWindowHistory/normal_budget
+    stress123_test.go:201: main=5 summaries=0 checkpoint=0 exact=true
+=== RUN   Test123SmallWindowHistory/forced_pressure
+    stress123_test.go:201: main=5 summaries=2 checkpoint=5 exact=true
+--- PASS: Test123SmallWindowHistory (0.21s)
+    --- PASS: Test123SmallWindowHistory/normal_budget (0.14s)
+    --- PASS: Test123SmallWindowHistory/forced_pressure (0.07s)
+=== RUN   Test124SummaryPacking
+    stress124_test.go:57: summary_requests=1 estimated_total=5619 first=true last=true
+--- PASS: Test124SummaryPacking (0.00s)
+=== RUN   Test124CompletionHintLifecycle
+=== RUN   Test124CompletionHintLifecycle/false
+=== RUN   Test124CompletionHintLifecycle/true
+--- PASS: Test124CompletionHintLifecycle (0.10s)
+    --- PASS: Test124CompletionHintLifecycle/false (0.05s)
+    --- PASS: Test124CompletionHintLifecycle/true (0.05s)
+=== RUN   Test124TightProjection
+--- PASS: Test124TightProjection (0.01s)
+PASS
+ok  	opencode-studio	0.330s

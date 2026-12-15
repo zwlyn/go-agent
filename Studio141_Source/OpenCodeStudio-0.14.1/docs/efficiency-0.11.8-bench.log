@@ -1,0 +1,8 @@
+goos: linux
+goarch: amd64
+pkg: opencode-studio/internal/runcontrol
+cpu: INTEL(R) XEON(R) PLATINUM 8573C
+BenchmarkOrderedBatchLatency/sequential-5         	       5	  88330981 ns/op
+BenchmarkOrderedBatchLatency/parallel4-5          	       5	  24564195 ns/op
+PASS
+ok  	opencode-studio/internal/runcontrol	0.823s

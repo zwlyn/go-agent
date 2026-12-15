@@ -1,0 +1,1 @@
+{"role": "assistant", "content": "The worktree group is now declared. I will list the linked checkouts with the read-only tool.", "tool_calls": [{"id": "discovery2_0", "type": "function", "function": {"name": "opencode_worktree_list", "arguments": "{}"}}]}

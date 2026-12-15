@@ -1,0 +1,29 @@
+=== RUN   Test137MeasuredBudgetUnit
+--- PASS: Test137MeasuredBudgetUnit (0.00s)
+=== RUN   Test137MeasuredBudgetRuntime
+    adaptive137_test.go:116: rounds=5 summaries=2 overflows=0 max_actual=9904 factor=1575 limit=10166 physical=14000 state=succeeded
+--- PASS: Test137MeasuredBudgetRuntime (0.07s)
+=== RUN   Test137CalibratedProjectionBudget
+--- PASS: Test137CalibratedProjectionBudget (0.00s)
+=== RUN   Test137ResumeRealRuntime
+    adaptive137_test.go:215: requests=5 task=d3e65ad10a3ef91748df2a6bc340040c resume_count=1 rounds=3 state=succeeded duplicate_hint=true
+--- PASS: Test137ResumeRealRuntime (0.05s)
+=== RUN   Test137ResumeCheckpointGuards
+--- PASS: Test137ResumeCheckpointGuards (0.00s)
+=== RUN   Test137CrashCheckpointRuntime
+    adaptive137_test.go:338: killed child process: unknown, not_started; resume refused; model requests=1
+--- PASS: Test137CrashCheckpointRuntime (0.03s)
+=== RUN   Test137NativeUsageCalibration
+=== RUN   Test137NativeUsageCalibration/responses
+    adaptive137_test.go:390: protocol=responses measured=9000 cached=4000 factor=2056
+=== RUN   Test137NativeUsageCalibration/anthropic_messages
+    adaptive137_test.go:390: protocol=anthropic_messages measured=9000 cached=4000 factor=2054
+--- PASS: Test137NativeUsageCalibration (0.03s)
+    --- PASS: Test137NativeUsageCalibration/responses (0.01s)
+    --- PASS: Test137NativeUsageCalibration/anthropic_messages (0.01s)
+=== RUN   TestSingleFileDistributionNotices
+--- PASS: TestSingleFileDistributionNotices (0.00s)
+=== RUN   TestActual0112SessionAndJobFixture
+--- PASS: TestActual0112SessionAndJobFixture (0.00s)
+PASS
+ok  	opencode-studio	0.191s

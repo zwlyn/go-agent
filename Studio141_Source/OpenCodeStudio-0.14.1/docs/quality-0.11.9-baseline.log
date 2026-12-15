@@ -1,0 +1,22 @@
+=== RUN   Test119CommandRecovery
+=== RUN   Test119CommandRecovery/unrelated_success
+    quality119_test.go:77: state=succeeded want=failed turns=3
+=== RUN   Test119CommandRecovery/same_command_repaired
+    quality119_test.go:92: same_command_repaired: turns=3 actual exit codes=[1 0] state=succeeded
+=== RUN   Test119CommandRecovery/preflight_corrected
+    quality119_test.go:92: preflight_corrected: turns=3 actual exit codes=[ 0] state=succeeded
+--- FAIL: Test119CommandRecovery (0.19s)
+    --- FAIL: Test119CommandRecovery/unrelated_success (0.08s)
+    --- PASS: Test119CommandRecovery/same_command_repaired (0.07s)
+    --- PASS: Test119CommandRecovery/preflight_corrected (0.05s)
+=== RUN   Test119BatchCommitCost
+    quality119_test.go:138: actual durable session saves=9, model requests=2
+    quality119_test.go:140: want 6 durable saves, got 9
+--- FAIL: Test119BatchCommitCost (0.04s)
+=== RUN   Test119ReviewRetainsCommand
+    quality119_test.go:231: 48 later reads: builder requests=16 reviewer requests=0 state=failed
+    quality119_test.go:233: valid evidence expired: state=failed builder=16 reviewer=0
+--- FAIL: Test119ReviewRetainsCommand (0.24s)
+FAIL
+exit status 1
+FAIL	opencode-studio	0.476s

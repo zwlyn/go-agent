@@ -1,0 +1,6 @@
+PASS: local diagnostics filters, paging, safe text, close and stale-response protection
+PASS: obsolete and cross-chat job responses ignored
+PASS: Markdown DOM contract, code copy, partial fence, HTML/URL safety
+PASS: model search/group/select, editor drafts/tabs/find/save, Git line numbering/revert, graphical MCP create and argument boundaries
+VT renderer tests passed
+PASS: workbench DOM contract — keyed reuse, open state, scroll anchor, follow, message lookup, tool state, context meter, activity, layout save

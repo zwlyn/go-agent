@@ -1,0 +1,8 @@
+('ledger-both', 'PASS')
+('ledger-cache', 'PASS')
+('ledger-adaptive', 'PASS')
+('ledger-off', 'PASS')
+('sql-adaptive', 'PASS')
+('sql-both', 'PASS')
+('sql-cache', 'PASS')
+('sql-off', 'PASS')

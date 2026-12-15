@@ -1,0 +1,4 @@
+go vet: exit 0
+Windows x64 main build: exit 0
+Windows x64 test build: exit 0
+go version go1.23.2 linux/amd64

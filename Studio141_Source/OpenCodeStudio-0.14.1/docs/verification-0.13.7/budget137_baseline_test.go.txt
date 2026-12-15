@@ -1,0 +1,85 @@
+package main
+
+import (
+	"encoding/json"
+	"fmt"
+	"net/http"
+	"net/http/httptest"
+	"os"
+	"path/filepath"
+	"strings"
+	"sync/atomic"
+	"testing"
+)
+
+func Test137MeasuredBudgetRuntime(t *testing.T) {
+	var rounds, summaries, overflows atomic.Int32
+	var actualMax atomic.Int64
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		var q struct {
+			Messages []ChatMessage
+			Tools    []map[string]any
+		}
+		if err := json.NewDecoder(r.Body).Decode(&q); err != nil {
+			t.Error(err)
+			w.WriteHeader(400)
+			return
+		}
+		est := estimateRequestWithTools(q.Messages, q.Tools)
+		actual := est * 3 / 2
+		if int64(actual) > actualMax.Load() {
+			actualMax.Store(int64(actual))
+		}
+		if actual > 10500 {
+			overflows.Add(1)
+			w.WriteHeader(400)
+			fmt.Fprint(w, `{"error":{"message":"maximum context length exceeded","code":"context_length_exceeded"}}`)
+			return
+		}
+		if len(q.Tools) == 0 {
+			summaries.Add(1)
+			answer(w, "Read files in prior steps; continue original task. Exact original history retained.")
+			return
+		}
+		var calls []ToolCall
+		text := ""
+		switch n := rounds.Add(1); n {
+		case 1, 2, 3:
+			calls = []ToolCall{testCall(fmt.Sprint(n), "read_file", fmt.Sprintf(`{"path":"page%d.txt"}`, n))}
+		case 4:
+			calls = []ToolCall{testCall("write", "write_file", `{"path":"result.txt","content":"verified"}`)}
+		default:
+			text = "Result written."
+		}
+		w.Header().Set("Content-Type", "application/json")
+		json.NewEncoder(w).Encode(map[string]any{"choices": []any{map[string]any{"message": ChatMessage{Role: "assistant", Content: text, ToolCalls: calls}}}, "usage": map[string]int{"prompt_tokens": actual, "completion_tokens": 20}})
+	}))
+	defer srv.Close()
+	c, e := NewCore(t.TempDir())
+	if e != nil {
+		t.Fatal(e)
+	}
+	defer c.Close()
+	s := runtimeSession(t, c, srv.URL)
+	base := "/api/session/" + s.ID
+	c.mu.Lock()
+	m := c.models[c.sessions[s.ID].Model.ID]
+	m.Context = 14000
+	m.MaxOutput = 2048
+	c.models[m.ID] = m
+	c.mu.Unlock()
+	for n := 1; n <= 3; n++ {
+		if e = os.WriteFile(filepath.Join(s.Location.Directory, fmt.Sprintf("page%d.txt", n)), []byte(strings.Repeat("record synthetic archive noise abcdefghijklmnop\n", 160)), 0600); e != nil {
+			t.Fatal(e)
+		}
+	}
+	request(t, c, "POST", base+"/mode", map[string]any{"mode": modeFull, "confirm": true}, 200)
+	request(t, c, "POST", base+"/prompt", map[string]string{"text": "Read three pages, write a verified report to result.txt"}, 200)
+	runFinished(t, c, s.ID)
+	v := c.sessions[s.ID]
+	b, e := os.ReadFile(filepath.Join(s.Location.Directory, "result.txt"))
+	t.Logf("rounds=%d summaries=%d overflows=%d max_actual=%d limit=%d state=%s", rounds.Load(), summaries.Load(), overflows.Load(), actualMax.Load(), v.Budget.Limit, v.LastState)
+	if e != nil || string(b) != "verified" || v.LastState != "succeeded" {
+		t.Fatal(e, string(b), v.LastState, v.Budget)
+	}
+}

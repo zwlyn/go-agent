@@ -1,0 +1,57 @@
+{
+  "scenario": "alternate",
+  "optimized": true,
+  "adaptive": true,
+  "cache_friendly": true,
+  "checkpoint_through": 0,
+  "runtime_state": "succeeded",
+  "independent_passed": true,
+  "protected_files_unchanged": true,
+  "success": true,
+  "requests": [
+    {
+      "round": 1,
+      "tools": 20,
+      "request_bytes": 14043,
+      "estimated_input_tokens": 4708,
+      "tool_calls": 3,
+      "bridge_wait_ms": 21200
+    },
+    {
+      "round": 2,
+      "tools": 20,
+      "request_bytes": 16048,
+      "estimated_input_tokens": 5424,
+      "tool_calls": 1,
+      "bridge_wait_ms": 101
+    },
+    {
+      "round": 3,
+      "tools": 20,
+      "request_bytes": 17109,
+      "estimated_input_tokens": 5806,
+      "tool_calls": 2,
+      "bridge_wait_ms": 101
+    },
+    {
+      "round": 4,
+      "tools": 20,
+      "request_bytes": 17803,
+      "estimated_input_tokens": 6081,
+      "tool_calls": 1,
+      "bridge_wait_ms": 100
+    },
+    {
+      "round": 5,
+      "tools": 20,
+      "request_bytes": 18266,
+      "estimated_input_tokens": 6259,
+      "tool_calls": 0,
+      "bridge_wait_ms": 100
+    }
+  ],
+  "request_attempts": 5,
+  "tool_calls": 7,
+  "wall_ms_including_human_bridge": 22907,
+  "verification": "ok  \tpricingfixture\t0.002s\n"
+}

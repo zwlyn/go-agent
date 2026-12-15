@@ -1,0 +1,106 @@
+=== RUN   TestActiveContext117EndToEnd
+=== RUN   TestActiveContext117EndToEnd/truncated=false
+=== RUN   TestActiveContext117EndToEnd/truncated=true
+--- PASS: TestActiveContext117EndToEnd (0.36s)
+    --- PASS: TestActiveContext117EndToEnd/truncated=false (0.18s)
+    --- PASS: TestActiveContext117EndToEnd/truncated=true (0.18s)
+=== RUN   TestActiveContext117Boundaries
+--- PASS: TestActiveContext117Boundaries (0.00s)
+=== RUN   TestActiveContext117FilterAndDisabled
+=== RUN   TestActiveContext117FilterAndDisabled/false
+=== RUN   TestActiveContext117FilterAndDisabled/true
+--- PASS: TestActiveContext117FilterAndDisabled (0.02s)
+    --- PASS: TestActiveContext117FilterAndDisabled/false (0.01s)
+    --- PASS: TestActiveContext117FilterAndDisabled/true (0.01s)
+=== RUN   TestOverflowClassification
+=== RUN   TestOverflowClassification/400{"error":{"code":"context_length_exceeded","message":"too_long"}}
+=== RUN   TestOverflowClassification/400{"error":{"type":"exceed_context_size_error","message":"request_too_big"}}
+=== RUN   TestOverflowClassification/400{"error":{"type":"invalid_request_error","message":"prompt_is_too_long:_100000_tokens_>_64000_maximum"}}
+=== RUN   TestOverflowClassification/422{"error":{"message":"input_length_exceeds_limit"}}
+=== RUN   TestOverflowClassification/500{"error":{"code":"context_length_exceeded","message":"overflow"}}
+=== RUN   TestOverflowClassification/413<html>Request_Entity_Too_Large</html>
+=== RUN   TestOverflowClassification/401{"error":{"message":"maximum_context_length"}}
+=== RUN   TestOverflowClassification/429{"error":{"message":"maximum_context_length"}}
+=== RUN   TestOverflowClassification/400{"error":{"message":"invalid_API_parameter_max_tokens"}}
+--- PASS: TestOverflowClassification (0.00s)
+    --- PASS: TestOverflowClassification/400{"error":{"code":"context_length_exceeded","message":"too_long"}} (0.00s)
+    --- PASS: TestOverflowClassification/400{"error":{"type":"exceed_context_size_error","message":"request_too_big"}} (0.00s)
+    --- PASS: TestOverflowClassification/400{"error":{"type":"invalid_request_error","message":"prompt_is_too_long:_100000_tokens_>_64000_maximum"}} (0.00s)
+    --- PASS: TestOverflowClassification/422{"error":{"message":"input_length_exceeds_limit"}} (0.00s)
+    --- PASS: TestOverflowClassification/500{"error":{"code":"context_length_exceeded","message":"overflow"}} (0.00s)
+    --- PASS: TestOverflowClassification/413<html>Request_Entity_Too_Large</html> (0.00s)
+    --- PASS: TestOverflowClassification/401{"error":{"message":"maximum_context_length"}} (0.00s)
+    --- PASS: TestOverflowClassification/429{"error":{"message":"maximum_context_length"}} (0.00s)
+    --- PASS: TestOverflowClassification/400{"error":{"message":"invalid_API_parameter_max_tokens"}} (0.00s)
+=== RUN   TestOverflowWireProtocols
+=== RUN   TestOverflowWireProtocols/chat_completions/false/true
+=== RUN   TestOverflowWireProtocols/chat_completions/true/true
+=== RUN   TestOverflowWireProtocols/responses/false/true
+=== RUN   TestOverflowWireProtocols/responses/true/true
+=== RUN   TestOverflowWireProtocols/anthropic_messages/false/true
+=== RUN   TestOverflowWireProtocols/anthropic_messages/true/true
+=== RUN   TestOverflowWireProtocols/chat_completions/false/false
+=== RUN   TestOverflowWireProtocols/responses/true/false
+--- PASS: TestOverflowWireProtocols (0.01s)
+    --- PASS: TestOverflowWireProtocols/chat_completions/false/true (0.00s)
+    --- PASS: TestOverflowWireProtocols/chat_completions/true/true (0.00s)
+    --- PASS: TestOverflowWireProtocols/responses/false/true (0.00s)
+    --- PASS: TestOverflowWireProtocols/responses/true/true (0.00s)
+    --- PASS: TestOverflowWireProtocols/anthropic_messages/false/true (0.00s)
+    --- PASS: TestOverflowWireProtocols/anthropic_messages/true/true (0.00s)
+    --- PASS: TestOverflowWireProtocols/chat_completions/false/false (0.00s)
+    --- PASS: TestOverflowWireProtocols/responses/true/false (0.00s)
+=== RUN   TestOverflowRecoveryEndToEnd
+--- PASS: TestOverflowRecoveryEndToEnd (0.03s)
+=== RUN   TestOverflowWithinToolTurnNoReplay
+--- PASS: TestOverflowWithinToolTurnNoReplay (0.03s)
+=== RUN   TestOverflowStopsWhenDisabledOrStillRejected
+=== RUN   TestOverflowStopsWhenDisabledOrStillRejected/true
+=== RUN   TestOverflowStopsWhenDisabledOrStillRejected/false
+--- PASS: TestOverflowStopsWhenDisabledOrStillRejected (0.08s)
+    --- PASS: TestOverflowStopsWhenDisabledOrStillRejected/true (0.03s)
+    --- PASS: TestOverflowStopsWhenDisabledOrStillRejected/false (0.05s)
+=== RUN   TestOverflowSummaryRetryAndFailure
+=== RUN   TestOverflowSummaryRetryAndFailure/false
+=== RUN   TestOverflowSummaryRetryAndFailure/true
+--- PASS: TestOverflowSummaryRetryAndFailure (0.05s)
+    --- PASS: TestOverflowSummaryRetryAndFailure/false (0.03s)
+    --- PASS: TestOverflowSummaryRetryAndFailure/true (0.02s)
+=== RUN   TestOverflowCancellationAndAttachment
+--- PASS: TestOverflowCancellationAndAttachment (0.02s)
+=== RUN   TestOverflowNativeProtocolRecovery
+=== RUN   TestOverflowNativeProtocolRecovery/responses
+=== RUN   TestOverflowNativeProtocolRecovery/anthropic_messages
+--- PASS: TestOverflowNativeProtocolRecovery (0.07s)
+    --- PASS: TestOverflowNativeProtocolRecovery/responses (0.03s)
+    --- PASS: TestOverflowNativeProtocolRecovery/anthropic_messages (0.04s)
+=== RUN   Test115CompletionGate
+=== RUN   Test115CompletionGate/normal_checklist
+=== RUN   Test115CompletionGate/goal_no_evidence
+=== RUN   Test115CompletionGate/failed_write
+=== RUN   Test115CompletionGate/repair_write
+=== RUN   Test115CompletionGate/empty_reply
+=== RUN   Test115CompletionGate/cleared_checklist
+=== RUN   Test115CompletionGate/failed_loop
+--- PASS: Test115CompletionGate (0.51s)
+    --- PASS: Test115CompletionGate/normal_checklist (0.06s)
+    --- PASS: Test115CompletionGate/goal_no_evidence (0.05s)
+    --- PASS: Test115CompletionGate/failed_write (0.07s)
+    --- PASS: Test115CompletionGate/repair_write (0.14s)
+    --- PASS: Test115CompletionGate/empty_reply (0.02s)
+    --- PASS: Test115CompletionGate/cleared_checklist (0.05s)
+    --- PASS: Test115CompletionGate/failed_loop (0.12s)
+=== RUN   Test123SmallWindowHistory
+    stress123_test.go:180: main=5 summaries=2 checkpoint=5 exact=true
+--- PASS: Test123SmallWindowHistory (0.07s)
+=== RUN   Test124SummaryPacking
+    stress124_test.go:57: summary_requests=1 estimated_total=5619 first=true last=true
+--- PASS: Test124SummaryPacking (0.01s)
+=== RUN   Test124CompletionHintLifecycle
+=== RUN   Test124CompletionHintLifecycle/false
+=== RUN   Test124CompletionHintLifecycle/true
+--- PASS: Test124CompletionHintLifecycle (0.10s)
+    --- PASS: Test124CompletionHintLifecycle/false (0.05s)
+    --- PASS: Test124CompletionHintLifecycle/true (0.05s)
+PASS
+ok  	opencode-studio	1.373s
