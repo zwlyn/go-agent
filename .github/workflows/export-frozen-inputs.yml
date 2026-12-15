@@ -15,10 +15,6 @@ jobs:
         with:
           ref: f1387f06d5e43a9fe1ea9aa643e5375b26122976
           persist-credentials: false
-          sparse-checkout: |
-            Studio141_Source/OpenCodeStudio-0.14.1
-            terminal-bench-4.1.0/terminal-bench-4.1.0/tasks/cargo-flight-dispatch/environment
-            terminal-bench-4.1.0/terminal-bench-4.1.0/tasks/cargo-flight-dispatch/instruction.md
       - name: Export exact source and public fixture
         shell: bash
         run: |
