@@ -121,7 +121,10 @@
       "requests": 9,
       "tools": 12,
       "wall_seconds": 187.84,
-      "reward": null
+      "reward": null,
+      "candidate_commit": "88d5379f8c1df78438ad13da717535c241bbcc3e",
+      "verifier_run": 49724072976,
+      "report": "benchmark/reasonix-interactive/runs/interleaved-vigenere-001/run.json"
     },
     {
       "name": "intrastat-meldung",
@@ -374,6 +377,12 @@
       "sha256": "85580dd52ed366ece8844e90fa75ac7c4de8802963071344e123221fb9f6f11e",
       "version": "0.8.0",
       "local_nested_probe_passed": true
+    },
+    "automation": {
+      "id": "6b221b49789c8191937ea94fc2e82747",
+      "cadence": "hourly",
+      "stop_condition": "all 66 have final verified results",
+      "priority": "finish frozen candidates before new tasks"
     }
   }
 }
