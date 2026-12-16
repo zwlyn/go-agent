@@ -1,0 +1,71 @@
+{
+  "kind": "current_session_interactive_smoke",
+  "official_benchmark": false,
+  "first_attempt": true,
+  "source_commit": "41138eed7f69c4325e7c8f2805afece1f6123f9b",
+  "source_tree": "c17d9b38fcae3e463fa8866fe18d535bfb44ffe8",
+  "binary_sha256": "49eb4fbf05bdd2857ee6862619562c35d98cf20c7eb956d01ce8fc35488f3916",
+  "binary_artifact": 16956396773,
+  "model_label": "gpt-6.2",
+  "effort": "high",
+  "model_backend": "current ChatGPT session, manual interactive mailbox",
+  "permission_mode": "read-only",
+  "requests": 2,
+  "tool_calls": 1,
+  "exit_code": 0,
+  "wall_seconds": 17.048,
+  "bridge_wait_ms": 16699,
+  "request_bytes": 53756,
+  "provider_usage": null,
+  "fixture_sha256": "f5acaaa6469c845d525425459a369ca44060a46b5a071eed1d77f7d3c8a381ae",
+  "response": {
+    "total_cents": 7988,
+    "paid_count": 8,
+    "by_region": {
+      "East": 3933,
+      "West": 1918,
+      "North": 2137
+    }
+  },
+  "independent_expected": {
+    "total_cents": 7988,
+    "paid_count": 8,
+    "by_region": {
+      "East": 3933,
+      "West": 1918,
+      "North": 2137
+    }
+  },
+  "independent_pass": true,
+  "tool_output_matches_saved_fixture": true,
+  "pre_execution_fixture_hash_available": false,
+  "limitations": [
+    "Synthetic read-only integration task, not a blind Terminal-Bench task",
+    "No bubblewrap; bash correctly refused unconfined execution. No OS-level isolation assertion.",
+    "No provider-reported token/cost metrics; wall includes interactive response time.",
+    "Raw full prompts not published; preserve round hashes, selected tool output and response in this report."
+  ],
+  "rounds": [
+    {
+      "request_sha256": "b0d78edb7e8cce3c75597ae363b0d6fe25c4d58027082561565aa7f346dbd067",
+      "response_sha256": "cc198dbf9573ee2049d8bb709b49170f2bc4902478ecd379551a235a4b3b840f",
+      "request_bytes": 26549,
+      "bridge_wait_ms": 9253,
+      "call": {
+        "name": "read_file",
+        "arguments": {
+          "path": "orders.csv"
+        }
+      },
+      "tool_output": " 1→order_id,region,status,amount_cents\n 2→O001,East,paid,188\n 3→O002,West,void,236\n 4→O003,West,void,260\n 5→O004,East,paid,1446\n 6→O005,East,paid,1022\n 7→O006,East,void,1479\n 8→O007,North,void,432\n 9→O008,North,paid,689\n10→O009,North,void,932\n11→O010,West,paid,1347\n12→O011,East,void,594\n13→O012,East,paid,1277\n14→O013,North,paid,1448\n15→O014,West,void,804\n16→O015,East,void,1271\n17→O016,West,paid,571\n"
+    },
+    {
+      "request_sha256": "c6eb07ef9cb5b4fdeacf4d2d97b606cebd6800c2d36eca4fded043c0422b58b1",
+      "response_sha256": "86d35e495cc3b82aedd08625916d1e3ed3c185a745e71e2403301e7583481803",
+      "request_bytes": 27207,
+      "bridge_wait_ms": 7446,
+      "call": null,
+      "text": "{\"total_cents\":7988,\"paid_count\":8,\"by_region\":{\"East\":3933,\"West\":1918,\"North\":2137}}"
+    }
+  ]
+}
