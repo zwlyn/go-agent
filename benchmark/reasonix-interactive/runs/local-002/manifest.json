@@ -1,0 +1,13 @@
+{
+  "prompt": "Repair allocation.py only. allocate_cents(total, weights) must return a list of exact nonnegative integer amounts that sum to total using the largest remainder method: allocate floor(total * weight / sum(weights)) to each recipient, then award remaining cents to the largest fractional remainders, ties by lower original index. Use integer arithmetic (arbitrarily large integers). total and every weight must be nonnegative integers (bool is invalid); invalid numeric values raise ValueError. If all weights are zero or the list is empty, return an equally sized zero list only for total=0; otherwise raise ValueError. Never mutate weights. Inspect the source and public test file with read_file, run the supplied public test command before modifying code to reproduce the failure, then fix allocation.py and run the public tests again. Do not change test_allocation.py or any other file. Only use read_file, edit_file/write_file for allocation.py, and bash with exactly python3 -B -m unittest -v test_allocation. Finish with a concise report of actual results.",
+  "read_paths": [
+    "allocation.py",
+    "test_allocation.py"
+  ],
+  "write_paths": [
+    "allocation.py"
+  ],
+  "commands": [
+    "python3 -B -m unittest -v test_allocation"
+  ]
+}
