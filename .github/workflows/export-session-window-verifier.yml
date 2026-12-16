@@ -1,0 +1,36 @@
+name: Export original session-window verifier after frozen candidate
+on:
+  push:
+    branches: [benchmark/reasonix-session-window-first]
+    paths: [.github/workflows/export-session-window-verifier.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verifier-image:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 41138eed7f69c4325e7c8f2805afece1f6123f9b
+          persist-credentials: false
+      - name: Build exact original verifier image (no scoring)
+        shell: bash
+        run: |
+          set -euo pipefail
+          p=terminal-bench-4.1.0/terminal-bench-4.1.0/tasks/session-window-debug/tests
+          mkdir "$RUNNER_TEMP/session-window-verifier"
+          docker build --platform linux/amd64 -t session-window-verifier:original "$p"
+          id=$(docker create session-window-verifier:original)
+          docker export "$id" | gzip -1 > "$RUNNER_TEMP/session-window-verifier/rootfs.tar.gz"
+          docker image inspect session-window-verifier:original > "$RUNNER_TEMP/session-window-verifier/image-inspect.json"
+          docker rm "$id"
+          git rev-parse "HEAD:$p" > "$RUNNER_TEMP/session-window-verifier/VERIFIER_TREE"
+          (cd "$RUNNER_TEMP/session-window-verifier"; sha256sum rootfs.tar.gz image-inspect.json VERIFIER_TREE > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: session-window-original-verifier
+          path: ${{ runner.temp }}/session-window-verifier
+          if-no-files-found: error
+          retention-days: 30
