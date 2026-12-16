@@ -82,7 +82,8 @@ class Mailbox(ThreadingHTTPServer):
         self.max_rounds = max_rounds
         self.key = secrets.token_urlsafe(32)
         self.run_id = secrets.token_hex(8)
-        self.lock = threading.Lock()
+        self.condition = threading.Condition()
+        self.phase = "idle"
         self.round = 0
         self.failed = False
         super().__init__(("127.0.0.1", 0), Handler)
@@ -119,13 +120,19 @@ class Handler(BaseHTTPRequestHandler):
             names = validate_request(q)
         except (ValueError, TypeError, AttributeError, OSError):
             return self.reject(400, "invalid request")
-        if not s.lock.acquire(blocking=False):
-            return self.reject(409, "another round pending")
-        try:
+        with s.condition:
+            # A Responses reader may stop on the terminal SSE event before EOF.
+            # Wait only for a completed response's bookkeeping, never another inference.
+            if s.phase == "delivering":
+                s.condition.wait_for(lambda: s.phase != "delivering", timeout=5)
+            if s.phase != "idle":
+                return self.reject(409, "another round pending")
             if s.failed or s.round >= s.max_rounds:
                 return self.reject(409, "run closed")
+            s.phase = "waiting"
             s.round += 1
             number = s.round
+        try:
             digest = hashlib.sha256(raw).hexdigest()
             stem = s.directory / f"{number:03d}"
             request = stem.with_suffix(".request.json")
@@ -154,9 +161,11 @@ class Handler(BaseHTTPRequestHandler):
                 s.failed = True
                 atomic_json(stem.with_suffix(".result.json"), {"status": "rejected", "request_sha256": digest})
                 return self.reject(400, "invalid interactive response")
+            with s.condition:
+                s.phase = "delivering"
             self.send_response(200)
             self.send_header("Content-Type", "text/event-stream")
-            # HTTP/1.0 EOF follows result persistence and lock release.
+            # Close the HTTP/1.0 stream after bookkeeping.
             self.send_header("Connection", "close")
             self.end_headers()
             self.wfile.write(payload)
@@ -165,7 +174,9 @@ class Handler(BaseHTTPRequestHandler):
         except OSError:
             s.failed = True
         finally:
-            s.lock.release()
+            with s.condition:
+                s.phase = "idle"
+                s.condition.notify_all()
 
 
 def main():
