@@ -1,0 +1,38 @@
+name: Export sound-change-cascade public task image
+on:
+  push:
+    branches: [benchmark/reasonix-tb41-single-pass]
+    paths: [.github/workflows/export-tb41-sound-change.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  public-inputs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 41138eed7f69c4325e7c8f2805afece1f6123f9b
+          persist-credentials: false
+      - name: Export public inputs and pinned original image (no tests or solution)
+        shell: bash
+        run: |
+          set -euo pipefail
+          p=terminal-bench-4.1.0/terminal-bench-4.1.0/tasks/sound-change-cascade
+          out="$RUNNER_TEMP/tb41-sound-public"
+          mkdir -p "$out"
+          git archive HEAD "$p/environment" "$p/instruction.md" "$p/task.toml" > "$out/public-inputs.tar"
+          git rev-parse HEAD > "$out/SOURCE_COMMIT"
+          docker build --platform linux/amd64 -t tb41-sound:public "$p/environment"
+          id=$(docker create tb41-sound:public)
+          docker export "$id" | gzip -1 > "$out/rootfs.tar.gz"
+          docker image inspect tb41-sound:public > "$out/image-inspect.json"
+          docker rm "$id"
+          (cd "$out"; sha256sum public-inputs.tar SOURCE_COMMIT rootfs.tar.gz image-inspect.json > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sound-change-public
+          path: ${{ runner.temp }}/tb41-sound-public
+          if-no-files-found: error
+          retention-days: 30
