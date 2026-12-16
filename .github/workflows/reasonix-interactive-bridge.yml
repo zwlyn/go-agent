@@ -1,0 +1,79 @@
+name: Reasonix interactive bridge verification
+on:
+  push:
+    branches: [dev/reasonix-interactive-bridge]
+    paths:
+      - 'benchmark/reasonix-interactive/**'
+      - '.github/workflows/reasonix-interactive-bridge.yml'
+  pull_request:
+    paths:
+      - 'benchmark/reasonix-interactive/**'
+      - '.github/workflows/reasonix-interactive-bridge.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  transport:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      BASELINE_SHA: 41138eed7f69c4325e7c8f2805afece1f6123f9b
+      SOURCE_TREE: c17d9b38fcae3e463fa8866fe18d535bfb44ffe8
+      SOURCE_DIR: DeepSeek-Reasonix-studio/DeepSeek-Reasonix-studio
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Bridge protocol regression
+        working-directory: benchmark/reasonix-interactive
+        run: python3 -m unittest -v
+      - name: Export and verify unchanged product source
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse "HEAD:$SOURCE_DIR")" = "$SOURCE_TREE"
+          src="$RUNNER_TEMP/reasonix-frozen"
+          mkdir "$src"
+          git archive "$SOURCE_TREE" | tar -xf - -C "$src"
+          (
+            cd "$src"
+            git init -q
+            git config core.autocrlf false
+            git config core.filemode true
+            git add -f .
+            test "$(git write-tree)" = "$SOURCE_TREE"
+          )
+          echo "SOURCE_ROOT=$src" >> "$GITHUB_ENV"
+      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e
+        with:
+          go-version: '1.26.11'
+          cache: false
+      - name: Build real frozen Linux CLI
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/reasonix-bin"
+          cd "$SOURCE_ROOT"
+          CGO_ENABLED=0 go build -buildvcs=false -trimpath -o "$RUNNER_TEMP/reasonix-bin/reasonix" ./cmd/reasonix
+          cd "$RUNNER_TEMP/reasonix-bin"
+          sha256sum reasonix > SHA256SUMS
+          printf 'source_tree=%s\nsource_commit=%s\n' "$SOURCE_TREE" "$BASELINE_SHA" > provenance.txt
+          go version -m reasonix >> provenance.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reasonix-frozen-linux-amd64
+          path: ${{ runner.temp }}/reasonix-bin
+          if-no-files-found: error
+          retention-days: 30
+      - name: Deterministic real CLI transport smoke (no model score)
+        working-directory: benchmark/reasonix-interactive
+        run: |
+          python3 runtime_smoke.py --binary "$RUNNER_TEMP/reasonix-bin/reasonix" --evidence "$RUNNER_TEMP/transport-smoke"
+      - name: Upload transport evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reasonix-transport-smoke
+          path: ${{ runner.temp }}/transport-smoke
+          if-no-files-found: ignore
+          retention-days: 30
