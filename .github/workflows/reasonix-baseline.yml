@@ -26,14 +26,19 @@ jobs:
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$BASELINE_SHA"
           tree=$(git rev-parse "$BASELINE_SHA:$SOURCE_DIR")
-          synthetic=$(printf 'Frozen Reasonix source tree %s\n' "$BASELINE_SHA" | git -c user.name=Baseline -c user.email=baseline@example.invalid commit-tree "$tree")
           root="$RUNNER_TEMP/reasonix-baseline"
-          git clone --shared --no-checkout "$GITHUB_WORKSPACE" "$root"
-          git -C "$root" checkout --detach "$synthetic"
-          test "$(git -C "$root" rev-parse 'HEAD^{tree}')" = "$tree"
+          mkdir -p "$root"
+          git archive "$BASELINE_SHA:$SOURCE_DIR" | tar -xf - -C "$root"
+          git -C "$root" init -q
+          git -C "$root" config core.autocrlf false
+          git -C "$root" config core.filemode true
+          git -C "$root" add -f --all
+          actual=$(git -C "$root" write-tree)
+          printf 'Expected source tree: %s\nReconstructed tree: %s\n' "$tree" "$actual"
+          test "$actual" = "$tree"
+          git -C "$root" -c user.name=Baseline -c user.email=baseline@example.invalid commit -qm "Frozen source tree $BASELINE_SHA"
           test -z "$(git -C "$root" status --porcelain)"
           echo "SOURCE_ROOT=$root" >> "$GITHUB_ENV"
-          printf 'Source commit: %s\nSource tree: %s\nStandalone commit: %s\n' "$BASELINE_SHA" "$tree" "$synthetic"
       - name: Setup pinned Go toolchain
         id: setup_go
         uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e
