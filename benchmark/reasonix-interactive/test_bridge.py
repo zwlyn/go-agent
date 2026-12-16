@@ -6,9 +6,11 @@ import tempfile
 import threading
 import time
 import unittest
+from unittest.mock import patch
 import urllib.error
 import urllib.request
 
+import bridge
 from bridge import Mailbox, MODEL, atomic_json
 
 
@@ -68,6 +70,43 @@ class BridgeTest(unittest.TestCase):
         status, data = fut.result()
         self.assertEqual(status, 200)
         self.assertIn(b'"delta": "done"', data)
+
+    def test_terminal_event_reader_can_start_next_round_before_eof(self):
+        # Match Reasonix: it stops scanning at response.completed, not EOF.
+        def read_terminal():
+            req = urllib.request.Request(f"http://127.0.0.1:{self.server.server_port}/v1/responses", json.dumps(self.body).encode(), headers={"Authorization": "Bearer " + self.server.key})
+            with urllib.request.urlopen(req, timeout=4) as r:
+                for line in r:
+                    if line.startswith(b"data: ") and json.loads(line[6:])["type"] == "response.completed":
+                        return
+            self.fail("missing terminal event")
+
+        entered = threading.Event()
+        release = threading.Event()
+        original = bridge.atomic_json
+
+        def delayed(path, value):
+            if path.name == "001.result.json":
+                entered.set()
+                if not release.wait(2):
+                    raise OSError("test release timed out")
+            original(path, value)
+
+        with patch.object(bridge, "atomic_json", delayed):
+            fut = self.pool.submit(read_terminal)
+            q = self.read_request(1)
+            self.respond(1, {"request_sha256": q["request_sha256"], "text": "done", "calls": []})
+            fut.result(timeout=3)
+            self.assertTrue(entered.wait(1))
+            second = self.pool.submit(self.post)
+            try:
+                time.sleep(0.1)
+                self.assertFalse(second.done())
+            finally:
+                release.set()
+            q = self.read_request(2)
+            self.respond(2, {"request_sha256": q["request_sha256"], "text": "done again", "calls": []})
+            self.assertEqual(second.result()[0], 200)
 
     def test_wrong_digest_closes_run(self):
         fut = self.pool.submit(self.post)
