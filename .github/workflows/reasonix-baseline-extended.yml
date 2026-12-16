@@ -28,7 +28,8 @@ jobs:
           tree=$(git rev-parse "$BASELINE_SHA:$SOURCE_DIR")
           test "$tree" = "$SOURCE_TREE"
           synthetic=$(printf 'Frozen Reasonix baseline %s\n' "$BASELINE_SHA" | git -c user.name=Baseline -c user.email=baseline@example.invalid commit-tree "$tree")
-          git -c core.longpaths=true -c core.autocrlf=false checkout --detach "$synthetic"
+          git config --local core.autocrlf false
+          git -c core.longpaths=true checkout --force --detach "$synthetic"
           test "$(git rev-parse 'HEAD^{tree}')" = "$SOURCE_TREE"
           test -z "$(git status --porcelain)"
           echo "Verified source tree: $SOURCE_TREE"
@@ -80,6 +81,7 @@ jobs:
           ref: 41138eed7f69c4325e7c8f2805afece1f6123f9b
           persist-credentials: false
       - name: Verify frozen Reasonix subtree and checkout as root
+        id: frozen
         shell: bash
         run: |
           set -euo pipefail
@@ -87,11 +89,13 @@ jobs:
           tree=$(git rev-parse "$BASELINE_SHA:$SOURCE_DIR")
           test "$tree" = "$SOURCE_TREE"
           synthetic=$(printf 'Frozen Reasonix baseline %s\n' "$BASELINE_SHA" | git -c user.name=Baseline -c user.email=baseline@example.invalid commit-tree "$tree")
-          git -c core.longpaths=true -c core.autocrlf=false checkout --detach "$synthetic"
+          git config --local core.autocrlf false
+          git -c core.longpaths=true checkout --force --detach "$synthetic"
           test "$(git rev-parse 'HEAD^{tree}')" = "$SOURCE_TREE"
           test -z "$(git status --porcelain)"
           echo "Verified source tree: $SOURCE_TREE"
       - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e
+        id: go_setup
         with:
           go-version: '1.26.11'
           cache: false
@@ -103,11 +107,11 @@ jobs:
       - name: Native Windows core smoke
         run: go test -count=1 -p 4 -timeout=18m ./internal/runtime/agent/... ./internal/assembly/boot/... ./internal/session/control/... ./internal/tools/builtin/... ./internal/safety/sandbox/... ./internal/safety/permission/... ./internal/state/sessionstore/... ./internal/base/proc/... ./internal/base/filelock/... ./internal/model/responses/... ./internal/model/openai/... ./cmd/...
       - name: Native Windows desktop module tests
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && steps.frozen.outcome == 'success' && steps.go_setup.outcome == 'success' }}
         working-directory: desktop
         run: go test -count=1 -timeout=15m ./...
       - name: Native Windows SDK tests
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && steps.frozen.outcome == 'success' && steps.go_setup.outcome == 'success' }}
         working-directory: sdk/go
         run: go test -count=1 -timeout=10m ./...
       - name: Verify source unchanged
@@ -129,7 +133,8 @@ jobs:
           tree=$(git rev-parse "$BASELINE_SHA:$SOURCE_DIR")
           test "$tree" = "$SOURCE_TREE"
           synthetic=$(printf 'Frozen Reasonix baseline %s\n' "$BASELINE_SHA" | git -c user.name=Baseline -c user.email=baseline@example.invalid commit-tree "$tree")
-          git -c core.longpaths=true -c core.autocrlf=false checkout --detach "$synthetic"
+          git config --local core.autocrlf false
+          git -c core.longpaths=true checkout --force --detach "$synthetic"
           test "$(git rev-parse 'HEAD^{tree}')" = "$SOURCE_TREE"
           test -z "$(git status --porcelain)"
           echo "Verified source tree: $SOURCE_TREE"
