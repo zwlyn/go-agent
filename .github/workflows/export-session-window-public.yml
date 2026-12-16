@@ -1,0 +1,51 @@
+name: Export session-window-debug public task environment only
+on:
+  push:
+    branches: [benchmark/reasonix-session-window-first]
+    paths: [.github/workflows/export-session-window-public.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  public-inputs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 41138eed7f69c4325e7c8f2805afece1f6123f9b
+          persist-credentials: false
+      - name: Export exact public task inputs (no solution or verifier)
+        shell: bash
+        run: |
+          set -euo pipefail
+          p=terminal-bench-4.1.0/terminal-bench-4.1.0/tasks/session-window-debug
+          mkdir -p "$RUNNER_TEMP/session-window-public" "$RUNNER_TEMP/session-window-context"
+          git archive HEAD "$p/environment" "$p/instruction.md" "$p/task.toml" > "$RUNNER_TEMP/session-window-public/public-inputs.tar"
+          tar -xf "$RUNNER_TEMP/session-window-public/public-inputs.tar" -C "$RUNNER_TEMP/session-window-context" --strip-components=4
+          git rev-parse HEAD > "$RUNNER_TEMP/session-window-public/SOURCE_COMMIT"
+          (cd "$RUNNER_TEMP/session-window-public"; sha256sum public-inputs.tar SOURCE_COMMIT > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: session-window-public-inputs
+          path: ${{ runner.temp }}/session-window-public
+          if-no-files-found: error
+          retention-days: 30
+      - name: Build pinned original task image for local execution
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/session-window-context/environment"
+          docker build --platform linux/amd64 -t session-window-local:public .
+          id=$(docker create session-window-local:public)
+          mkdir -p "$RUNNER_TEMP/session-window-rootfs"
+          docker export "$id" | gzip -1 > "$RUNNER_TEMP/session-window-rootfs/rootfs.tar.gz"
+          docker image inspect session-window-local:public > "$RUNNER_TEMP/session-window-rootfs/image-inspect.json"
+          docker rm "$id"
+          (cd "$RUNNER_TEMP/session-window-rootfs"; sha256sum rootfs.tar.gz image-inspect.json > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: session-window-public-rootfs
+          path: ${{ runner.temp }}/session-window-rootfs
+          if-no-files-found: error
+          retention-days: 30
