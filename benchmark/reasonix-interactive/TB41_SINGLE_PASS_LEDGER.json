@@ -109,7 +109,13 @@
     },
     {
       "name": "interleaved-vigenere",
-      "status": "not_run"
+      "status": "preflight_ready",
+      "version": "2.2.1",
+      "attempts": 0,
+      "claim": "interactive-20261216-vigenere-001",
+      "public_artifact": 16964372245,
+      "runner_blob": "f3365dfa64fbcde1fed2f4dd31d83db348fea32c",
+      "note": "Public input verified. Actual model request not started; claim prevents concurrent automation."
     },
     {
       "name": "intrastat-meldung",
@@ -337,8 +343,13 @@
       "commit": "981e251998930e55f2c74aa5bd7551e77a551db0",
       "run_id": 49722700474,
       "workflow": ".github/workflows/export-tb41-next-public.yml",
-      "status": "in_progress_at_checkpoint",
-      "includes_verifier": false
+      "status": "success",
+      "includes_verifier": false,
+      "artifacts": {
+        "interleaved-vigenere": 16964372245,
+        "risk-scorer-replay": 16963853742,
+        "react-lead-form": 16964581722
+      }
     },
     "last_local_preflight": {
       "binary_artifact": 16956396773,
@@ -349,6 +360,13 @@
       "bwrap_version": "0.9.0",
       "model_attempts_started": 0
     },
-    "note": "Prioritize prepared CPU tasks; specialized dependencies are deferred, not removed from denominator."
+    "note": "Prioritize prepared CPU tasks; specialized dependencies are deferred, not removed from denominator.",
+    "bookworm_sandbox": {
+      "artifact": 16964542147,
+      "run": 49723167527,
+      "sha256": "85580dd52ed366ece8844e90fa75ac7c4de8802963071344e123221fb9f6f11e",
+      "version": "0.8.0",
+      "local_nested_probe_passed": true
+    }
   }
 }
