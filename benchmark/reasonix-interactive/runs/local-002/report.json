@@ -1,0 +1,63 @@
+{
+  "run_id": "local-002",
+  "official_benchmark": false,
+  "synthetic_task": true,
+  "model_label": "gpt-6.2",
+  "effort": "high",
+  "model_backend": "current ChatGPT session, manual interactive mailbox",
+  "first_attempt": true,
+  "source_commit": "41138eed7f69c4325e7c8f2805afece1f6123f9b",
+  "source_tree": "c17d9b38fcae3e463fa8866fe18d535bfb44ffe8",
+  "binary_sha256": "49eb4fbf05bdd2857ee6862619562c35d98cf20c7eb956d01ce8fc35488f3916",
+  "binary_artifact": 16956396773,
+  "sandbox_artifact": 16958201729,
+  "bwrap_version": "0.9.0-1ubuntu0.3",
+  "bwrap_sha256": "e318903862396f96de3df57264e0158682b952fd3fb53ac23d876413e7b30f71",
+  "sandbox": {
+    "base_probe": true,
+    "network_namespace_probe": true,
+    "outside_write_denied": true,
+    "mailbox_read_denied": true,
+    "uid": 65534
+  },
+  "exit_code": 0,
+  "requests": 5,
+  "tool_calls": 5,
+  "wall_seconds": 43.91,
+  "bridge_wait_ms": 41884,
+  "request_bytes": 162848,
+  "provider_usage": null,
+  "before_public": {
+    "passed": 1,
+    "failures": 3,
+    "errors": 1
+  },
+  "after_public": {
+    "passed": 5,
+    "failures": 0,
+    "errors": 0
+  },
+  "independent_grade": {
+    "passed": true,
+    "valid_cases": 1009,
+    "invalid_cases": 17,
+    "total_cases": 1026,
+    "protected_files_unchanged": true,
+    "candidate_sha256": "9f99774894760a003e1f0e0331642efd35990239ce4b17edca12f6da9a1eff50",
+    "method": "Fraction oracle plus conservation, type, order and input immutability checks",
+    "seed": 20261216,
+    "grader_authored_after_candidate_freeze": true,
+    "blind_benchmark": false
+  },
+  "first_candidate_frozen": true,
+  "changed_files": [
+    "allocation.py"
+  ],
+  "limitations": [
+    "Task and post-freeze grader authored in the current conversation; not an unseen official holdout.",
+    "Shell sandbox and exact tool allowlist exercised for this fixture; not a proof of arbitrary-code isolation or full host security.",
+    "Model requests manually answered through current-session bridge; wall time includes bridge waiting; no billed token/cost receipts.",
+    "Do not interpret 1026 algorithm cases as distinct agent benchmark tasks.",
+    "Long-context compaction, cancellation, concurrency under live model, and external benchmark tasks remain unmeasured."
+  ]
+}

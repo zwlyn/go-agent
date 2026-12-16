@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "valid_cases": 1009,
+  "invalid_cases": 17,
+  "total_cases": 1026,
+  "protected_files_unchanged": true,
+  "candidate_sha256": "9f99774894760a003e1f0e0331642efd35990239ce4b17edca12f6da9a1eff50",
+  "method": "Fraction oracle plus conservation, type, order and input immutability checks",
+  "seed": 20261216,
+  "grader_authored_after_candidate_freeze": true,
+  "blind_benchmark": false
+}
