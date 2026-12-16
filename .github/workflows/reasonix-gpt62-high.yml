@@ -1,0 +1,105 @@
+name: Reasonix GPT-6.2 High live smoke
+on:
+  push:
+    branches: [experiment/mature-go-agent]
+    paths: [.github/workflows/reasonix-gpt62-high.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preflight-and-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      BASELINE_SHA: 41138eed7f69c4325e7c8f2805afece1f6123f9b
+      SOURCE_DIR: DeepSeek-Reasonix-studio/DeepSeek-Reasonix-studio
+      SOURCE_TREE: c17d9b38fcae3e463fa8866fe18d535bfb44ffe8
+      MODEL_ID: ${{ vars.REASONIX_GPT62_MODEL }}
+    steps:
+      - name: Check explicit model and dedicated credential without printing them
+        id: gate
+        env:
+          BENCH_KEY: ${{ secrets.REASONIX_BENCH_OPENAI_API_KEY }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -z "$BENCH_KEY" || -z "$MODEL_ID" ]]; then
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "BLOCKED: dedicated API credential or explicit GPT-6.2 API model ID absent. No inference and no score." >> "$GITHUB_STEP_SUMMARY"
+            echo "BLOCKED: dedicated API credential or explicit model ID absent."
+            exit 0
+          fi
+          case "$MODEL_ID" in
+            gpt-6.2-astra|gpt-6.2-sol) ;;
+            *) echo "::error::Explicit supported GPT-6.2 model ID required; no fallback."; exit 1 ;;
+          esac
+          echo "ready=true" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        if: steps.gate.outputs.ready == 'true'
+        with:
+          ref: 41138eed7f69c4325e7c8f2805afece1f6123f9b
+          persist-credentials: false
+      - name: Freeze and verify exact Reasonix source
+        if: steps.gate.outputs.ready == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$BASELINE_SHA"
+          tree=$(git rev-parse "$BASELINE_SHA:$SOURCE_DIR")
+          test "$tree" = "$SOURCE_TREE"
+          synthetic=$(printf 'Frozen Reasonix baseline %s\n' "$BASELINE_SHA" | git -c user.name=Baseline -c user.email=baseline@example.invalid commit-tree "$tree")
+          git checkout --detach "$synthetic"
+          test "$(git rev-parse 'HEAD^{tree}')" = "$SOURCE_TREE"
+          test -z "$(git status --porcelain)"
+      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e
+        if: steps.gate.outputs.ready == 'true'
+        with:
+          go-version: '1.26.11'
+          cache: false
+      - name: Build actual CLI and official e2ebench runner
+        if: steps.gate.outputs.ready == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y bubblewrap
+          CGO_ENABLED=0 go build -o "$RUNNER_TEMP/reasonix" ./cmd/reasonix
+          CGO_ENABLED=0 go build -o "$RUNNER_TEMP/e2ebench" ./cmd/e2ebench
+      - name: Validate access and stage isolated provider configuration
+        id: provider
+        if: steps.gate.outputs.ready == 'true'
+        env:
+          BENCH_KEY: ${{ secrets.REASONIX_BENCH_OPENAI_API_KEY }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          python3 - <<'PY'
+          import json, os, pathlib, urllib.request
+          model = os.environ["MODEL_ID"]
+          req = urllib.request.Request("https://api.openai.com/v1/models/"+model, headers={"Authorization": "Bearer "+os.environ["BENCH_KEY"]})
+          with urllib.request.urlopen(req, timeout=30) as r:
+              assert json.load(r)["id"] == model
+          home = pathlib.Path(os.environ["RUNNER_TEMP"]) / "reasonix-gpt62-home"
+          home.mkdir(mode=0o700)
+          (home / ".env").write_text("OPENAI_API_KEY="+os.environ["BENCH_KEY"]+"\n")
+          (home / "config.toml").write_text(f'default_model = "openai/{model}"\n\n[[providers]]\nname = "openai"\nkind = "responses"\nbase_url = "https://api.openai.com/v1"\nmodel = "{model}"\napi_key_env = "OPENAI_API_KEY"\ncontext_window = 1050000\nmax_output_tokens = 128000\n')
+          with open(os.environ["GITHUB_ENV"], "a") as f:
+              f.write(f"REASONIX_HOME={home}\n")
+          print("Model catalog access verified for explicitly configured ID; not an inference result.")
+          PY
+      - name: Execute one original coding task once with High effort
+        if: steps.gate.outputs.ready == 'true' && steps.provider.outcome == 'success'
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/gpt62-result"
+          mkdir -p "$out"
+          "$RUNNER_TEMP/e2ebench" -bin "$RUNNER_TEMP/reasonix" -suite benchmarks/e2e -task go-extend-store-delete -model "openai/$MODEL_ID" -effort high -cache cold -attempts 1 -trials 1 -anchor blind -profile baseline -out "$out/report.md" -json "$out/report.json" -batch "$out/batch"
+          cat "$out/report.md" >> "$GITHUB_STEP_SUMMARY"
+          echo "Built-in smoke task, not independent Terminal-Bench or proof of ChatGPT-session equivalence." >> "$GITHUB_STEP_SUMMARY"
+          cat "$out/report.md"
+      - name: Clean temporary credentials
+        if: always()
+        shell: bash
+        run: rm -rf "$RUNNER_TEMP/reasonix-gpt62-home"
