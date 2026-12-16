@@ -1,0 +1,83 @@
+{
+    "reportFormat": "CTRF",
+    "specVersion": "0.0.0",
+    "timestamp": "2026-12-16T06:49:49.009629+00:00",
+    "generatedBy": "pytest",
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "9.1.1"
+        },
+        "summary": {
+            "tests": 6,
+            "passed": 6,
+            "failed": 0,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1797403766423,
+            "stop": 1797403789009
+        },
+        "environment": {
+            "buildName": "Pytest JSON CTRF Report",
+            "buildNumber": "000",
+            "buildUrl": "https://ctrf.io"
+        },
+        "tests": [
+            {
+                "name": "test_outputs.py::test_cracker_exists",
+                "status": "passed",
+                "duration": 1,
+                "start": 1797403766443,
+                "stop": 1797403766444,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_argument_handling",
+                "status": "passed",
+                "duration": 111,
+                "start": 1797403766444,
+                "stop": 1797403766555,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_nonexistent_file_handling",
+                "status": "passed",
+                "duration": 106,
+                "start": 1797403766555,
+                "stop": 1797403766661,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_decryption_accuracy",
+                "status": "passed",
+                "duration": 19941,
+                "start": 1797403766661,
+                "stop": 1797403786602,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_non_alpha_preserved",
+                "status": "passed",
+                "duration": 110,
+                "start": 1797403786602,
+                "stop": 1797403786712,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_output_same_length_as_input",
+                "status": "passed",
+                "duration": 2284,
+                "start": 1797403786712,
+                "stop": 1797403788996,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            }
+        ]
+    }
+}

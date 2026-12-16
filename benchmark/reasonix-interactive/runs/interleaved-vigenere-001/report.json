@@ -1,0 +1,43 @@
+{
+  "task": "interleaved-vigenere",
+  "version": "2.2.1",
+  "source_commit": "41138eed7f69c4325e7c8f2805afece1f6123f9b",
+  "candidate_freeze_commit": "88d5379f8c1df78438ad13da717535c241bbcc3e",
+  "first_candidate": true,
+  "official_harbor_run": false,
+  "model": "recorded GPT-6.2 High current-session bridge, no independent API receipt",
+  "binary_sha256": "49eb4fbf05bdd2857ee6862619562c35d98cf20c7eb956d01ce8fc35488f3916",
+  "requests": 9,
+  "tool_calls": 12,
+  "wall_seconds": 187.84,
+  "bridge_wait_ms": 175200,
+  "request_bytes": 382494,
+  "provider_usage": null,
+  "agent_exit_code": 0,
+  "verifier": {
+    "run": 49724072976,
+    "artifact": 16965042098,
+    "archive_sha256": "a9f6bd643050cbde980fff06e60fcd7ccfab766a7500dbe8366c36c8d342579c",
+    "rootfs_sha256": "d8693559191c5f4019ddcc079d84629acdb54e5bd2f96b439267fd3f14fc7399",
+    "tree": "d71b76f4d7df6947321a3aeccb777a31a53e6739",
+    "original_test_sh_blob": "4e039c43b262f814eb4d4dce28d7ff4afbaccd94",
+    "original_test_outputs_blob": "d4862cc2db8c8f47da23b78d62f33dd9c7b1bb59",
+    "passed": 6,
+    "total": 6,
+    "failed": 0,
+    "reward": 1,
+    "exit_code": 0,
+    "pytest_seconds": 22.59,
+    "ctrf_sha256": "ae6e21da8a3a884fe09a2725b028a624f3bf183d461f7c576179c7d39c54145d",
+    "reward_sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "log_sha256": "f46f626745b8bebce9b7f2d2588e8f5a439f3a363f4924911c8825fbf4efc64f",
+    "candidate_sha256_before_and_after": "12579c01b0ab7d248171727b35cdc5da185d2e981412cb663dab607a54814dfb",
+    "requirements_sha256_before_and_after": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "original_data_hashes_match_before_grade": true
+  },
+  "limitations": [
+    "Previously frozen agent execution, not rerun. Original verifier executed locally in user/mount/network/IPC/UTS namespaces and chroot, not official Harbor Docker.",
+    "Exact frozen code restored and hashes checked before/after grading. Hidden decryption accuracy criterion passed; per-sample numerical accuracy not reported by verifier.",
+    "No direct external model API receipt. Repository snapshot not verified against latest leaderboard."
+  ]
+}

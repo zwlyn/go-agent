@@ -109,22 +109,24 @@
     },
     {
       "name": "interleaved-vigenere",
-      "status": "candidate_frozen",
+      "status": "passed",
       "version": "2.2.1",
       "attempts": 1,
       "claim": "interactive-20261216-vigenere-001",
       "public_artifact": 16964372245,
       "runner_blob": "f3365dfa64fbcde1fed2f4dd31d83db348fea32c",
-      "note": "Actual first local CLI completed; exact frozen candidate in this commit. Original verifier not yet accessed.",
+      "note": "Original independent verifier executed locally on exact frozen candidate; no Agent rerun.",
       "public_accuracy": 1,
       "dev_cases_passed": 5,
       "requests": 9,
       "tools": 12,
       "wall_seconds": 187.84,
-      "reward": null,
+      "reward": 1,
       "candidate_commit": "88d5379f8c1df78438ad13da717535c241bbcc3e",
       "verifier_run": 49724072976,
-      "report": "benchmark/reasonix-interactive/runs/interleaved-vigenere-001/run.json"
+      "report": "benchmark/reasonix-interactive/runs/interleaved-vigenere-001/report.json",
+      "original_checks": "6/6",
+      "verifier_seconds": 22.59
     },
     {
       "name": "intrastat-meldung",
@@ -335,17 +337,16 @@
   ],
   "summary": {
     "total": 66,
-    "passed": 2,
+    "passed": 3,
     "failed": 0,
     "not_run": 63,
-    "candidate_frozen": 1,
-    "graded": 2,
-    "coverage_percent": 3.0303030303030303
+    "candidate_frozen": 0,
+    "graded": 3,
+    "coverage_percent": 4.545454545454546
   },
   "continuation": {
     "policy": "one actual Agent execution per task; no replacement after first candidate; separately record infrastructure-only preflight and blocked tasks; never count preparation as a graded attempt",
     "next_queue": [
-      "interleaved-vigenere",
       "risk-scorer-replay",
       "react-lead-form"
     ],

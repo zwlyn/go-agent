@@ -1,0 +1,18 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.15, pytest-9.1.1, pluggy-1.6.0
+rootdir: /tests
+configfile: pyproject.toml
+plugins: json-ctrf-0.5.2, anyio-4.15.1
+collected 6 items
+
+test_outputs.py ......                                                   [100%]
+
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED test_outputs.py::test_cracker_exists
+PASSED test_outputs.py::test_argument_handling
+PASSED test_outputs.py::test_nonexistent_file_handling
+PASSED test_outputs.py::test_decryption_accuracy
+PASSED test_outputs.py::test_non_alpha_preserved
+PASSED test_outputs.py::test_output_same_length_as_input
+============================== 6 passed in 22.59s ==============================
