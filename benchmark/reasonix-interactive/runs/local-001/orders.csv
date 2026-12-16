@@ -1,0 +1,17 @@
+order_id,region,status,amount_cents
+O001,East,paid,188
+O002,West,void,236
+O003,West,void,260
+O004,East,paid,1446
+O005,East,paid,1022
+O006,East,void,1479
+O007,North,void,432
+O008,North,paid,689
+O009,North,void,932
+O010,West,paid,1347
+O011,East,void,594
+O012,East,paid,1277
+O013,North,paid,1448
+O014,West,void,804
+O015,East,void,1271
+O016,West,paid,571
