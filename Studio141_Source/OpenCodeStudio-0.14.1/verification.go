@@ -66,8 +66,12 @@ func retainEvidenceAnchor(evidence []ToolEvidence, limit int, required string) [
 }
 
 func reviewEvidence(ctx context.Context, m Model, key, task string, todos []Todo, evidence []ToolEvidence, criteria ...coverageCriterion) (reviewVerdict, error) {
+	return reviewEvidenceWithAssumptions(ctx, m, key, task, todos, evidence, false, criteria...)
+}
+
+func reviewEvidenceWithAssumptions(ctx context.Context, m Model, key, task string, todos []Todo, evidence []ToolEvidence, assumptions bool, criteria ...coverageCriterion) (reviewVerdict, error) {
 	required := verificationCommand(evidence)
-	if len(criteria) > 0 {
+	if len(criteria) > 0 || assumptions {
 		required = coverageAnchor(evidence)
 	}
 	if required == "" {
@@ -90,6 +94,9 @@ func reviewEvidence(ctx context.Context, m Model, key, task string, todos []Todo
 	if proseRepairReview(task) {
 		system += proseRepairReviewer
 	}
+	if assumptions {
+		system += assumptionReviewerPrompt
+	}
 	reviewModel := m
 	reviewModel.Stream = false
 	maxReviewOutput := 2048
@@ -100,7 +107,13 @@ func reviewEvidence(ctx context.Context, m Model, key, task string, todos []Todo
 		reviewModel.MaxOutput = maxReviewOutput
 	}
 	// Keep recent observations, prioritizing the actual command after last write.
-	if len(criteria) > 0 {
+	if assumptions {
+		limit := 14
+		if len(criteria) > 0 {
+			limit = 18
+		}
+		evidence = retainAssumptionEvidence(evidence, limit, required)
+	} else if len(criteria) > 0 {
 		evidence = retainEvidenceAnchor(evidence, 18, required)
 	} else {
 		evidence = retainReviewEvidence(evidence, 12)

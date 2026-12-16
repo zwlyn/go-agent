@@ -1,0 +1,36 @@
+name: Studio 0.14.2 development regression
+on:
+  push:
+    branches: [dev/0142-assumption-coverage]
+    paths: [.github/workflows/studio142-regression.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: Studio141_Source/OpenCodeStudio-0.14.1
+    env:
+      GOPROXY: 'off'
+      GOSUMDB: 'off'
+      GOTOOLCHAIN: local
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.23.2'
+          cache: false
+      - name: Verify exact tested product subtree
+        run: |
+          test "$(git rev-parse HEAD:Studio141_Source/OpenCodeStudio-0.14.1)" = "104ab3d6db8ea1b5c3acd700d2c044fe9c0395be" 
+      - name: Go regression and vet
+        run: |
+          go test -count=1 ./...
+          go vet ./...
+      - name: Windows GUI cross-build
+        run: GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -ldflags='-s -w -H windowsgui' -o "$RUNNER_TEMP/OpenCode-Studio-Go-0.14.2-dev.exe" .

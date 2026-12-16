@@ -165,6 +165,8 @@ func (c *Core) run(ctx context.Context, id string, m Model, key string, resumed 
 		}
 	}
 	reviews := 0
+	var lastAssumptionRejection [32]byte
+	assumptionRejected := false
 	var readGuard runcontrol.ReadLoopGuard
 	var preflightGuard runcontrol.PreflightGuard
 	loopHint := ""
@@ -229,6 +231,7 @@ func (c *Core) run(ctx context.Context, id string, m Model, key string, resumed 
 					}
 					evidence = nil
 					reviews = 0
+					assumptionRejected = false
 					break
 				}
 			}
@@ -239,6 +242,7 @@ func (c *Core) run(ctx context.Context, id string, m Model, key string, resumed 
 			plan = s.Task.Plan.Clone()
 		}
 		cp := s.Checkpoint
+		changedSources := assumptionChangedSources(s.Task)
 		refs := sessionTableRefs(s, false)
 		netEnabled := networkEnabled(c.preferences)
 		adaptive, cacheFriendly := adaptiveEnabled(c.preferences), cacheFriendlyEnabled(c.preferences)
@@ -273,7 +277,10 @@ func (c *Core) run(ctx context.Context, id string, m Model, key string, resumed 
 		}
 		coverageActive := len(criteria) > 0 && mode != modePlan && mode != modeRead
 		repairReviewActive := policy.Mode == "goal" && mode != modePlan && mode != modeRead && proseRepairReview(reviewTask)
-		reviewActive := policy.Mode == "verify" || coverageActive || repairReviewActive
+		// Preserve explicit contracts and the existing coverage/prose reviewer routes.
+		assumptionEligible := policy.Mode == "goal" && mode != modePlan && mode != modeRead && contract == nil && !coverageActive && !repairReviewActive && assumptionRepairIntent(reviewTask)
+		assumptionReviewActive := assumptionEligible && (assumptionScopedRisk(reviewTask) || changedSources >= 2)
+		reviewActive := policy.Mode == "verify" || coverageActive || repairReviewActive || assumptionReviewActive
 		runtimePrompt := ""
 		if isGoalMode(policy.Mode) {
 			runtimePrompt = "\n" + goalPrompt
@@ -285,6 +292,9 @@ func (c *Core) run(ctx context.Context, id string, m Model, key string, resumed 
 			}
 			if repairReviewActive {
 				runtimePrompt += proseRepairPrompt
+			}
+			if assumptionReviewActive {
+				runtimePrompt += assumptionBuilderPrompt
 			}
 		}
 		if completionRejected && refreshRejection {
@@ -610,9 +620,11 @@ func (c *Core) run(ctx context.Context, id string, m Model, key string, resumed 
 						jobEvidence[ev.JobID] = ev.JobStatus != "running" && ev.JobStatus != "cancelling"
 					}
 				}
-				if !selectionOnly && reviewActive {
+				if !selectionOnly && (reviewActive || assumptionEligible) {
 					evidence = append(evidence, ev)
-					if coverageActive {
+					if assumptionEligible {
+						evidence = retainAssumptionEvidence(evidence, 40, coverageAnchor(evidence))
+					} else if coverageActive {
 						evidence = retainEvidenceAnchor(evidence, 40, coverageAnchor(evidence))
 					} else {
 						evidence = retainReviewEvidence(evidence, 40)
@@ -760,6 +772,10 @@ func (c *Core) run(ctx context.Context, id string, m Model, key string, resumed 
 					}
 					continue
 				}
+				if assumptionReviewActive && assumptionRejected && lastAssumptionRejection == assumptionEvidenceDigest(evidence) {
+					runErr = errors.New("独立验收未通过，未获得新的执行证据；已停止重复审查")
+					return
+				}
 				if reviews >= 3 {
 					runErr = errors.New("独立验收未通过，已达 3 次验收预算")
 					return
@@ -772,7 +788,7 @@ func (c *Core) run(ctx context.Context, id string, m Model, key string, resumed 
 				if coverageActive {
 					reviewCriteria = criteria
 				}
-				verdict, err := reviewEvidence(ctx, m, key, reviewTask, currentTodos, evidence, reviewCriteria...)
+				verdict, err := reviewEvidenceWithAssumptions(ctx, m, key, reviewTask, currentTodos, evidence, assumptionReviewActive, reviewCriteria...)
 				if err != nil {
 					if key != "" {
 						err = errors.New(strings.ReplaceAll(err.Error(), key, "[redacted]"))
@@ -796,6 +812,10 @@ func (c *Core) run(ctx context.Context, id string, m Model, key string, resumed 
 				}
 				if steering {
 					continue
+				}
+				if assumptionReviewActive && verdict.Verdict != "PASS" {
+					lastAssumptionRejection = assumptionEvidenceDigest(evidence)
+					assumptionRejected = true
 				}
 				if verdict.Verdict == "PASS" {
 					if sealCompletion() {
