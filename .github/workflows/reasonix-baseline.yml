@@ -1,0 +1,114 @@
+name: Reasonix frozen baseline R01-R02
+on:
+  push:
+    branches: [experiment/mature-go-agent]
+    paths: [.github/workflows/reasonix-baseline.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  baseline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      BASELINE_SHA: 41138eed7f69c4325e7c8f2805afece1f6123f9b
+      SOURCE_DIR: DeepSeek-Reasonix-studio/DeepSeek-Reasonix-studio
+      REASONIX_RELEASE_CACHE_GUARD: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 41138eed7f69c4325e7c8f2805afece1f6123f9b
+          persist-credentials: false
+      - name: Reconstruct exact source tree as standalone repository
+        id: prepare
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$BASELINE_SHA"
+          tree=$(git rev-parse "$BASELINE_SHA:$SOURCE_DIR")
+          synthetic=$(printf 'Frozen Reasonix source tree %s\n' "$BASELINE_SHA" | git -c user.name=Baseline -c user.email=baseline@example.invalid commit-tree "$tree")
+          root="$RUNNER_TEMP/reasonix-baseline"
+          git clone --shared --no-checkout "$GITHUB_WORKSPACE" "$root"
+          git -C "$root" checkout --detach "$synthetic"
+          test "$(git -C "$root" rev-parse 'HEAD^{tree}')" = "$tree"
+          test -z "$(git -C "$root" status --porcelain)"
+          echo "SOURCE_ROOT=$root" >> "$GITHUB_ENV"
+          printf 'Source commit: %s\nSource tree: %s\nStandalone commit: %s\n' "$BASELINE_SHA" "$tree" "$synthetic"
+      - name: Setup pinned Go toolchain
+        id: setup_go
+        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e
+        with:
+          go-version: '1.26.11'
+          cache: false
+      - name: Environment and sandbox prerequisites
+        id: envcheck
+        if: ${{ !cancelled() && steps.setup_go.outcome == 'success' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$SOURCE_ROOT"
+          go version
+          go env GOOS GOARCH GOTOOLCHAIN
+          git --version
+          python3 --version
+          sudo apt-get update
+          sudo apt-get install -y bubblewrap
+          bwrap --ro-bind / / --dev /dev --proc /proc -- true || echo '::warning::Runner denies bubblewrap; fail-closed backend behavior may differ from upstream CI.'
+      - name: Build root module and CLI
+        if: ${{ !cancelled() && steps.setup_go.outcome == 'success' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$SOURCE_ROOT"
+          go build ./...
+          make build
+          CGO_ENABLED=0 go build -o "$RUNNER_TEMP/reasonix-studio-host" ./cmd/reasonix-studio-host
+      - name: Go vet and architecture gate
+        if: ${{ !cancelled() && steps.setup_go.outcome == 'success' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$SOURCE_ROOT"
+          go vet ./...
+          go run ./tools/repolint
+      - name: Root Go tests
+        if: ${{ !cancelled() && steps.setup_go.outcome == 'success' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$SOURCE_ROOT"
+          go test -count=1 -timeout=20m ./...
+      - name: Nested desktop module Go tests
+        if: ${{ !cancelled() && steps.setup_go.outcome == 'success' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$SOURCE_ROOT/desktop"
+          go test -count=1 -timeout=15m ./...
+      - name: Nested SDK Go tests
+        if: ${{ !cancelled() && steps.setup_go.outcome == 'success' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$SOURCE_ROOT/sdk/go"
+          go test -count=1 -timeout=10m ./...
+      - name: Python trajectory tests
+        if: ${{ !cancelled() && steps.setup_go.outcome == 'success' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$SOURCE_ROOT"
+          python3 -m unittest discover -s tools/trajectory -t tools/trajectory
+      - name: Windows AMD64 cross-build
+        if: ${{ !cancelled() && steps.setup_go.outcome == 'success' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$SOURCE_ROOT"
+          CGO_ENABLED=0 GOOS=windows GOARCH=amd64 go build -o "$RUNNER_TEMP/reasonix.exe" ./cmd/reasonix
+          CGO_ENABLED=0 GOOS=windows GOARCH=amd64 go build -o "$RUNNER_TEMP/reasonix-studio-host.exe" ./cmd/reasonix-studio-host
+      - name: Verify source remains unchanged
+        if: ${{ !cancelled() && steps.prepare.outcome == 'success' }}
+        shell: bash
+        run: |
+          git -C "$SOURCE_ROOT" diff --exit-code HEAD
