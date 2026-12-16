@@ -1,0 +1,61 @@
+{
+  "results": {
+    "tool": {
+      "name": "rewardkit"
+    },
+    "summary": {
+      "tests": 7,
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0,
+      "pending": 0,
+      "other": 0,
+      "start": 1797392595168,
+      "stop": 1797392595220
+    },
+    "tests": [
+      {
+        "name": "test_rules_json_exists",
+        "status": "passed",
+        "duration": 0,
+        "message": ""
+      },
+      {
+        "name": "test_ordering_txt_exists",
+        "status": "passed",
+        "duration": 0,
+        "message": ""
+      },
+      {
+        "name": "test_rules_json_valid_schema",
+        "status": "passed",
+        "duration": 0,
+        "message": ""
+      },
+      {
+        "name": "test_ordering_references_known_rules",
+        "status": "passed",
+        "duration": 0,
+        "message": ""
+      },
+      {
+        "name": "test_train_exact_match",
+        "status": "passed",
+        "duration": 0,
+        "message": ""
+      },
+      {
+        "name": "test_hidden_exact_match",
+        "status": "passed",
+        "duration": 0,
+        "message": ""
+      },
+      {
+        "name": "test_determinism",
+        "status": "passed",
+        "duration": 0,
+        "message": ""
+      }
+    ]
+  }
+}

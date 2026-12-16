@@ -238,14 +238,18 @@
     },
     {
       "name": "sound-change-cascade",
-      "status": "candidate_frozen",
+      "status": "passed",
       "version": "2.0.8",
       "attempts": 1,
-      "reward": null,
+      "reward": 1,
       "candidate_commit": "553d6b0b460e8442e1f337f070050b28b1d1e136",
       "public_matches": 780,
       "public_total": 780,
-      "verifier_run": 49712114644
+      "verifier_run": 49712114644,
+      "original_checks": "7/7",
+      "hidden_matches": 168,
+      "hidden_total": 168,
+      "report": "benchmark/reasonix-interactive/runs/sound-change-001/report.json"
     },
     {
       "name": "takens-embedding-lean",
@@ -313,5 +317,13 @@
       "task": "sound-change-cascade",
       "reason": "lightweight Python, selected next; first candidate frozen"
     }
-  ]
+  ],
+  "summary": {
+    "total": 66,
+    "passed": 2,
+    "failed": 0,
+    "not_run": 64,
+    "graded": 2,
+    "coverage_percent": 3.0303030303030303
+  }
 }
