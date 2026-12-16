@@ -214,7 +214,15 @@
     },
     {
       "name": "react-lead-form",
-      "status": "not_run"
+      "status": "not_run",
+      "public_artifact": 16964581722,
+      "preflight": {
+        "status": "archive_verified",
+        "zip_sha256": "b83cbe4784b3bd94bbee395a31a5be624b4cbe81d03c1b4f09244aa6db506f38",
+        "rootfs_sha256": "7fc363a98b35bccd6bb50c1b22f5e2e2ace075d1a31492175525637b8598a2e3",
+        "source_commit": "41138eed7f69c4325e7c8f2805afece1f6123f9b",
+        "actual_model_requests": 0
+      }
     },
     {
       "name": "retro-console-soc",
@@ -241,6 +249,12 @@
         "hidden_verifier_absent": true,
         "actual_model_requests": 0,
         "note": "Local original rootfs mounted read-only; only parityctl/output and private home bind-mounted writable. Public task archive contains legacy source build context; do not expose archive or inspect that source during task. Preflight did not run model or evaluate candidate."
+      },
+      "execution_blocker": {
+        "kind": "model_effort_unverified",
+        "date": "2026-12-16",
+        "actual_model_requests": 0,
+        "note": "Scheduled session cannot independently confirm High reasoning effort; do not consume first attempt. Frozen binary, risk archive and internal checksums, inner bwrap digest and mapped namespace creation reverified locally."
       }
     },
     {
