@@ -1,0 +1,30 @@
+name: Export cargo verifier only
+on:
+  workflow_dispatch:
+  push:
+    branches: [benchmark/0141-cargo-flight-first]
+    paths: [.github/workflows/export-cargo-verifier.yml]
+permissions:
+  contents: read
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: f1387f06d5e43a9fe1ea9aa643e5375b26122976
+          persist-credentials: false
+      - name: Export verifier files without execution
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p bundle
+          git archive --format=tar f1387f06d5e43a9fe1ea9aa643e5375b26122976 terminal-bench-4.1.0/terminal-bench-4.1.0/tasks/cargo-flight-dispatch/tests terminal-bench-4.1.0/terminal-bench-4.1.0/tasks/cargo-flight-dispatch/task.toml | gzip -n > bundle/verifier.tar.gz
+          cd bundle
+          sha256sum verifier.tar.gz > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: studio141-cargo-verifier
+          path: bundle/
+          retention-days: 7

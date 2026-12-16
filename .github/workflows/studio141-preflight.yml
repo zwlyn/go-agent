@@ -1,0 +1,38 @@
+name: Studio 0.14.1 benchmark preflight
+on:
+  workflow_dispatch:
+  push:
+    branches: [benchmark/0141-cargo-flight-first]
+    paths: [.github/workflows/studio141-preflight.yml]
+permissions:
+  contents: read
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: f1387f06d5e43a9fe1ea9aa643e5375b26122976
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.23.2'
+          cache: false
+      - name: Frozen tree identity and baseline regression
+        working-directory: Studio141_Source/OpenCodeStudio-0.14.1
+        env:
+          GOPROXY: 'off'
+          GOSUMDB: 'off'
+          GOTOOLCHAIN: local
+        run: |
+          test "$(git rev-parse HEAD)" = f1387f06d5e43a9fe1ea9aa643e5375b26122976
+          go version
+          go test -count=1 ./...
+          go vet ./...
+      - name: Check public task environment only
+        working-directory: terminal-bench-4.1.0/terminal-bench-4.1.0/tasks/cargo-flight-dispatch/environment
+        run: |
+          docker build -t studio141-cargo-public .
+          docker run --rm --network none studio141-cargo-public python --version
+          docker run --rm --network none studio141-cargo-public python -c 'import navigation, aircraft, dispatch; print("public imports OK")'

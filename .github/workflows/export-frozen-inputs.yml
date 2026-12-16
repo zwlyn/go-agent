@@ -1,0 +1,30 @@
+name: Export frozen inputs only
+on:
+  workflow_dispatch:
+  push:
+    branches: [benchmark/0141-cargo-flight-first]
+    paths: [.github/workflows/export-frozen-inputs.yml]
+permissions:
+  contents: read
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: f1387f06d5e43a9fe1ea9aa643e5375b26122976
+          persist-credentials: false
+      - name: Export exact source and public fixture
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p bundle
+          git archive --format=tar f1387f06d5e43a9fe1ea9aa643e5375b26122976 Studio141_Source/OpenCodeStudio-0.14.1 terminal-bench-4.1.0/terminal-bench-4.1.0/tasks/cargo-flight-dispatch/environment terminal-bench-4.1.0/terminal-bench-4.1.0/tasks/cargo-flight-dispatch/instruction.md | gzip -n > bundle/frozen-inputs.tar.gz
+          cd bundle
+          sha256sum frozen-inputs.tar.gz > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: studio141-frozen-inputs
+          path: bundle/
+          retention-days: 7
