@@ -325,5 +325,30 @@
     "not_run": 64,
     "graded": 2,
     "coverage_percent": 3.0303030303030303
+  },
+  "continuation": {
+    "policy": "one actual Agent execution per task; no replacement after first candidate; separately record infrastructure-only preflight and blocked tasks; never count preparation as a graded attempt",
+    "next_queue": [
+      "interleaved-vigenere",
+      "risk-scorer-replay",
+      "react-lead-form"
+    ],
+    "public_environment_export": {
+      "commit": "981e251998930e55f2c74aa5bd7551e77a551db0",
+      "run_id": 49722700474,
+      "workflow": ".github/workflows/export-tb41-next-public.yml",
+      "status": "in_progress_at_checkpoint",
+      "includes_verifier": false
+    },
+    "last_local_preflight": {
+      "binary_artifact": 16956396773,
+      "bwrap_artifact": 16958201729,
+      "archive_sha256_verified": true,
+      "inner_network_namespace_probe": true,
+      "reasonix_version": "reasonix dev",
+      "bwrap_version": "0.9.0",
+      "model_attempts_started": 0
+    },
+    "note": "Prioritize prepared CPU tasks; specialized dependencies are deferred, not removed from denominator."
   }
 }
