@@ -1,0 +1,317 @@
+{
+  "schema": 1,
+  "policy": "one first candidate per task; original verifier only after frozen commit; no replacement of failed or partial candidate; infrastructure errors before any model response recorded separately",
+  "source_commit": "41138eed7f69c4325e7c8f2805afece1f6123f9b",
+  "model": "current session GPT-6.2 High interactive equivalence; no independent API receipt",
+  "harness_binary_sha256": "49eb4fbf05bdd2857ee6862619562c35d98cf20c7eb956d01ce8fc35488f3916",
+  "official_harbor_run": false,
+  "scope": "66-task repository snapshot, not verified identical to current Harbor leaderboard",
+  "tasks": [
+    {
+      "name": "atrx-vep-crispr",
+      "status": "not_run"
+    },
+    {
+      "name": "batched-eval-parity",
+      "status": "not_run"
+    },
+    {
+      "name": "biped-contact-dynamics",
+      "status": "not_run"
+    },
+    {
+      "name": "bun-sourcemap-leak",
+      "status": "not_run"
+    },
+    {
+      "name": "cad-model",
+      "status": "not_run"
+    },
+    {
+      "name": "cargo-flight-dispatch",
+      "status": "not_run"
+    },
+    {
+      "name": "coq-block-bound",
+      "status": "not_run"
+    },
+    {
+      "name": "ctr-optimization",
+      "status": "not_run"
+    },
+    {
+      "name": "cumulative-layout-shift",
+      "status": "not_run"
+    },
+    {
+      "name": "data-anonymization",
+      "status": "not_run"
+    },
+    {
+      "name": "distributed-dedup",
+      "status": "not_run"
+    },
+    {
+      "name": "embedding-drift-monitor",
+      "status": "not_run"
+    },
+    {
+      "name": "fin-saccr-rwa",
+      "status": "not_run"
+    },
+    {
+      "name": "foodstuff-beta-activity",
+      "status": "not_run"
+    },
+    {
+      "name": "formal-crypto",
+      "status": "not_run"
+    },
+    {
+      "name": "fp8-rmsnorm-gemm",
+      "status": "not_run"
+    },
+    {
+      "name": "freecad-impeller",
+      "status": "not_run"
+    },
+    {
+      "name": "freecad-platform-drawing",
+      "status": "not_run"
+    },
+    {
+      "name": "freecad-spring-clip",
+      "status": "not_run"
+    },
+    {
+      "name": "freight-dispatch-shift",
+      "status": "not_run"
+    },
+    {
+      "name": "glycan-ms2-elucidation",
+      "status": "not_run"
+    },
+    {
+      "name": "gsea-proteomics",
+      "status": "not_run"
+    },
+    {
+      "name": "heat-pump-warranty",
+      "status": "not_run"
+    },
+    {
+      "name": "hof-topology-interpenetration",
+      "status": "not_run"
+    },
+    {
+      "name": "html-js-filter",
+      "status": "not_run"
+    },
+    {
+      "name": "interleaved-vigenere",
+      "status": "not_run"
+    },
+    {
+      "name": "intrastat-meldung",
+      "status": "not_run"
+    },
+    {
+      "name": "jax-speedrun-gpu",
+      "status": "not_run"
+    },
+    {
+      "name": "ks-solver-cpp",
+      "status": "not_run"
+    },
+    {
+      "name": "kv-live-surgery",
+      "status": "not_run"
+    },
+    {
+      "name": "lake-temp-glm",
+      "status": "not_run"
+    },
+    {
+      "name": "layout-config-recreation",
+      "status": "not_run"
+    },
+    {
+      "name": "layout-config-recreation2",
+      "status": "not_run"
+    },
+    {
+      "name": "legacy-utility-triage",
+      "status": "not_run"
+    },
+    {
+      "name": "live-database-cutover",
+      "status": "not_run"
+    },
+    {
+      "name": "math-eval-grader",
+      "status": "not_run"
+    },
+    {
+      "name": "medical-claims-processing",
+      "status": "not_run"
+    },
+    {
+      "name": "mp-checkpoint-consolidation",
+      "status": "not_run"
+    },
+    {
+      "name": "music-harmony",
+      "status": "not_run"
+    },
+    {
+      "name": "mvcc-lsm-compaction",
+      "status": "not_run"
+    },
+    {
+      "name": "nextjs-performance",
+      "status": "not_run"
+    },
+    {
+      "name": "ontology-kg-querying",
+      "status": "not_run"
+    },
+    {
+      "name": "payments-pipeline-fix",
+      "status": "not_run"
+    },
+    {
+      "name": "photonic-waveguide-routing",
+      "status": "not_run"
+    },
+    {
+      "name": "pretrain-shard-corruption",
+      "status": "not_run"
+    },
+    {
+      "name": "production-planning",
+      "status": "not_run"
+    },
+    {
+      "name": "protein-autointerp-disulfide",
+      "status": "not_run"
+    },
+    {
+      "name": "react-lead-form",
+      "status": "not_run"
+    },
+    {
+      "name": "retro-console-soc",
+      "status": "not_run"
+    },
+    {
+      "name": "risk-scorer-replay",
+      "status": "not_run"
+    },
+    {
+      "name": "roy-polymorph-cn",
+      "status": "not_run"
+    },
+    {
+      "name": "rs-archive-clone",
+      "status": "not_run"
+    },
+    {
+      "name": "satb-audio-transcription",
+      "status": "not_run"
+    },
+    {
+      "name": "session-window-debug",
+      "status": "passed",
+      "version": "2.3.0",
+      "attempts": 1,
+      "reward": 1,
+      "report": "benchmark/reasonix-interactive/runs/session-window-001/report.json",
+      "note": "previous project had a historical same-name attempt; not a completely unseen project holdout"
+    },
+    {
+      "name": "sglang-qwen-burst",
+      "status": "not_run"
+    },
+    {
+      "name": "shadow-relay",
+      "status": "not_run"
+    },
+    {
+      "name": "sound-change-cascade",
+      "status": "candidate_frozen",
+      "version": "2.0.8",
+      "attempts": 1,
+      "reward": null,
+      "candidate_commit": "553d6b0b460e8442e1f337f070050b28b1d1e136",
+      "public_matches": 780,
+      "public_total": 780,
+      "verifier_run": 49712114644
+    },
+    {
+      "name": "takens-embedding-lean",
+      "status": "not_run"
+    },
+    {
+      "name": "telecom-entity-resolution",
+      "status": "not_run"
+    },
+    {
+      "name": "uefi-bootkit",
+      "status": "not_run"
+    },
+    {
+      "name": "vba-userform-port",
+      "status": "not_run"
+    },
+    {
+      "name": "vf2-speedup-networkx",
+      "status": "not_run"
+    },
+    {
+      "name": "vllm-deepseek-streaming",
+      "status": "not_run"
+    },
+    {
+      "name": "vpp-loss-divergence",
+      "status": "not_run"
+    },
+    {
+      "name": "wal-recovery-ordering",
+      "status": "not_run"
+    },
+    {
+      "name": "wdm-design",
+      "status": "not_run"
+    }
+  ],
+  "environment_triage": [
+    {
+      "task": "math-eval-grader",
+      "reason": "CUDA/model-heavy environment; deferred pending resource verification"
+    },
+    {
+      "task": "legacy-utility-triage",
+      "reason": "multi-service VNC workstation environment; deferred pending infrastructure"
+    },
+    {
+      "task": "data-anonymization",
+      "reason": "large generated dataset; deferred pending resources"
+    },
+    {
+      "task": "distributed-dedup",
+      "reason": "JDK/sbt warmup; deferred"
+    },
+    {
+      "task": "batched-eval-parity",
+      "reason": "model/dependency footprint unverified"
+    },
+    {
+      "task": "risk-scorer-replay",
+      "reason": "nonroot ownership and opaque executable environment need dedicated adapter"
+    },
+    {
+      "task": "sound-change-cascade",
+      "reason": "lightweight Python, selected next; first candidate frozen"
+    }
+  ]
+}
