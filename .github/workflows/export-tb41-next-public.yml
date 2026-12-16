@@ -1,0 +1,44 @@
+name: Export next frozen TB41 public task images
+on:
+  push:
+    branches: [benchmark/reasonix-tb41-single-pass]
+    paths: [.github/workflows/export-tb41-next-public.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  export-public:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        task: [interleaved-vigenere, risk-scorer-replay, react-lead-form]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 41138eed7f69c4325e7c8f2805afece1f6123f9b
+          persist-credentials: false
+      - name: Export only public source and original agent image
+        env:
+          TASK: ${{ matrix.task }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          p="terminal-bench-4.1.0/terminal-bench-4.1.0/tasks/$TASK"
+          out="$RUNNER_TEMP/tb41-public"
+          mkdir -p "$out"
+          git archive HEAD "$p/environment" "$p/instruction.md" "$p/task.toml" > "$out/public-inputs.tar"
+          git rev-parse HEAD > "$out/SOURCE_COMMIT"
+          docker build --platform linux/amd64 -t tb41-public:local "$p/environment"
+          id=$(docker create tb41-public:local)
+          docker export "$id" | gzip -1 > "$out/rootfs.tar.gz"
+          docker image inspect tb41-public:local > "$out/image-inspect.json"
+          docker rm "$id"
+          (cd "$out"; sha256sum public-inputs.tar SOURCE_COMMIT rootfs.tar.gz image-inspect.json > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tb41-public-${{ matrix.task }}
+          path: ${{ runner.temp }}/tb41-public
+          if-no-files-found: error
+          retention-days: 30
