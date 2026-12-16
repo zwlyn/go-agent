@@ -1,0 +1,25 @@
+name: Export Bookworm-compatible sandbox
+on:
+  push:
+    branches: [benchmark/reasonix-tb41-single-pass]
+    paths: [.github/workflows/export-tb41-bookworm-sandbox.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Export distro-signed bubblewrap package and inspect dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/bookworm-bwrap"
+          docker run --rm --platform linux/amd64 -v "$RUNNER_TEMP/bookworm-bwrap:/out" python:3.13-slim-bookworm@sha256:2325bb286ec344af3e5898cc224b5844e2707ac6e26b1632516fd3edc84a5e26 /bin/bash -ec 'apt-get update -qq; cd /out; apt-get download bubblewrap; dpkg-deb -x bubblewrap_*.deb extracted; dpkg-deb -I bubblewrap_*.deb > package-info.txt; cp extracted/usr/bin/bwrap bwrap; rm -rf extracted; ldd bwrap > dependencies.txt; ./bwrap --version > VERSION; sha256sum bwrap bubblewrap_*.deb > SHA256SUMS'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tb41-bookworm-bwrap-amd64
+          path: ${{ runner.temp }}/bookworm-bwrap
+          if-no-files-found: error
+          retention-days: 30
