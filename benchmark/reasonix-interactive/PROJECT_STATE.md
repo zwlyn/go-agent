@@ -1,0 +1,31 @@
+# Reasonix Interactive Responses Bridge — R03 checkpoint, 2026-12-16
+
+## Purpose and provenance
+
+- Branch: `dev/reasonix-interactive-bridge`, based on `experiment/mature-go-agent` at `3783b9a5c899856a625b26090c7933446a069f8a`.
+- Frozen Reasonix source commit `41138eed7f69c4325e7c8f2805afece1f6123f9b`, subtree `c17d9b38fcae3e463fa8866fe18d535bfb44ffe8`. Product source and prompts unchanged.
+- Prior reference: frozen Studio `checkpoint/0141-cargo-flight-first-frozen`, `Studio141_Source/OpenCodeStudio-0.14.1/benchmark_bridge.go`, Runner V1 from benchmark/checkpoints. User-approved assumption: current ChatGPT session = GPT-6.2 High for internal comparative evaluation, not an independent official API or leaderboard measurement.
+- Actual Agent evaluations must execute in ChatGPT local container. GitHub Actions here is for build, deterministic engineering validation and artifact transfer only; no model score.
+
+## Implemented and verified
+
+- `bridge.py`: loopback-only authenticated Responses HTTP/SSE transport, private fresh mailbox, exact raw request and SHA-256, matching atomic response, advertised tool name checks, high effort/stateless request checks, timeout and round limits, phase-based request serialization, per-round evidence. Does not execute tools, rewrite prompts, synthesize API usage or claim reasoning traces. Model ID is a local experiment label. Same-UID process access is not a security boundary: isolation is a separate prerequisite for blind tasks.
+- `test_bridge.py`: 7/7 local Python 3.13.5 unittest cases passed on 2026-12-16, including terminal-event reader race with delayed receipt write. Initial two-round test exposed a lock release race; fixed, reran, then strengthened test to match Reasonix scanner stopping at terminal event. Final tested Git blobs: bridge.py `575b526184001c0cc0cb22ded1a7d456a5c6a223`, test_bridge.py `2605f1673213638419f827d75dbb3f4d7050ec7b`, verified by GitHub update response against local git hash-object.
+- `runtime_smoke.py` (commit `93c9417bf228bc55e7989a339206ad9d27a99707`): real CLI deterministic integration fixture, expects actual read_file and second request containing tool output with random marker. It does not use the live model. Not yet executed against real binary.
+- Workflow commit `88e990ebc099a51bfdf5d665941d5094f168d866`, [run 49702896896](https://github.com/zwlyn/go-agent/actions/runs/49702896896), job 153104318865. Pending: Go 1.26.11 frozen CLI build, artifact export, deterministic transport smoke. CI artifact names: reasonix-frozen-linux-amd64 and reasonix-transport-smoke. Record actual outcomes before merge; do not equate green build or smoke with model performance.
+
+## Resume checklist
+
+1. Read latest CI job results and logs. Repair real CLI protocol/config integration if needed, keeping original product source immutable. Run local bridge tests after any change.
+2. Recover frozen Linux CLI artifact through GitHub connector; verify SHA256SUMS and provenance; determine whether its bytes can be made available to local container. Local Go 1.23.2 cannot build the pinned Go 1.26.11 project; network/DNS restrictions and no local bubblewrap are known constraints. Do not bypass these by claiming remote score or inventing a binary. Prior Studio export method was Actions git archive + connector artifact transfer; concrete byte transfer must be verified.
+3. Add persistent interactive launcher and isolation / task manifest and frozen candidate logic, based on the existing Runner V1 approach. Keep mailbox and grader outside the Agent's reachable paths. Explicitly enforce task boundaries and avoid hidden verifier exposure. No scoring if isolation is not established.
+4. Run a small genuine current-session GPT-6.2 High task via frozen CLI: read only actual serialized model requests, submit model decisions atomically, let Reasonix execute tools, freeze candidate before grading. Measure real request count, tool calls, wall time; provider-reported tokens/cost unavailable, report as such. Optional token estimates must be explicitly labeled. Bridge pause time separate from runtime; no transparent restart/replay after process death.
+5. Then independent unseen Terminal-Bench tasks with same evaluation constraints as Studio. No model or benchmark scores exist yet for Reasonix. No API key needed for the interactive bridge; earlier credential-gated live API workflow is historical and not the selected method.
+
+## Commands
+
+Local protocol regression: `cd benchmark/reasonix-interactive && python3 -m unittest -v`.
+
+Deterministic integration: `python3 runtime_smoke.py --binary /path/to/frozen/reasonix --evidence /new/evidence-directory`.
+
+Do not publish connection.json, temporary .env, provider credentials, or private prompts. The bridge is an experimental adapter, not a general production server. Current source code and tests persisted in this branch.
