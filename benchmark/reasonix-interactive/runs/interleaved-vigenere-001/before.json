@@ -1,0 +1,7 @@
+{
+  "data/english_bigrams.json": "ace3e54bd6bb9f3f57c63171b406b74d3fb73600827c2efffe6aba299162a714",
+  "data/english_unigrams.json": "9326d701eb33ef7ca5856fe29d565f7498278268856ecd4d2886d08ad5ad096e",
+  "data/sample_ciphertext.txt": "a6b18a188b88a049c07c23db7f221be2b0f0d63f9ad33e301b5bae1af1354289",
+  "data/sample_plaintext.txt": "f17dce07acd85272f21ab0e804f71438aa6b2e6291548f2931ebe973bd136f05",
+  "data/words.txt": "9f513f1ceadb6a01c5485b7dbdfd5118dc66cd70b59cae2851292112d4066a32"
+}

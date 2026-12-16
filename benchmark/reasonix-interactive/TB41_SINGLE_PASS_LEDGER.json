@@ -109,13 +109,19 @@
     },
     {
       "name": "interleaved-vigenere",
-      "status": "preflight_ready",
+      "status": "candidate_frozen",
       "version": "2.2.1",
-      "attempts": 0,
+      "attempts": 1,
       "claim": "interactive-20261216-vigenere-001",
       "public_artifact": 16964372245,
       "runner_blob": "f3365dfa64fbcde1fed2f4dd31d83db348fea32c",
-      "note": "Public input verified. Actual model request not started; claim prevents concurrent automation."
+      "note": "Actual first local CLI completed; exact frozen candidate in this commit. Original verifier not yet accessed.",
+      "public_accuracy": 1,
+      "dev_cases_passed": 5,
+      "requests": 9,
+      "tools": 12,
+      "wall_seconds": 187.84,
+      "reward": null
     },
     {
       "name": "intrastat-meldung",
@@ -328,7 +334,8 @@
     "total": 66,
     "passed": 2,
     "failed": 0,
-    "not_run": 64,
+    "not_run": 63,
+    "candidate_frozen": 1,
     "graded": 2,
     "coverage_percent": 3.0303030303030303
   },
