@@ -230,7 +230,7 @@
     },
     {
       "name": "risk-scorer-replay",
-      "status": "claimed",
+      "status": "candidate_frozen",
       "version": "2.2.1",
       "public_artifact": 16963853742,
       "preflight": {
@@ -251,9 +251,20 @@
         "note": "Local original rootfs mounted read-only; only parityctl/output and private home bind-mounted writable. Public task archive contains legacy source build context; do not expose archive or inspect that source during task. Preflight did not run model or evaluate candidate."
       },
       "claim": "interactive-20261217-risk-001",
-      "attempts": 0,
+      "attempts": 1,
       "runner_blob": "9f78842ee048cfbc91db928e8dfe3f920a72728f",
-      "note": "Current interactive session user-approved equivalence; recovered verified original image and both bubblewrap versions. Claim before launching. No verifier access. No independent API effort receipt."
+      "note": "Current interactive session user-approved equivalence; recovered verified original image and both bubblewrap versions. Claim before launching. No verifier access. No independent API effort receipt.",
+      "requests": 14,
+      "tools": 21,
+      "wall_seconds": 373.141,
+      "diagnostic_probes_passed": 400,
+      "diagnostic_probes_total": 400,
+      "public_trace_matches": 5,
+      "public_trace_total": 5,
+      "reward": null,
+      "candidate_archive": "benchmark/reasonix-interactive/runs/risk-scorer-001/delta-candidate.zip",
+      "candidate_archive_sha256": "f0562dbe6f48f648357e8183a09fab6e20c0897bf678c6cb283270b3373217a9",
+      "candidate_source_sha256": "190cb919c31dd625f5b69968abaf472f4df5dd31e7ce1d38e3e4dd3a23188639"
     },
     {
       "name": "roy-polymorph-cn",
@@ -371,10 +382,10 @@
     "passed": 3,
     "failed": 0,
     "not_run": 62,
-    "candidate_frozen": 0,
+    "candidate_frozen": 1,
     "graded": 3,
     "coverage_percent": 4.545454545454546,
-    "claimed": 1
+    "claimed": 0
   },
   "continuation": {
     "policy": "one actual Agent execution per task; no replacement after first candidate; separately record infrastructure-only preflight and blocked tasks; never count preparation as a graded attempt",

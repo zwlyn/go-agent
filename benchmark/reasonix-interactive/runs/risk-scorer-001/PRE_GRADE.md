@@ -1,0 +1,3 @@
+# risk-scorer-replay 2.2.1 — first candidate
+
+Actual first Risk CLI completed 14 requests/21 tools/373.141s; bridge wait 348590ms, request bytes 992828, exit 0. Five visible production scores and 400 randomized diagnostic probes exactly matched; repeated output bytes identical; scratch UTC replay/dedup test passed. Original read-only inputs unchanged. Freeze delta archive containing all four changed files, original/final manifests, isolation and exact round receipts; reconstruct unchanged files from verified original public rootfs artifact 16963853742. Archive SHA256 f0562dbe6f48f648357e8183a09fab6e20c0897bf678c6cb283270b3373217a9, Git blob ea0edfe02744add63516767d28a4e4a791730729. No hidden verifier accessed; no official API receipt. Original verifier pending.
