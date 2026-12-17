@@ -264,7 +264,11 @@
       "reward": null,
       "candidate_archive": "benchmark/reasonix-interactive/runs/risk-scorer-001/delta-candidate.zip",
       "candidate_archive_sha256": "f0562dbe6f48f648357e8183a09fab6e20c0897bf678c6cb283270b3373217a9",
-      "candidate_source_sha256": "190cb919c31dd625f5b69968abaf472f4df5dd31e7ce1d38e3e4dd3a23188639"
+      "candidate_source_sha256": "190cb919c31dd625f5b69968abaf472f4df5dd31e7ce1d38e3e4dd3a23188639",
+      "candidate_commit": "c39a5733eaba734edd43088c95c6d16bd50d8b05",
+      "verifier_run": 49947298859,
+      "verifier_status": "image_build_started",
+      "report": "benchmark/reasonix-interactive/runs/risk-scorer-001/PRE_GRADE.md"
     },
     {
       "name": "roy-polymorph-cn",

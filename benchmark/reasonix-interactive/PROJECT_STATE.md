@@ -83,3 +83,6 @@ Restored exact bridge blob 575b526184001c0cc0cb22ded1a7d456a5c6a223, frozen Reas
 ## Risk first candidate frozen 2026-12-17
 
 Actual first Risk CLI completed 14 requests/21 tools/373.141s; bridge wait 348590ms, request bytes 992828, exit 0. Five visible production scores and 400 randomized diagnostic probes exactly matched; repeated output bytes identical; scratch UTC replay/dedup test passed. Original read-only inputs unchanged. Freeze delta archive containing all four changed files, original/final manifests, isolation and exact round receipts; reconstruct unchanged files from verified original public rootfs artifact 16963853742. Archive SHA256 f0562dbe6f48f648357e8183a09fab6e20c0897bf678c6cb283270b3373217a9, Git blob ea0edfe02744add63516767d28a4e4a791730729. No hidden verifier accessed; no official API receipt. Original verifier pending.
+
+
+Risk original verifier image export run 49947298859 started after immutable candidate c39a5733eaba734edd43088c95c6d16bd50d8b05. Await artifact and run original verifier locally; grade only, no new model inference, no candidate rerun. Pending candidate does not count as graded. Existing scheduled model-effort blocker applies only to new model requests, not grading the already frozen candidate.
