@@ -137,3 +137,6 @@ All three first candidates independently graded with original pinned verifier im
 ## Batch 009 continuation (2026-12-17)
 
 User requests next three tasks. Selected previously unattempted Reasonix tasks foodstuff-beta-activity 2.0.8, fin-saccr-rwa 3.0.6, mvcc-lsm-compaction 2.2.1 by public metadata and CPU-only single-image dependency suitability; MVCC historical Studio exposure noted. Public-only export run 49991751973, commit 16a61fd073f6c03374243d3ec3c85acae58f9a04. No verifier accessed, no model requests consumed. Frozen Reasonix binary, original bridge and both bwrap binary hashes reverified locally. Plan to serialize operator replies using Python json.dumps and check schema before mailbox submission; no change to Reasonix or original bridge timeout, no replay of prior failed candidate.
+
+
+Batch 009 public-only images verified against artifact ZIP SHA256, internal SHA256SUMS and source commit. Nested bwrap and network namespace probes passed with Python 3.12.14, 3.11.15, 3.12.3. Runner derived from previous adapter, exact blob df96411dfd4e79421a0c7ccce1addb9ba4e2e67e, syntax checked; original bridge/binary unchanged. Claim foodstuff persisted before launch. No model request or verifier access at this checkpoint.

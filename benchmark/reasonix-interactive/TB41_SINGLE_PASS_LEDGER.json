@@ -86,18 +86,30 @@
       "status": "not_run",
       "version": "3.0.6",
       "preflight": {
-        "status": "public_export_started",
-        "actual_model_requests": 0
-      }
+        "status": "passed_original_image_and_nested_sandbox",
+        "archive_sha256": "d7f39543adde24c9094fb4f55b13bc9efe7ac0055268f079e0f1e73100c96031",
+        "actual_model_requests": 0,
+        "runner_blob": "df96411dfd4e79421a0c7ccce1addb9ba4e2e67e",
+        "bridge_blob": "575b526184001c0cc0cb22ded1a7d456a5c6a223",
+        "python": "3.11.15"
+      },
+      "public_artifact": 17087627324
     },
     {
       "name": "foodstuff-beta-activity",
-      "status": "not_run",
+      "status": "claimed",
       "version": "2.0.8",
       "preflight": {
-        "status": "public_export_started",
-        "actual_model_requests": 0
-      }
+        "status": "passed_original_image_and_nested_sandbox",
+        "archive_sha256": "f812a0087c02d81b3af084aa618fd5516490ba083bf0c9c5fa0f4594f3bbc154",
+        "actual_model_requests": 0,
+        "runner_blob": "df96411dfd4e79421a0c7ccce1addb9ba4e2e67e",
+        "bridge_blob": "575b526184001c0cc0cb22ded1a7d456a5c6a223",
+        "python": "3.12.14"
+      },
+      "public_artifact": 17088090177,
+      "claim": "interactive-20261217-batch-009-foodstuff",
+      "attempts": 0
     },
     {
       "name": "formal-crypto",
@@ -221,10 +233,15 @@
       "status": "not_run",
       "version": "2.2.1",
       "preflight": {
-        "status": "public_export_started",
-        "actual_model_requests": 0
+        "status": "passed_original_image_and_nested_sandbox",
+        "archive_sha256": "73e7fda7cec6d945a63c8ba8851644db6596539549fae438e8b62aad00d84cdb",
+        "actual_model_requests": 0,
+        "runner_blob": "df96411dfd4e79421a0c7ccce1addb9ba4e2e67e",
+        "bridge_blob": "575b526184001c0cc0cb22ded1a7d456a5c6a223",
+        "python": "3.12.3"
       },
-      "note": "Previous Studio same-name exposure, not a project-wide blind holdout."
+      "note": "Previous Studio same-name exposure, not a project-wide blind holdout.",
+      "public_artifact": 17086613761
     },
     {
       "name": "nextjs-performance",
@@ -504,11 +521,12 @@
     "total": 66,
     "passed": 5,
     "failed": 3,
-    "not_run": 58,
+    "not_run": 57,
     "candidate_frozen": 0,
     "graded": 8,
     "coverage_percent": 12.121212121212121,
-    "infrastructure_failures": 1
+    "infrastructure_failures": 1,
+    "claimed": 1
   },
   "continuation": {
     "policy": "one actual Agent execution per task; no replacement after first candidate; separately record infrastructure-only preflight and blocked tasks; never count preparation as a graded attempt",
@@ -555,8 +573,13 @@
     "next_public_environment_export": {
       "run_id": 49991751973,
       "commit": "16a61fd073f6c03374243d3ec3c85acae58f9a04",
-      "status": "in_progress",
-      "includes_verifier": false
+      "status": "success",
+      "includes_verifier": false,
+      "artifacts": {
+        "foodstuff-beta-activity": 17088090177,
+        "fin-saccr-rwa": 17087627324,
+        "mvcc-lsm-compaction": 17086613761
+      }
     },
     "batch_size": 3,
     "last_batch": {
