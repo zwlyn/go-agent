@@ -1,0 +1,37 @@
+name: Export fin-saccr-rwa original verifier
+on:
+  push:
+    branches: [benchmark/reasonix-tb41-single-pass]
+    paths: [.github/workflows/export-tb41-fin-verifier.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verifier-image:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 41138eed7f69c4325e7c8f2805afece1f6123f9b
+          persist-credentials: false
+      - name: Build original pinned verifier after candidate freeze (no scoring)
+        shell: bash
+        run: |
+          set -euo pipefail
+          p=terminal-bench-4.1.0/terminal-bench-4.1.0/tasks/fin-saccr-rwa/tests
+          out="$RUNNER_TEMP/fin-verifier"
+          mkdir "$out"
+          docker build --platform linux/amd64 -t tb41-fin:verifier "$p"
+          id=$(docker create tb41-fin:verifier)
+          docker export "$id" | gzip -1 > "$out/rootfs.tar.gz"
+          docker image inspect tb41-fin:verifier > "$out/image-inspect.json"
+          docker rm "$id"
+          git rev-parse "HEAD:$p" > "$out/VERIFIER_TREE"
+          (cd "$out"; sha256sum rootfs.tar.gz image-inspect.json VERIFIER_TREE > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fin-saccr-rwa-original-verifier
+          path: ${{ runner.temp }}/fin-verifier
+          if-no-files-found: error
+          retention-days: 30

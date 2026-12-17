@@ -102,7 +102,8 @@
       "reward": null,
       "candidate_archive": "benchmark/reasonix-interactive/runs/fin-saccr-rwa-001/candidate-manifest.json",
       "candidate_archive_sha256": "4b044909c7b11c9561d0ebb9f157e4bdd1c1c3f7ba6f413cbddb1bc34ec7d301",
-      "note": "First invocation exit 0. CSV and valid OOXML two-sheet workbook with 94 live formulas generated, input hashes unchanged. No hidden verifier accessed."
+      "note": "First invocation exit 0. CSV and valid OOXML two-sheet workbook with 94 live formulas generated, input hashes unchanged. No hidden verifier accessed.",
+      "candidate_commit": "17d68e9b2f7d428a286d7924fcf288d755522139"
     },
     {
       "name": "foodstuff-beta-activity",
@@ -247,7 +248,7 @@
     },
     {
       "name": "mvcc-lsm-compaction",
-      "status": "not_run",
+      "status": "claimed",
       "version": "2.2.1",
       "preflight": {
         "status": "passed_original_image_and_nested_sandbox",
@@ -258,7 +259,9 @@
         "python": "3.12.3"
       },
       "note": "Previous Studio same-name exposure, not a project-wide blind holdout.",
-      "public_artifact": 17086613761
+      "public_artifact": 17086613761,
+      "claim": "interactive-20261217-batch-009-mvcc",
+      "attempts": 0
     },
     {
       "name": "nextjs-performance",
@@ -538,12 +541,12 @@
     "total": 66,
     "passed": 5,
     "failed": 3,
-    "not_run": 56,
+    "not_run": 55,
     "candidate_frozen": 2,
     "graded": 8,
     "coverage_percent": 12.121212121212121,
     "infrastructure_failures": 1,
-    "claimed": 0
+    "claimed": 1
   },
   "continuation": {
     "policy": "one actual Agent execution per task; no replacement after first candidate; separately record infrastructure-only preflight and blocked tasks; never count preparation as a graded attempt",
