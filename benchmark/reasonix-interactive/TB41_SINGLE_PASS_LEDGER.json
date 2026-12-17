@@ -53,7 +53,13 @@
     },
     {
       "name": "embedding-drift-monitor",
-      "status": "not_run"
+      "status": "not_run",
+      "public_artifact": 17074644531,
+      "preflight": {
+        "status": "public_image_exported_not_local_preflighted",
+        "actual_model_requests": 0
+      },
+      "note": "Same-name historical Studio task; not a completely unseen project holdout."
     },
     {
       "name": "fin-saccr-rwa",
@@ -206,7 +212,12 @@
     },
     {
       "name": "production-planning",
-      "status": "not_run"
+      "status": "not_run",
+      "public_artifact": 17076846272,
+      "preflight": {
+        "status": "public_image_exported_not_local_preflighted",
+        "actual_model_requests": 0
+      }
     },
     {
       "name": "protein-autointerp-disulfide",
@@ -214,7 +225,7 @@
     },
     {
       "name": "react-lead-form",
-      "status": "candidate_frozen",
+      "status": "passed",
       "public_artifact": 16964581722,
       "preflight": {
         "status": "passed",
@@ -235,15 +246,18 @@
       "tools": 42,
       "wall_seconds": 286.168,
       "dev_tests": "9/9",
-      "reward": null,
+      "reward": 1,
       "candidate_archive": "benchmark/reasonix-interactive/runs/react-lead-form-001/source-delta.tar.xz",
       "candidate_archive_sha256": "049a318eabe123aa9c0e29d850f0db3da40bc0fa399b99db49d1f0d5c7d616b4",
       "full_local_delta_sha256": "3b059e30127cfa0838abc962de1b12dfba2d1627431b40ce087861b560587606",
-      "note": "First CLI exit 0; 9/9 self-authored development tests, tsc, npm build and submit passed; protected input unchanged. Source, generated outputs, before/after manifests, run and receipts frozen; derived dist files omitted from Git archive but their exact digests in after.json and local full delta ZIP. No original verifier accessed.",
+      "note": "One actual Reasonix attempt. Original verifier 167/167 reward 1 after correcting execute permission on original run-worker.sh (image mode 0644). First infrastructure result preserved. Exact frozen source and data unchanged, no second Agent attempt. Staged full 26-file candidate including generated outputs, tests and dist beyond task-declared artifacts; local adapted run, not official Harbor.",
       "candidate_commit": "131dc8d20ff5400aa1c7aa06e5d81659bdf02329",
       "verifier_run": 49965752929,
-      "verifier_status": "image_build_started",
-      "report": "benchmark/reasonix-interactive/runs/react-lead-form-001/PRE_GRADE.md"
+      "verifier_status": "completed",
+      "report": "benchmark/reasonix-interactive/runs/react-lead-form-001/report.json",
+      "version": "2.3.0",
+      "original_checks": "167/167",
+      "verifier_artifact": 17076031676
     },
     {
       "name": "retro-console-soc",
@@ -367,7 +381,13 @@
     },
     {
       "name": "wal-recovery-ordering",
-      "status": "not_run"
+      "status": "not_run",
+      "public_artifact": 17075323235,
+      "preflight": {
+        "status": "public_image_exported_not_local_preflighted",
+        "actual_model_requests": 0
+      },
+      "note": "Same-name historical Studio task; not a completely unseen project holdout."
     },
     {
       "name": "wdm-design",
@@ -406,18 +426,19 @@
   ],
   "summary": {
     "total": 66,
-    "passed": 4,
+    "passed": 5,
     "failed": 0,
     "not_run": 61,
-    "candidate_frozen": 1,
-    "graded": 4,
-    "coverage_percent": 6.0606060606060606,
-    "claimed": 0
+    "candidate_frozen": 0,
+    "graded": 5,
+    "coverage_percent": 7.575757575757576
   },
   "continuation": {
     "policy": "one actual Agent execution per task; no replacement after first candidate; separately record infrastructure-only preflight and blocked tasks; never count preparation as a graded attempt",
     "next_queue": [
-      "react-lead-form"
+      "production-planning",
+      "wal-recovery-ordering",
+      "embedding-drift-monitor"
     ],
     "public_environment_export": {
       "commit": "981e251998930e55f2c74aa5bd7551e77a551db0",
@@ -453,6 +474,17 @@
       "cadence": "hourly",
       "stop_condition": "all 66 have final verified results",
       "priority": "finish frozen candidates before new tasks"
+    },
+    "next_public_environment_export": {
+      "run_id": 49965984919,
+      "commit": "2acbd28e88b12f8ccf5814a1d4659a2c4758148e",
+      "status": "success",
+      "includes_verifier": false,
+      "artifacts": {
+        "production-planning": 17076846272,
+        "wal-recovery-ordering": 17075323235,
+        "embedding-drift-monitor": 17074644531
+      }
     }
   }
 }
