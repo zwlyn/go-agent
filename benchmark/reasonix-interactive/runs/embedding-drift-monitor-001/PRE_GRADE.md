@@ -1,0 +1,3 @@
+# Embedding first candidate
+
+Embedding first actual CLI execution 4 delivered requests, 10 tools, 142.641s wall, 136464ms bridge wait, 175184 request bytes, exit 0. Public stable/clear-drift/zero fixtures and utility/hysteresis checks passed, all original data unchanged. Exact source-delta.tar.xz Git blob f2fa61ece31cbc9df1a35a10ae0e72a72a89a7b6 SHA256 93472a2865970b64240d0d5195eb3dc8ce1b847390f1725b77769cc453cbb54f includes all seven changed modules, before/after manifests, run, isolation and actual receipts. Reconstruct unchanged data/modules from original public artifact 17074644531. No verifier access prior to freeze. Local adapted run, not official API or Harbor. No candidate changes after freeze.

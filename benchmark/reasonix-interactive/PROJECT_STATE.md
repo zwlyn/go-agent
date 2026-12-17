@@ -122,3 +122,8 @@ Production-planning first attempt terminated after 193.425s (5 received, 4 deliv
 ## WAL first candidate frozen
 
 WAL first actual CLI execution: 5 received and delivered requests, 14 tool calls, 126.984s wall, 126529ms bridge wait, 296490 request bytes, exit 0. Repair retained existing modules and SegmentManager API, independently persists then publishes contiguous durable prefix, canonical recovery and detached copies. Public-spec deliberate blocked-low-LSN/concurrent-high-LSN mark test and 151-commit test passed. No verifier access before candidate freeze. Exact delta archive Git blob f2f8c4ae763be96b7f505eb37ab2000f64f04be2 SHA256 a26473421e84f16f7044899876b6de19d4f07b799b7f30feecbad1ba1e471e0b includes all eight changed modules, before/after manifests, isolation, run and actual round receipts. Reconstruct unchanged files from original public image artifact 17075323235. No hidden result. Local adapted run with current-session GPT-6.2 High equivalence, not official API.
+
+
+## Embedding first candidate frozen
+
+Embedding first actual CLI execution 4 delivered requests, 10 tools, 142.641s wall, 136464ms bridge wait, 175184 request bytes, exit 0. Public stable/clear-drift/zero fixtures and utility/hysteresis checks passed, all original data unchanged. Exact source-delta.tar.xz Git blob f2fa61ece31cbc9df1a35a10ae0e72a72a89a7b6 SHA256 93472a2865970b64240d0d5195eb3dc8ce1b847390f1725b77769cc453cbb54f includes all seven changed modules, before/after manifests, run, isolation and actual receipts. Reconstruct unchanged data/modules from original public artifact 17074644531. No verifier access prior to freeze. Local adapted run, not official API or Harbor. No candidate changes after freeze.
