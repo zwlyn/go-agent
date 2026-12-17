@@ -86,3 +86,8 @@ Actual first Risk CLI completed 14 requests/21 tools/373.141s; bridge wait 34859
 
 
 Risk original verifier image export run 49947298859 started after immutable candidate c39a5733eaba734edd43088c95c6d16bd50d8b05. Await artifact and run original verifier locally; grade only, no new model inference, no candidate rerun. Pending candidate does not count as graded. Existing scheduled model-effort blocker applies only to new model requests, not grading the already frozen candidate.
+
+
+## Risk-scorer original verifier complete 2026-12-17
+
+First candidate c39a5733eaba734edd43088c95c6d16bd50d8b05 preserved. Original verifier artifact 17067566621 from run 49947298859, ZIP and internal SHA256SUMS verified. All 16 candidate file hashes matched. Original test.sh ran locally with mapped UID/GID namespaces, mounts and chroot. Initial raw result 1/5 reward 0: four checks could not cd /app because copy inherited frozen directory mode 0700. Evidence retained under infrastructure-first; corrected only /app mode to original image 0755 root:root and restaged exact candidate. Original verifier returned 5/5 reward 1, exit 0. Frozen source and original raw inputs hash unchanged; generated outputs may be rebuilt by grader. No second model attempt, no verifier changes. Exact raw report blobs verified. Four tasks passed; 62 not run. Next react-lead-form, public artifact 16964581722. Scheduled run cannot guarantee model/effort metadata; grading frozen candidates requires no new model inference. Do not count blocked new attempts or fabricate score.
