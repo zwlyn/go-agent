@@ -53,7 +53,7 @@
     },
     {
       "name": "embedding-drift-monitor",
-      "status": "not_run",
+      "status": "claimed",
       "public_artifact": 17074644531,
       "preflight": {
         "status": "passed_original_image_and_nested_sandbox",
@@ -64,7 +64,9 @@
         "runner_blob": "937763c7f92f68353b94343b3fed55d6817f2833"
       },
       "note": "Same-name historical Studio task; not a completely unseen project holdout.",
-      "version": "2.3.0"
+      "version": "2.3.0",
+      "claim": "interactive-20261217-batch-006-embedding",
+      "attempts": 0
     },
     {
       "name": "fin-saccr-rwa",
@@ -420,7 +422,8 @@
       "wall_seconds": 126.984,
       "reward": null,
       "candidate_archive": "benchmark/reasonix-interactive/runs/wal-recovery-ordering-001/source-delta.tar.xz",
-      "candidate_archive_sha256": "a26473421e84f16f7044899876b6de19d4f07b799b7f30feecbad1ba1e471e0b"
+      "candidate_archive_sha256": "a26473421e84f16f7044899876b6de19d4f07b799b7f30feecbad1ba1e471e0b",
+      "candidate_commit": "53ab06d46e358a6f2575223afee67740c0e43c49"
     },
     {
       "name": "wdm-design",
@@ -461,11 +464,11 @@
     "total": 66,
     "passed": 5,
     "failed": 0,
-    "not_run": 59,
+    "not_run": 58,
     "candidate_frozen": 2,
     "graded": 5,
     "coverage_percent": 7.575757575757576,
-    "claimed": 0
+    "claimed": 1
   },
   "continuation": {
     "policy": "one actual Agent execution per task; no replacement after first candidate; separately record infrastructure-only preflight and blocked tasks; never count preparation as a graded attempt",
