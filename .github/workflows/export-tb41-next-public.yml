@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        task: [foodstuff-beta-activity, fin-saccr-rwa, mvcc-lsm-compaction]
+        task: [ks-solver-cpp, batched-eval-parity, data-anonymization]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -40,5 +40,29 @@ jobs:
         with:
           name: tb41-public-${{ matrix.task }}
           path: ${{ runner.temp }}/tb41-public
+          if-no-files-found: error
+          retention-days: 30
+
+  recover-frozen-mvcc:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 69c31e00b956c1eba2de41e639e0257aae6873e1
+          persist-credentials: false
+      - name: Export existing immutable candidate and bridge without executing them
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/recovery"
+          git show f10d8f46eaf6e99438a6a4a9a3736f55239ae14d:benchmark/reasonix-interactive/runs/mvcc-lsm-compaction-001/source-delta.tar.xz > "$RUNNER_TEMP/recovery/source-delta.tar.xz"
+          git cat-file blob 575b526184001c0cc0cb22ded1a7d456a5c6a223 > "$RUNNER_TEMP/recovery/bridge.py"
+          git cat-file blob 937763c7f92f68353b94343b3fed55d6817f2833 > "$RUNNER_TEMP/recovery/batch_runner.py"
+          cd "$RUNNER_TEMP/recovery"
+          echo 'b5f3b890199f31cb7801f6ac81e08f9f104cedc5b2483998207d4ad6d8d7c826  source-delta.tar.xz' | sha256sum -c -
+          sha256sum * > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tb41-recovery-mvcc-immutable
+          path: ${{ runner.temp }}/recovery
           if-no-files-found: error
           retention-days: 30
