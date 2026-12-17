@@ -1,0 +1,3 @@
+# First candidate
+
+First local Reasonix fin-saccr-rwa 3.0.6: 6 requests, 8 tools, 196.802s wall, 195619ms bridge wait, 255971 request bytes, exit 0. No third-party Excel libraries; stdlib OOXML workbook has two sheets and 94 formula cells. Exact output CSV SHA256 f60af6364be081df9ae9b579a7c05fbaa29b1777b84de48310776d7b281b65a0, workbook SHA256 13137b56f14e1b44afa740754b9988e28568f5d1bbb85e66e7e1895935eac40a; input files unchanged. Full candidate archive 11196 bytes SHA256 4b044909c7b11c9561d0ebb9f157e4bdd1c1c3f7ba6f413cbddb1bc34ec7d301 stored in three verified Git blobs. Contains exact candidate code, outputs, manifests, run, isolation and receipts. No verifier access before freeze; grade pending.

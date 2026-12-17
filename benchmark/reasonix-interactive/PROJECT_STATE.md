@@ -145,3 +145,8 @@ Batch 009 public-only images verified against artifact ZIP SHA256, internal SHA2
 ## Batch 009: foodstuff candidate frozen
 
 First local Reasonix foodstuff-beta-activity 2.0.8 invocation: 8 requests, 8 tools, 169.876s wall, 169191ms bridge wait, 275140 request bytes, exit 0. Actual tools decoded XLS OLE/BIFF; PDF encrypted, half-life assumption 28.8yr; output results.txt exact SHA256 8685d83814cc83bf1332309e5f971d0c50403569eb7b5699114bba70f3cff1bc. Inputs unchanged. Candidate archive SHA256 28c758ae8f33de5831ace81692cead4fdcd15b2177bc932aa725947b68e2b0c4 blob 2eca3371c509d6305f40641722e27c9975a931ac includes results, before/after, isolation, run and receipts. No verifier access before freeze. Original grading pending. Local adapted GPT-6.2 High current-session bridge, not independent API receipt.
+
+
+## Batch 009: finance candidate frozen
+
+First local Reasonix fin-saccr-rwa 3.0.6: 6 requests, 8 tools, 196.802s wall, 195619ms bridge wait, 255971 request bytes, exit 0. No third-party Excel libraries; stdlib OOXML workbook has two sheets and 94 formula cells. Exact output CSV SHA256 f60af6364be081df9ae9b579a7c05fbaa29b1777b84de48310776d7b281b65a0, workbook SHA256 13137b56f14e1b44afa740754b9988e28568f5d1bbb85e66e7e1895935eac40a; input files unchanged. Full candidate archive 11196 bytes SHA256 4b044909c7b11c9561d0ebb9f157e4bdd1c1c3f7ba6f413cbddb1bc34ec7d301 stored in three verified Git blobs. Contains exact candidate code, outputs, manifests, run, isolation and receipts. No verifier access before freeze; grade pending.

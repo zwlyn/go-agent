@@ -83,7 +83,7 @@
     },
     {
       "name": "fin-saccr-rwa",
-      "status": "claimed",
+      "status": "candidate_frozen",
       "version": "3.0.6",
       "preflight": {
         "status": "passed_original_image_and_nested_sandbox",
@@ -95,7 +95,14 @@
       },
       "public_artifact": 17087627324,
       "claim": "interactive-20261217-batch-009-fin",
-      "attempts": 0
+      "attempts": 1,
+      "requests": 6,
+      "tools": 8,
+      "wall_seconds": 196.802,
+      "reward": null,
+      "candidate_archive": "benchmark/reasonix-interactive/runs/fin-saccr-rwa-001/candidate-manifest.json",
+      "candidate_archive_sha256": "4b044909c7b11c9561d0ebb9f157e4bdd1c1c3f7ba6f413cbddb1bc34ec7d301",
+      "note": "First invocation exit 0. CSV and valid OOXML two-sheet workbook with 94 live formulas generated, input hashes unchanged. No hidden verifier accessed."
     },
     {
       "name": "foodstuff-beta-activity",
@@ -532,11 +539,11 @@
     "passed": 5,
     "failed": 3,
     "not_run": 56,
-    "candidate_frozen": 1,
+    "candidate_frozen": 2,
     "graded": 8,
     "coverage_percent": 12.121212121212121,
     "infrastructure_failures": 1,
-    "claimed": 1
+    "claimed": 0
   },
   "continuation": {
     "policy": "one actual Agent execution per task; no replacement after first candidate; separately record infrastructure-only preflight and blocked tasks; never count preparation as a graded attempt",

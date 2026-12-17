@@ -1,0 +1,26 @@
+{
+  "name": "candidate.tar.xz",
+  "size": 11196,
+  "sha256": "4b044909c7b11c9561d0ebb9f157e4bdd1c1c3f7ba6f413cbddb1bc34ec7d301",
+  "parts": [
+    {
+      "name": "candidate.tar.xz.part-00",
+      "size": 4200,
+      "sha256": "1415ee5d545909b8268b0419c0352c2b8579f5d6e15ae5dba8d23a27a0eeb5c6",
+      "git_blob": "f2c299a3a60acb95cb86857c4252782545340744"
+    },
+    {
+      "name": "candidate.tar.xz.part-01",
+      "size": 4200,
+      "sha256": "d28f41d39d8f2f4e58ac78b4a67cbeea2947e638c57a478adc0e50bae02f16ec",
+      "git_blob": "66831a8be6ee2c2117a5e44547af9d3af01dc958"
+    },
+    {
+      "name": "candidate.tar.xz.part-02",
+      "size": 2796,
+      "sha256": "2adaca05dcbee73b996ef3cb4596e12d4716234d95b662668b7893bc9f943f65",
+      "git_blob": "c83e6a48b96fd83e25d8ab27fd528b1d4a90a855"
+    }
+  ],
+  "reconstruct": "cat candidate.tar.xz.part-* > candidate.tar.xz"
+}
