@@ -214,7 +214,7 @@
     },
     {
       "name": "react-lead-form",
-      "status": "claimed",
+      "status": "candidate_frozen",
       "public_artifact": 16964581722,
       "preflight": {
         "status": "passed",
@@ -229,8 +229,17 @@
         "bridge_blob": "575b526184001c0cc0cb22ded1a7d456a5c6a223"
       },
       "claim": "interactive-20261217-react-001",
-      "attempts": 0,
-      "runner_blob": "844a9c7cb7a99ce917934b1a22598948a5da86a0"
+      "attempts": 1,
+      "runner_blob": "844a9c7cb7a99ce917934b1a22598948a5da86a0",
+      "requests": 7,
+      "tools": 42,
+      "wall_seconds": 286.168,
+      "dev_tests": "9/9",
+      "reward": null,
+      "candidate_archive": "benchmark/reasonix-interactive/runs/react-lead-form-001/source-delta.tar.xz",
+      "candidate_archive_sha256": "049a318eabe123aa9c0e29d850f0db3da40bc0fa399b99db49d1f0d5c7d616b4",
+      "full_local_delta_sha256": "3b059e30127cfa0838abc962de1b12dfba2d1627431b40ce087861b560587606",
+      "note": "First CLI exit 0; 9/9 self-authored development tests, tsc, npm build and submit passed; protected input unchanged. Source, generated outputs, before/after manifests, run and receipts frozen; derived dist files omitted from Git archive but their exact digests in after.json and local full delta ZIP. No original verifier accessed."
     },
     {
       "name": "retro-console-soc",
@@ -396,10 +405,10 @@
     "passed": 4,
     "failed": 0,
     "not_run": 61,
-    "candidate_frozen": 0,
+    "candidate_frozen": 1,
     "graded": 4,
     "coverage_percent": 6.0606060606060606,
-    "claimed": 1
+    "claimed": 0
   },
   "continuation": {
     "policy": "one actual Agent execution per task; no replacement after first candidate; separately record infrastructure-only preflight and blocked tasks; never count preparation as a graded attempt",

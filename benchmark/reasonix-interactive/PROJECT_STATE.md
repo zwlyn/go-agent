@@ -96,3 +96,8 @@ First candidate c39a5733eaba734edd43088c95c6d16bd50d8b05 preserved. Original ver
 ## React task claim 2026-12-17
 
 Verified frozen CLI, original bridge Git blob, public React archive and all internal SHA256SUMS, original Node 20.20.2/npm 10.8.2 and nested bwrap network isolation. Claim interactive-20261217-react-001 persisted before first model request; runner blob 844a9c7cb7a99ce917934b1a22598948a5da86a0. No verifier or solution accessed. Use interactive equivalence, not official API receipt. No grading yet.
+
+
+## React first candidate frozen 2026-12-17
+
+First real local React CLI completed 7 requests, 42 tool calls, 286.168s wall, 276577ms bridge wait, 503163 request bytes, exit 0. Public spec-derived tests 9/9, tsc --noEmit, npm run build and npm run submit pass. First npm test failed (localhost DNS) and later 7/8 passed (in-batch empty incomplete ledger). Both resolved within same Agent invocation. Protected input SHA256 9c00c3a6238836ae761d9939b6de038800f362bd084cd02e357b8d8014296616 unchanged. Exact source-delta.tar.xz Git blob feb5f02d50994249d60ec6438d6718cb5b9b8038; SHA256 049a318eabe123aa9c0e29d850f0db3da40bc0fa399b99db49d1f0d5c7d616b4. Includes all changed source, self tests, outputs and manifest/receipt data. Derived dist omitted from Git archive; exact hashes in after.json; local full delta ZIP SHA256 3b059e30127cfa0838abc962de1b12dfba2d1627431b40ce087861b560587606. No verifier access before freeze, no independent API receipt. Local adapted rootfs, no outer PID namespace; original inner shell sandbox. Candidate must remain unchanged. Original verifier pending.
