@@ -117,3 +117,8 @@ User requests three tasks per run. Selected production-planning 2.0.6, WAL 2.5.0
 
 
 Production-planning first attempt terminated after 193.425s (5 received, 4 delivered, 7 calls). Operator reply JSON construction error and idle timeout/retry caused 409 another round pending. No required SQL files created, original input hashes unchanged. Candidate empty artifact set frozen before verifier; exact delivered round receipt hashes and report retained. Infrastructure issue, do not rerun Agent. Continue WAL and embedding.
+
+
+## WAL first candidate frozen
+
+WAL first actual CLI execution: 5 received and delivered requests, 14 tool calls, 126.984s wall, 126529ms bridge wait, 296490 request bytes, exit 0. Repair retained existing modules and SegmentManager API, independently persists then publishes contiguous durable prefix, canonical recovery and detached copies. Public-spec deliberate blocked-low-LSN/concurrent-high-LSN mark test and 151-commit test passed. No verifier access before candidate freeze. Exact delta archive Git blob f2f8c4ae763be96b7f505eb37ab2000f64f04be2 SHA256 a26473421e84f16f7044899876b6de19d4f07b799b7f30feecbad1ba1e471e0b includes all eight changed modules, before/after manifests, isolation, run and actual round receipts. Reconstruct unchanged files from original public image artifact 17075323235. No hidden result. Local adapted run with current-session GPT-6.2 High equivalence, not official API.

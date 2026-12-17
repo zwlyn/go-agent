@@ -401,7 +401,7 @@
     },
     {
       "name": "wal-recovery-ordering",
-      "status": "claimed",
+      "status": "candidate_frozen",
       "public_artifact": 17075323235,
       "preflight": {
         "status": "passed_original_image_and_nested_sandbox",
@@ -411,10 +411,16 @@
         "bridge_blob": "575b526184001c0cc0cb22ded1a7d456a5c6a223",
         "runner_blob": "937763c7f92f68353b94343b3fed55d6817f2833"
       },
-      "note": "Same-name historical Studio task; not a completely unseen project holdout.",
+      "note": "First actual Reasonix invocation completed, exit 0. Public-spec concurrent out-of-order durability, canonical recovery fields, duplicate precedence, first-gap handling, nested mutation isolation and 151-commit test passed. Prior Studio task exposure, not a project holdout.",
       "version": "2.5.0",
       "claim": "interactive-20261217-batch-006-wal",
-      "attempts": 0
+      "attempts": 1,
+      "requests": 5,
+      "tools": 14,
+      "wall_seconds": 126.984,
+      "reward": null,
+      "candidate_archive": "benchmark/reasonix-interactive/runs/wal-recovery-ordering-001/source-delta.tar.xz",
+      "candidate_archive_sha256": "a26473421e84f16f7044899876b6de19d4f07b799b7f30feecbad1ba1e471e0b"
     },
     {
       "name": "wdm-design",
@@ -456,10 +462,10 @@
     "passed": 5,
     "failed": 0,
     "not_run": 59,
-    "candidate_frozen": 1,
+    "candidate_frozen": 2,
     "graded": 5,
     "coverage_percent": 7.575757575757576,
-    "claimed": 1
+    "claimed": 0
   },
   "continuation": {
     "policy": "one actual Agent execution per task; no replacement after first candidate; separately record infrastructure-only preflight and blocked tasks; never count preparation as a graded attempt",
