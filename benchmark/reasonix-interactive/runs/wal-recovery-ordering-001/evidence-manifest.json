@@ -1,0 +1,20 @@
+{
+  "name": "verifier-evidence.tar.xz",
+  "size": 8764,
+  "sha256": "e228a5fa0575fc087c4ff35e5af52be2d620605e2f85fcf94286ab857eb923eb",
+  "parts": [
+    {
+      "name": "verifier-evidence.tar.xz.part-00",
+      "size": 6000,
+      "sha256": "dc081727c335757f1ac9e4b48db75983f1625f0fbe47cdcff290d901297348b0",
+      "git_blob": "b5539fa6f9b499c87bb456d5dfed98c1212d569d"
+    },
+    {
+      "name": "verifier-evidence.tar.xz.part-01",
+      "size": 2764,
+      "sha256": "f567ea97af44311107319d141f2b3c9a864f78100a34ad13806e3d8772139ae3",
+      "git_blob": "40eef746d720a7734b805cb790f012b1781d44f6"
+    }
+  ],
+  "reconstruct": "cat verifier-evidence.tar.xz.part-00 verifier-evidence.tar.xz.part-01 > verifier-evidence.tar.xz"
+}
