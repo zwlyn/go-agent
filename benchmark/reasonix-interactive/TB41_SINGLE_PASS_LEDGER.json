@@ -83,7 +83,7 @@
     },
     {
       "name": "fin-saccr-rwa",
-      "status": "not_run",
+      "status": "claimed",
       "version": "3.0.6",
       "preflight": {
         "status": "passed_original_image_and_nested_sandbox",
@@ -93,7 +93,9 @@
         "bridge_blob": "575b526184001c0cc0cb22ded1a7d456a5c6a223",
         "python": "3.11.15"
       },
-      "public_artifact": 17087627324
+      "public_artifact": 17087627324,
+      "claim": "interactive-20261217-batch-009-fin",
+      "attempts": 0
     },
     {
       "name": "foodstuff-beta-activity",
@@ -116,7 +118,8 @@
       "reward": null,
       "candidate_archive": "benchmark/reasonix-interactive/runs/foodstuff-beta-activity-001/candidate.tar.xz",
       "candidate_archive_sha256": "28c758ae8f33de5831ace81692cead4fdcd15b2177bc932aa725947b68e2b0c4",
-      "note": "First invocation exit 0; XLS decoded through actual tool calls, encrypted PDF not parsed, standard Sr-90 half-life assumption 28.8 years. Five results written; all input hashes unchanged."
+      "note": "First invocation exit 0; XLS decoded through actual tool calls, encrypted PDF not parsed, standard Sr-90 half-life assumption 28.8 years. Five results written; all input hashes unchanged.",
+      "candidate_commit": "44c3bee00b0aeec148330d387c7954a2ad459d6e"
     },
     {
       "name": "formal-crypto",
@@ -528,12 +531,12 @@
     "total": 66,
     "passed": 5,
     "failed": 3,
-    "not_run": 57,
+    "not_run": 56,
     "candidate_frozen": 1,
     "graded": 8,
     "coverage_percent": 12.121212121212121,
     "infrastructure_failures": 1,
-    "claimed": 0
+    "claimed": 1
   },
   "continuation": {
     "policy": "one actual Agent execution per task; no replacement after first candidate; separately record infrastructure-only preflight and blocked tasks; never count preparation as a graded attempt",
