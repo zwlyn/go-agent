@@ -72,7 +72,8 @@
       "wall_seconds": 142.641,
       "reward": null,
       "candidate_archive": "benchmark/reasonix-interactive/runs/embedding-drift-monitor-001/source-delta.tar.xz",
-      "candidate_archive_sha256": "93472a2865970b64240d0d5195eb3dc8ce1b847390f1725b77769cc453cbb54f"
+      "candidate_archive_sha256": "93472a2865970b64240d0d5195eb3dc8ce1b847390f1725b77769cc453cbb54f",
+      "candidate_commit": "d5bf0cdd76f2a5684dccec1c4998058ac36ece40"
     },
     {
       "name": "fin-saccr-rwa",
