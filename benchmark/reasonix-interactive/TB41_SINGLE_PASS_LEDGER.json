@@ -214,15 +214,23 @@
     },
     {
       "name": "react-lead-form",
-      "status": "not_run",
+      "status": "claimed",
       "public_artifact": 16964581722,
       "preflight": {
-        "status": "archive_verified",
+        "status": "passed",
         "zip_sha256": "b83cbe4784b3bd94bbee395a31a5be624b4cbe81d03c1b4f09244aa6db506f38",
         "rootfs_sha256": "7fc363a98b35bccd6bb50c1b22f5e2e2ace075d1a31492175525637b8598a2e3",
         "source_commit": "41138eed7f69c4325e7c8f2805afece1f6123f9b",
-        "actual_model_requests": 0
-      }
+        "actual_model_requests": 0,
+        "node": "20.20.2",
+        "npm": "10.8.2",
+        "nested_namespace": true,
+        "network_namespace": true,
+        "bridge_blob": "575b526184001c0cc0cb22ded1a7d456a5c6a223"
+      },
+      "claim": "interactive-20261217-react-001",
+      "attempts": 0,
+      "runner_blob": "844a9c7cb7a99ce917934b1a22598948a5da86a0"
     },
     {
       "name": "retro-console-soc",
@@ -387,10 +395,11 @@
     "total": 66,
     "passed": 4,
     "failed": 0,
-    "not_run": 62,
+    "not_run": 61,
     "candidate_frozen": 0,
     "graded": 4,
-    "coverage_percent": 6.0606060606060606
+    "coverage_percent": 6.0606060606060606,
+    "claimed": 1
   },
   "continuation": {
     "policy": "one actual Agent execution per task; no replacement after first candidate; separately record infrastructure-only preflight and blocked tasks; never count preparation as a graded attempt",

@@ -91,3 +91,8 @@ Risk original verifier image export run 49947298859 started after immutable cand
 ## Risk-scorer original verifier complete 2026-12-17
 
 First candidate c39a5733eaba734edd43088c95c6d16bd50d8b05 preserved. Original verifier artifact 17067566621 from run 49947298859, ZIP and internal SHA256SUMS verified. All 16 candidate file hashes matched. Original test.sh ran locally with mapped UID/GID namespaces, mounts and chroot. Initial raw result 1/5 reward 0: four checks could not cd /app because copy inherited frozen directory mode 0700. Evidence retained under infrastructure-first; corrected only /app mode to original image 0755 root:root and restaged exact candidate. Original verifier returned 5/5 reward 1, exit 0. Frozen source and original raw inputs hash unchanged; generated outputs may be rebuilt by grader. No second model attempt, no verifier changes. Exact raw report blobs verified. Four tasks passed; 62 not run. Next react-lead-form, public artifact 16964581722. Scheduled run cannot guarantee model/effort metadata; grading frozen candidates requires no new model inference. Do not count blocked new attempts or fabricate score.
+
+
+## React task claim 2026-12-17
+
+Verified frozen CLI, original bridge Git blob, public React archive and all internal SHA256SUMS, original Node 20.20.2/npm 10.8.2 and nested bwrap network isolation. Claim interactive-20261217-react-001 persisted before first model request; runner blob 844a9c7cb7a99ce917934b1a22598948a5da86a0. No verifier or solution accessed. Use interactive equivalence, not official API receipt. No grading yet.
