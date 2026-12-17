@@ -73,3 +73,8 @@ Direct interactive continuation, no Agent rerun. Recovered original verifier art
 ## Scheduled continuation, 2026-12-16 15:04 CST
 
 Reverified frozen binary, risk public archive and internal SHA256SUMS, inner bwrap digest, mapped namespace creation locally. No model requests: current scheduled session cannot independently confirm High effort; preserve first attempt. React public artifact 16964581722 downloaded locally; GitHub ZIP digest and all four internal SHA256SUMS match, source commit matches frozen snapshot. No verifier or solution opened. No new reward, 3/66 graded. Resume risk first when model effort can be confirmed under agreed bridge; react archive ready for isolation preflight.
+
+
+## Interactive continuation 2026-12-17: risk-scorer-replay claimed
+
+Restored exact bridge blob 575b526184001c0cc0cb22ded1a7d456a5c6a223, frozen Reasonix and both bwrap executables from stored artifacts, all SHA256SUMS passed. Original risk image ownership and execute-only legacy-score preserved; local original UID, nested namespace and network probes passed. Risk runner prepared, py_compile passed, claim interactive-20261217-risk-001 persisted before launch. No model request yet at this checkpoint. Scheduled task cannot independently verify High; use user-approved interactive equivalence here, not an official API receipt. Do not duplicate an initiated attempt or open verifier before frozen candidate.

@@ -230,7 +230,7 @@
     },
     {
       "name": "risk-scorer-replay",
-      "status": "not_run",
+      "status": "claimed",
       "version": "2.2.1",
       "public_artifact": 16963853742,
       "preflight": {
@@ -250,12 +250,10 @@
         "actual_model_requests": 0,
         "note": "Local original rootfs mounted read-only; only parityctl/output and private home bind-mounted writable. Public task archive contains legacy source build context; do not expose archive or inspect that source during task. Preflight did not run model or evaluate candidate."
       },
-      "execution_blocker": {
-        "kind": "model_effort_unverified",
-        "date": "2026-12-16",
-        "actual_model_requests": 0,
-        "note": "Scheduled session cannot independently confirm High reasoning effort; do not consume first attempt. Frozen binary, risk archive and internal checksums, inner bwrap digest and mapped namespace creation reverified locally."
-      }
+      "claim": "interactive-20261217-risk-001",
+      "attempts": 0,
+      "runner_blob": "9f78842ee048cfbc91db928e8dfe3f920a72728f",
+      "note": "Current interactive session user-approved equivalence; recovered verified original image and both bubblewrap versions. Claim before launching. No verifier access. No independent API effort receipt."
     },
     {
       "name": "roy-polymorph-cn",
@@ -372,10 +370,11 @@
     "total": 66,
     "passed": 3,
     "failed": 0,
-    "not_run": 63,
+    "not_run": 62,
     "candidate_frozen": 0,
     "graded": 3,
-    "coverage_percent": 4.545454545454546
+    "coverage_percent": 4.545454545454546,
+    "claimed": 1
   },
   "continuation": {
     "policy": "one actual Agent execution per task; no replacement after first candidate; separately record infrastructure-only preflight and blocked tasks; never count preparation as a graded attempt",
