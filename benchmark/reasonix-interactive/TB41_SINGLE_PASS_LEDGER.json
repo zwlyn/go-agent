@@ -248,7 +248,7 @@
     },
     {
       "name": "mvcc-lsm-compaction",
-      "status": "claimed",
+      "status": "candidate_frozen",
       "version": "2.2.1",
       "preflight": {
         "status": "passed_original_image_and_nested_sandbox",
@@ -258,10 +258,16 @@
         "bridge_blob": "575b526184001c0cc0cb22ded1a7d456a5c6a223",
         "python": "3.12.3"
       },
-      "note": "Previous Studio same-name exposure, not a project-wide blind holdout.",
+      "note": "First invocation exit 0. Original public repro failed before repair; make test and make repro passed after. Two deterministic regression cases added. Prior Studio task exposure, not a project-wide blind holdout. Operator Python serialization syntax error corrected before response delivery within same run.",
       "public_artifact": 17086613761,
       "claim": "interactive-20261217-batch-009-mvcc",
-      "attempts": 0
+      "attempts": 1,
+      "requests": 5,
+      "tools": 6,
+      "wall_seconds": 185.77,
+      "reward": null,
+      "candidate_archive": "benchmark/reasonix-interactive/runs/mvcc-lsm-compaction-001/source-delta.tar.xz",
+      "candidate_archive_sha256": "b5f3b890199f31cb7801f6ac81e08f9f104cedc5b2483998207d4ad6d8d7c826"
     },
     {
       "name": "nextjs-performance",
@@ -542,11 +548,11 @@
     "passed": 5,
     "failed": 3,
     "not_run": 55,
-    "candidate_frozen": 2,
+    "candidate_frozen": 3,
     "graded": 8,
     "coverage_percent": 12.121212121212121,
     "infrastructure_failures": 1,
-    "claimed": 1
+    "claimed": 0
   },
   "continuation": {
     "policy": "one actual Agent execution per task; no replacement after first candidate; separately record infrastructure-only preflight and blocked tasks; never count preparation as a graded attempt",

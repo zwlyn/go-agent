@@ -1,0 +1,3 @@
+# First candidate
+
+First local Reasonix MVCC 2.2.1: 5 requests, 6 calls, 185.770s wall, 167799ms bridge wait, 243610 request bytes, exit 0. Original public make repro failed missing key. After repair make test and make repro passed, including added pending publication and tombstone/compaction regression tests. Source delta archive SHA256 b5f3b890199f31cb7801f6ac81e08f9f104cedc5b2483998207d4ad6d8d7c826 blob 3c4104b09d6987800a07520f92b778b66b76377b contains four changed declared source/test files, before/after manifests, isolation/run/receipts; derived build binaries excluded as not declared artifacts. No verifier access before freeze. Prior Studio exposure recorded; no second Agent attempt.
