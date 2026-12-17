@@ -236,7 +236,8 @@
       "tools": 7,
       "wall_seconds": 193.425,
       "report": "benchmark/reasonix-interactive/runs/production-planning-001/run.json",
-      "note": "Bridge response construction initially rejected malformed operator JSON; request waited past provider idle/retry window. Reasonix exited with HTTP 409 another round pending. No actual SQL output generated. First attempt frozen; not repeated. Infrastructure failure, not evidence of algorithm failure."
+      "note": "Bridge response construction initially rejected malformed operator JSON; request waited past provider idle/retry window. Reasonix exited with HTTP 409 another round pending. No actual SQL output generated. First attempt frozen; not repeated. Infrastructure failure, not evidence of algorithm failure.",
+      "candidate_commit": "fc272726c95d878abd0f6fec8dfe641d4be4464a"
     },
     {
       "name": "protein-autointerp-disulfide",
@@ -400,7 +401,7 @@
     },
     {
       "name": "wal-recovery-ordering",
-      "status": "not_run",
+      "status": "claimed",
       "public_artifact": 17075323235,
       "preflight": {
         "status": "passed_original_image_and_nested_sandbox",
@@ -411,7 +412,9 @@
         "runner_blob": "937763c7f92f68353b94343b3fed55d6817f2833"
       },
       "note": "Same-name historical Studio task; not a completely unseen project holdout.",
-      "version": "2.5.0"
+      "version": "2.5.0",
+      "claim": "interactive-20261217-batch-006-wal",
+      "attempts": 0
     },
     {
       "name": "wdm-design",
@@ -452,11 +455,11 @@
     "total": 66,
     "passed": 5,
     "failed": 0,
-    "not_run": 60,
+    "not_run": 59,
     "candidate_frozen": 1,
     "graded": 5,
     "coverage_percent": 7.575757575757576,
-    "claimed": 0
+    "claimed": 1
   },
   "continuation": {
     "policy": "one actual Agent execution per task; no replacement after first candidate; separately record infrastructure-only preflight and blocked tasks; never count preparation as a graded attempt",
