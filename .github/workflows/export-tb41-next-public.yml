@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        task: [production-planning, wal-recovery-ordering, embedding-drift-monitor]
+        task: [foodstuff-beta-activity, fin-saccr-rwa, mvcc-lsm-compaction]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
