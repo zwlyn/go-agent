@@ -97,7 +97,7 @@
     },
     {
       "name": "foodstuff-beta-activity",
-      "status": "claimed",
+      "status": "candidate_frozen",
       "version": "2.0.8",
       "preflight": {
         "status": "passed_original_image_and_nested_sandbox",
@@ -109,7 +109,14 @@
       },
       "public_artifact": 17088090177,
       "claim": "interactive-20261217-batch-009-foodstuff",
-      "attempts": 0
+      "attempts": 1,
+      "requests": 8,
+      "tools": 8,
+      "wall_seconds": 169.876,
+      "reward": null,
+      "candidate_archive": "benchmark/reasonix-interactive/runs/foodstuff-beta-activity-001/candidate.tar.xz",
+      "candidate_archive_sha256": "28c758ae8f33de5831ace81692cead4fdcd15b2177bc932aa725947b68e2b0c4",
+      "note": "First invocation exit 0; XLS decoded through actual tool calls, encrypted PDF not parsed, standard Sr-90 half-life assumption 28.8 years. Five results written; all input hashes unchanged."
     },
     {
       "name": "formal-crypto",
@@ -522,11 +529,11 @@
     "passed": 5,
     "failed": 3,
     "not_run": 57,
-    "candidate_frozen": 0,
+    "candidate_frozen": 1,
     "graded": 8,
     "coverage_percent": 12.121212121212121,
     "infrastructure_failures": 1,
-    "claimed": 1
+    "claimed": 0
   },
   "continuation": {
     "policy": "one actual Agent execution per task; no replacement after first candidate; separately record infrastructure-only preflight and blocked tasks; never count preparation as a graded attempt",

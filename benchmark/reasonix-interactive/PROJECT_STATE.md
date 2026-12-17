@@ -140,3 +140,8 @@ User requests next three tasks. Selected previously unattempted Reasonix tasks f
 
 
 Batch 009 public-only images verified against artifact ZIP SHA256, internal SHA256SUMS and source commit. Nested bwrap and network namespace probes passed with Python 3.12.14, 3.11.15, 3.12.3. Runner derived from previous adapter, exact blob df96411dfd4e79421a0c7ccce1addb9ba4e2e67e, syntax checked; original bridge/binary unchanged. Claim foodstuff persisted before launch. No model request or verifier access at this checkpoint.
+
+
+## Batch 009: foodstuff candidate frozen
+
+First local Reasonix foodstuff-beta-activity 2.0.8 invocation: 8 requests, 8 tools, 169.876s wall, 169191ms bridge wait, 275140 request bytes, exit 0. Actual tools decoded XLS OLE/BIFF; PDF encrypted, half-life assumption 28.8yr; output results.txt exact SHA256 8685d83814cc83bf1332309e5f971d0c50403569eb7b5699114bba70f3cff1bc. Inputs unchanged. Candidate archive SHA256 28c758ae8f33de5831ace81692cead4fdcd15b2177bc932aa725947b68e2b0c4 blob 2eca3371c509d6305f40641722e27c9975a931ac includes results, before/after, isolation, run and receipts. No verifier access before freeze. Original grading pending. Local adapted GPT-6.2 High current-session bridge, not independent API receipt.
