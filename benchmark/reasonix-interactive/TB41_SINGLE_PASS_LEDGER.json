@@ -56,10 +56,15 @@
       "status": "not_run",
       "public_artifact": 17074644531,
       "preflight": {
-        "status": "public_image_exported_not_local_preflighted",
-        "actual_model_requests": 0
+        "status": "passed_original_image_and_nested_sandbox",
+        "actual_model_requests": 0,
+        "archive_verified": true,
+        "original_rootfs_verified": true,
+        "bridge_blob": "575b526184001c0cc0cb22ded1a7d456a5c6a223",
+        "runner_blob": "937763c7f92f68353b94343b3fed55d6817f2833"
       },
-      "note": "Same-name historical Studio task; not a completely unseen project holdout."
+      "note": "Same-name historical Studio task; not a completely unseen project holdout.",
+      "version": "2.3.0"
     },
     {
       "name": "fin-saccr-rwa",
@@ -212,12 +217,19 @@
     },
     {
       "name": "production-planning",
-      "status": "not_run",
+      "status": "claimed",
       "public_artifact": 17076846272,
       "preflight": {
-        "status": "public_image_exported_not_local_preflighted",
-        "actual_model_requests": 0
-      }
+        "status": "passed_original_image_and_nested_sandbox",
+        "actual_model_requests": 0,
+        "archive_verified": true,
+        "original_rootfs_verified": true,
+        "bridge_blob": "575b526184001c0cc0cb22ded1a7d456a5c6a223",
+        "runner_blob": "937763c7f92f68353b94343b3fed55d6817f2833"
+      },
+      "version": "2.0.6",
+      "claim": "interactive-20261217-batch-006-production",
+      "attempts": 0
     },
     {
       "name": "protein-autointerp-disulfide",
@@ -384,10 +396,15 @@
       "status": "not_run",
       "public_artifact": 17075323235,
       "preflight": {
-        "status": "public_image_exported_not_local_preflighted",
-        "actual_model_requests": 0
+        "status": "passed_original_image_and_nested_sandbox",
+        "actual_model_requests": 0,
+        "archive_verified": true,
+        "original_rootfs_verified": true,
+        "bridge_blob": "575b526184001c0cc0cb22ded1a7d456a5c6a223",
+        "runner_blob": "937763c7f92f68353b94343b3fed55d6817f2833"
       },
-      "note": "Same-name historical Studio task; not a completely unseen project holdout."
+      "note": "Same-name historical Studio task; not a completely unseen project holdout.",
+      "version": "2.5.0"
     },
     {
       "name": "wdm-design",
@@ -428,10 +445,11 @@
     "total": 66,
     "passed": 5,
     "failed": 0,
-    "not_run": 61,
+    "not_run": 60,
     "candidate_frozen": 0,
     "graded": 5,
-    "coverage_percent": 7.575757575757576
+    "coverage_percent": 7.575757575757576,
+    "claimed": 1
   },
   "continuation": {
     "policy": "one actual Agent execution per task; no replacement after first candidate; separately record infrastructure-only preflight and blocked tasks; never count preparation as a graded attempt",
@@ -485,6 +503,7 @@
         "wal-recovery-ordering": 17075323235,
         "embedding-drift-monitor": 17074644531
       }
-    }
+    },
+    "batch_size": 3
   }
 }
