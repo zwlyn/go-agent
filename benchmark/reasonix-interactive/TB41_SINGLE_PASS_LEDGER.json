@@ -13,7 +13,7 @@
     },
     {
       "name": "batched-eval-parity",
-      "status": "not_run",
+      "status": "claimed",
       "version": "3.1.1",
       "public_artifact": 17095423406,
       "preflight": {
@@ -21,7 +21,10 @@
         "archive_sha256": "cad76d25c979281c8f8c0b0b40ba795edabc2c49bb3961c63151613e4c7bc629",
         "actual_model_requests": 0,
         "python": "3.11.16"
-      }
+      },
+      "claim": "interactive-20261217-batch012-batched",
+      "attempts": 0,
+      "runner_blob": "ec7b81a90379e7331827facf2b29ad50df66526e"
     },
     {
       "name": "biped-contact-dynamics",
@@ -248,7 +251,8 @@
       "reward": null,
       "candidate_archive": "benchmark/reasonix-interactive/runs/ks-solver-cpp-001/candidate.tar.xz",
       "candidate_archive_sha256": "8240ad2ad8f777a0ef374f1b0538175db211890c13021940d0e966aaf445a08c",
-      "note": "First actual invocation exit 0. Fourier/Chebyshev disk solver, CNAB2 time discretization; independent manufactured sinusoidal oracle test relative MSE 3.95392e-15, max error 1.23185e-07; original oracle unavailable during agent execution. No hidden verifier accessed before freeze."
+      "note": "First actual invocation exit 0. Fourier/Chebyshev disk solver, CNAB2 time discretization; independent manufactured sinusoidal oracle test relative MSE 3.95392e-15, max error 1.23185e-07; original oracle unavailable during agent execution. No hidden verifier accessed before freeze.",
+      "candidate_commit": "e383749740e8d60785a408365679fe80c867adee"
     },
     {
       "name": "kv-live-surgery",
@@ -601,11 +605,12 @@
     "total": 66,
     "passed": 7,
     "failed": 4,
-    "not_run": 54,
+    "not_run": 53,
     "candidate_frozen": 1,
     "graded": 11,
     "coverage_percent": 16.666666666666668,
-    "infrastructure_failures": 1
+    "infrastructure_failures": 1,
+    "claimed": 1
   },
   "continuation": {
     "policy": "one actual Agent execution per task; no replacement after first candidate; separately record infrastructure-only preflight and blocked tasks; never count preparation as a graded attempt",
