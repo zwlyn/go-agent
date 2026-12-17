@@ -13,7 +13,15 @@
     },
     {
       "name": "batched-eval-parity",
-      "status": "not_run"
+      "status": "not_run",
+      "version": "3.1.1",
+      "public_artifact": 17095423406,
+      "preflight": {
+        "status": "verified_public_archive_and_readonly_rootfs_nested_sandbox_probe",
+        "archive_sha256": "cad76d25c979281c8f8c0b0b40ba795edabc2c49bb3961c63151613e4c7bc629",
+        "actual_model_requests": 0,
+        "python": "3.11.16"
+      }
     },
     {
       "name": "biped-contact-dynamics",
@@ -45,7 +53,15 @@
     },
     {
       "name": "data-anonymization",
-      "status": "not_run"
+      "status": "not_run",
+      "version": "2.1.1",
+      "public_artifact": 17097185016,
+      "preflight": {
+        "status": "verified_public_archive_and_readonly_rootfs_nested_sandbox_probe",
+        "archive_sha256": "67d7dc26bc0c3c49e2f777d7134d9273785fea3d732eed58091b9c2bd726e53f",
+        "actual_model_requests": 0,
+        "python": "3.12.3"
+      }
     },
     {
       "name": "distributed-dedup",
@@ -214,7 +230,15 @@
     },
     {
       "name": "ks-solver-cpp",
-      "status": "not_run"
+      "status": "not_run",
+      "version": "2.2.1",
+      "public_artifact": 17095253782,
+      "preflight": {
+        "status": "verified_public_archive_and_readonly_rootfs_nested_sandbox_probe",
+        "archive_sha256": "5e30a3aad9a670fc7de77b207498c20f23dba65d408ac503033d8c7b95c3493b",
+        "actual_model_requests": 0,
+        "python": "3.12.3"
+      }
     },
     {
       "name": "kv-live-surgery",
@@ -282,8 +306,9 @@
       "verifier_run": 49996248955,
       "verifier_artifact": 17088443202,
       "verifier_archive_sha256": "2b0c7026a9bfcf90629548092a6e4013ffbd93c1b787e9f3118b24fe94ca9de9",
-      "verifier_status": "exported_downloaded_local_execution_blocked",
-      "execution_blocker": "Privileged local container exec returned repeated ClientError on verifier extraction and even pwd. Read-only Python runtime remained available but uid=1000; frozen candidate root directory inaccessible, sudo unavailable, user namespace probe failed. No original verifier process launched. Resume original verifier only using exact immutable candidate and public rootfs; no second Agent execution."
+      "verifier_status": "running_original_local_verifier",
+      "recovery_artifact": 17096551876,
+      "recovery_run": 50013281721
     },
     {
       "name": "nextjs-performance",
@@ -572,7 +597,10 @@
   "continuation": {
     "policy": "one actual Agent execution per task; no replacement after first candidate; separately record infrastructure-only preflight and blocked tasks; never count preparation as a graded attempt",
     "next_queue": [
-      "mvcc-lsm-compaction"
+      "mvcc-lsm-compaction",
+      "ks-solver-cpp",
+      "batched-eval-parity",
+      "data-anonymization"
     ],
     "public_environment_export": {
       "commit": "981e251998930e55f2c74aa5bd7551e77a551db0",
@@ -610,14 +638,14 @@
       "priority": "finish frozen candidates before new tasks"
     },
     "next_public_environment_export": {
-      "run_id": 49991751973,
-      "commit": "16a61fd073f6c03374243d3ec3c85acae58f9a04",
-      "status": "success",
+      "run_id": 50013017432,
+      "commit": "0adf42590de5b490ed7d7e3dbcea130a7af46be2",
+      "status": "all_three_public_jobs_succeeded_recovery_job_failed_then_fixed",
       "includes_verifier": false,
       "artifacts": {
-        "foodstuff-beta-activity": 17088090177,
-        "fin-saccr-rwa": 17087627324,
-        "mvcc-lsm-compaction": 17086613761
+        "ks-solver-cpp": 17095253782,
+        "batched-eval-parity": 17095423406,
+        "data-anonymization": 17097185016
       }
     },
     "batch_size": 3,
