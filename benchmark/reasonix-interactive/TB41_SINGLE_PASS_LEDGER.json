@@ -239,7 +239,11 @@
       "candidate_archive": "benchmark/reasonix-interactive/runs/react-lead-form-001/source-delta.tar.xz",
       "candidate_archive_sha256": "049a318eabe123aa9c0e29d850f0db3da40bc0fa399b99db49d1f0d5c7d616b4",
       "full_local_delta_sha256": "3b059e30127cfa0838abc962de1b12dfba2d1627431b40ce087861b560587606",
-      "note": "First CLI exit 0; 9/9 self-authored development tests, tsc, npm build and submit passed; protected input unchanged. Source, generated outputs, before/after manifests, run and receipts frozen; derived dist files omitted from Git archive but their exact digests in after.json and local full delta ZIP. No original verifier accessed."
+      "note": "First CLI exit 0; 9/9 self-authored development tests, tsc, npm build and submit passed; protected input unchanged. Source, generated outputs, before/after manifests, run and receipts frozen; derived dist files omitted from Git archive but their exact digests in after.json and local full delta ZIP. No original verifier accessed.",
+      "candidate_commit": "131dc8d20ff5400aa1c7aa06e5d81659bdf02329",
+      "verifier_run": 49965752929,
+      "verifier_status": "image_build_started",
+      "report": "benchmark/reasonix-interactive/runs/react-lead-form-001/PRE_GRADE.md"
     },
     {
       "name": "retro-console-soc",
