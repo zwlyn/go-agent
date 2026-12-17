@@ -165,3 +165,6 @@ All three actual first Agent invocations completed normally and were frozen in G
 ## Batch 012 recovery and public environment checkpoint
 
 Local root privileges and namespace capability recovered. Exact previous MVCC delta, bridge and batch runner exported without execution in recovery run 50013281721 artifact 17096551876; initial recovery job in 50013017432 failed due to shallow-history lookup, replacement succeeded via checked-out immutable file hashes. Reverified previous public and verifier ZIP/internal checksums, all 14 declared MVCC file SHA256s from frozen manifests, staged and launched original local verifier, still running. No Agent rerun. Three new selected CPU tasks ks-solver-cpp 2.2.1, batched-eval-parity 3.1.1, data-anonymization 2.1.1 all public-only image export jobs passed (run 50013017432; artifacts 17095253782, 17095423406, 17097185016); all ZIP/internal checksum and nested read-only rootfs/network sandbox probes passed locally. No new model requests, no new scores at this checkpoint.
+
+
+Batch 012 adapter derived from verified original batch_runner.py; exact blob ec7b81a90379e7331827facf2b29ad50df66526e, syntax check passed. Original model and bridge unchanged. Claimed ks-solver-cpp before first launch; other new tasks not attempted. Local MVCC verifier still running.
