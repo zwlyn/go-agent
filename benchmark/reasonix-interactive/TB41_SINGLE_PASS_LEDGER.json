@@ -267,7 +267,8 @@
       "wall_seconds": 185.77,
       "reward": null,
       "candidate_archive": "benchmark/reasonix-interactive/runs/mvcc-lsm-compaction-001/source-delta.tar.xz",
-      "candidate_archive_sha256": "b5f3b890199f31cb7801f6ac81e08f9f104cedc5b2483998207d4ad6d8d7c826"
+      "candidate_archive_sha256": "b5f3b890199f31cb7801f6ac81e08f9f104cedc5b2483998207d4ad6d8d7c826",
+      "candidate_commit": "f10d8f46eaf6e99438a6a4a9a3736f55239ae14d"
     },
     {
       "name": "nextjs-performance",
