@@ -217,7 +217,7 @@
     },
     {
       "name": "production-planning",
-      "status": "claimed",
+      "status": "candidate_frozen",
       "public_artifact": 17076846272,
       "preflight": {
         "status": "passed_original_image_and_nested_sandbox",
@@ -229,7 +229,14 @@
       },
       "version": "2.0.6",
       "claim": "interactive-20261217-batch-006-production",
-      "attempts": 0
+      "attempts": 1,
+      "reward": null,
+      "requests": 5,
+      "delivered_requests": 4,
+      "tools": 7,
+      "wall_seconds": 193.425,
+      "report": "benchmark/reasonix-interactive/runs/production-planning-001/run.json",
+      "note": "Bridge response construction initially rejected malformed operator JSON; request waited past provider idle/retry window. Reasonix exited with HTTP 409 another round pending. No actual SQL output generated. First attempt frozen; not repeated. Infrastructure failure, not evidence of algorithm failure."
     },
     {
       "name": "protein-autointerp-disulfide",
@@ -446,10 +453,10 @@
     "passed": 5,
     "failed": 0,
     "not_run": 60,
-    "candidate_frozen": 0,
+    "candidate_frozen": 1,
     "graded": 5,
     "coverage_percent": 7.575757575757576,
-    "claimed": 1
+    "claimed": 0
   },
   "continuation": {
     "policy": "one actual Agent execution per task; no replacement after first candidate; separately record infrastructure-only preflight and blocked tasks; never count preparation as a graded attempt",

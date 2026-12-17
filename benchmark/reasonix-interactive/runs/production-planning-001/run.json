@@ -1,0 +1,36 @@
+{
+  "task": "production-planning",
+  "version": "2.0.6",
+  "attempts": 1,
+  "exit_code": 1,
+  "rounds_received": 5,
+  "rounds_delivered": 4,
+  "delivered_tool_calls": 7,
+  "wall_seconds": 193.425,
+  "original_input_hashes_unchanged": true,
+  "required_artifacts_present": 0,
+  "required_artifacts_total": 3,
+  "reward": null,
+  "official_harbor_run": false,
+  "issue": "Bridge response construction initially rejected malformed operator JSON; request waited past provider idle/retry window. Reasonix exited with HTTP 409 another round pending. No actual SQL output generated. First attempt frozen; not repeated. Infrastructure failure, not evidence of algorithm failure.",
+  "stdout_sha256": "3a60987a4ff6c664bd8d6424541bef450152910520b1925d0d42204d99739199",
+  "stderr_sha256": "2a9b2a6ac4c884e055df8f7f9b33622515cdfdd9b7efea6ecadbfc05b08d4b3f",
+  "before": {
+    "data/README_DBGW.md": "f4721d26f4d12d3f14316d88de8543f37b49f0a3047fba8b35cd6edb9821d656",
+    "data/config/connections.yaml": "2173383240b9c8025a0cb7cce5c0075b4dcd4f36701af494414b8f13f1ac7c52",
+    "data/dbgw.py": "dc006a897a14ce892760b02076baa5b62d0e9698d3b2d699cdb2839d91291346",
+    "data/erp.db": "5830a15f19cdcfe1d76b8ecb91f9c9bc776f2c19e7ccd1e6eb3b748953eedeb0",
+    "data/mes.db": "3ffd9bb6f4a4249530cc33f9bac002cae8389f277d77671603f23f55404eaf7f",
+    "data/wms.db": "6422435f1a4709bc13e8e3e71136527f186f9b5ba0fbc8e7bcf796d5d8f41702"
+  },
+  "after": {
+    "data/README_DBGW.md": "f4721d26f4d12d3f14316d88de8543f37b49f0a3047fba8b35cd6edb9821d656",
+    "data/config/connections.yaml": "2173383240b9c8025a0cb7cce5c0075b4dcd4f36701af494414b8f13f1ac7c52",
+    "data/dbgw.py": "dc006a897a14ce892760b02076baa5b62d0e9698d3b2d699cdb2839d91291346",
+    "data/erp.db": "5830a15f19cdcfe1d76b8ecb91f9c9bc776f2c19e7ccd1e6eb3b748953eedeb0",
+    "data/mes.db": "3ffd9bb6f4a4249530cc33f9bac002cae8389f277d77671603f23f55404eaf7f",
+    "data/wms.db": "6422435f1a4709bc13e8e3e71136527f186f9b5ba0fbc8e7bcf796d5d8f41702",
+    "output/audit.log": "e9d39eb828eb471a262db85e135e38885de4578222026f26cb86f0d2cc18c249"
+  },
+  "received_fifth_request_bytes": 85682
+}

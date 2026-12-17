@@ -114,3 +114,6 @@ First candidate 131dc8d20ff5400aa1c7aa06e5d81659bdf02329 preserved; original ver
 ## Batch of three, 2026-12-17
 
 User requests three tasks per run. Selected production-planning 2.0.6, WAL 2.5.0, embedding 2.3.0; all public artifact SHA256 and internal checksums verified, frozen CLI hash verified, nested bwrap probes passed. No verifier accessed. Exact existing bridge blob restored, local generic runner syntax checked, production first claim before launch. WAL and embedding are new Reasonix attempts but previously seen by project Studio. No new scores at this checkpoint. Keep task-declared artifacts only when staging separate verifiers.
+
+
+Production-planning first attempt terminated after 193.425s (5 received, 4 delivered, 7 calls). Operator reply JSON construction error and idle timeout/retry caused 409 another round pending. No required SQL files created, original input hashes unchanged. Candidate empty artifact set frozen before verifier; exact delivered round receipt hashes and report retained. Infrastructure issue, do not rerun Agent. Continue WAL and embedding.

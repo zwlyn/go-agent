@@ -1,0 +1,38 @@
+[
+  {
+    "status": "delivered",
+    "request_sha256": "89d2d72af45ed73cbc54f3fd1267ba87f42d18859b24809ee35e655f96842e4b",
+    "response_sha256": "cfcea8295dc34d8e7224bce1182f63c318098bfedac8c83974f043091471f646",
+    "request_bytes": 29540,
+    "tool_calls": 4,
+    "bridge_wait_ms": 19421,
+    "provider_usage": null
+  },
+  {
+    "status": "delivered",
+    "request_sha256": "372d88d301037475a97e9246b88565b06a946b05f9e1186fa8151d8bb7dd4561",
+    "response_sha256": "9d3b064afb4b6bdf04ba167c1605837188102a0013cd1e8bcc9c4af192e563a0",
+    "request_bytes": 43259,
+    "tool_calls": 1,
+    "bridge_wait_ms": 13069,
+    "provider_usage": null
+  },
+  {
+    "status": "delivered",
+    "request_sha256": "ba0ae783e228da05d79f0e38c3db1dcd331b98fecbf3a883223126f9411bbd22",
+    "response_sha256": "958682259504fe507f2c061318405924c6d4f2e092633b8860577bcb3777ad92",
+    "request_bytes": 47045,
+    "tool_calls": 1,
+    "bridge_wait_ms": 13675,
+    "provider_usage": null
+  },
+  {
+    "status": "delivered",
+    "request_sha256": "5dbd3022a6096c8494bfbcc9e8a92e03959c4adf91812db30a883779ce6ab602",
+    "response_sha256": "c7d3c53ccd86582bd15732f125589083e746d33b9cc490c3cd497a2d50352bcb",
+    "request_bytes": 78860,
+    "tool_calls": 1,
+    "bridge_wait_ms": 21318,
+    "provider_usage": null
+  }
+]
