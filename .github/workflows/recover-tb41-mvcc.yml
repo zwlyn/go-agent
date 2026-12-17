@@ -1,0 +1,35 @@
+name: Recover frozen MVCC candidate and bridge
+on:
+  push:
+    branches: [benchmark/reasonix-tb41-single-pass]
+    paths: [.github/workflows/recover-tb41-mvcc.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 69c31e00b956c1eba2de41e639e0257aae6873e1
+          persist-credentials: false
+      - name: Copy existing files and verify immutable object hashes
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/recovery"
+          p=benchmark/reasonix-interactive
+          cp "$p/runs/mvcc-lsm-compaction-001/source-delta.tar.xz" "$p/bridge.py" "$p/batch_runner.py" "$RUNNER_TEMP/recovery/"
+          cd "$RUNNER_TEMP/recovery"
+          test "$(git hash-object source-delta.tar.xz)" = 3c4104b09d6987800a07520f92b778b66b76377b
+          test "$(git hash-object bridge.py)" = 575b526184001c0cc0cb22ded1a7d456a5c6a223
+          test "$(git hash-object batch_runner.py)" = 937763c7f92f68353b94343b3fed55d6817f2833
+          echo 'b5f3b890199f31cb7801f6ac81e08f9f104cedc5b2483998207d4ad6d8d7c826  source-delta.tar.xz' | sha256sum -c -
+          sha256sum source-delta.tar.xz bridge.py batch_runner.py > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tb41-recovery-mvcc-immutable
+          path: ${{ runner.temp }}/recovery
+          if-no-files-found: error
+          retention-days: 30
