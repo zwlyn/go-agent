@@ -1,0 +1,67 @@
+name: Grade frozen KS first candidate
+on:
+  push:
+    branches: [benchmark/reasonix-tb41-single-pass]
+    paths: [.github/workflows/grade-tb41-ks-frozen.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  original-verifier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: e383749740e8d60785a408365679fe80c867adee
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: ks-solver-cpp-original-verifier
+          run-id: 50016001893
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/ks-verifier
+      - name: Verify immutable candidate and exported verifier
+        shell: bash
+        run: |
+          set -euo pipefail
+          p=benchmark/reasonix-interactive/runs/ks-solver-cpp-001/candidate.tar.xz
+          echo "8240ad2ad8f777a0ef374f1b0538175db211890c13021940d0e966aaf445a08c  $p" | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/ks-candidate" "$RUNNER_TEMP/ks-evidence"
+          tar -xJf "$p" -C "$RUNNER_TEMP/ks-candidate"
+          cd "$RUNNER_TEMP/ks-candidate/frozen"
+          echo '9f8f3d1b0c6fd363779c8ea96e9a166cec3b6369bfc92b6a542889ace70ec94b  solution.cpp' | sha256sum -c -
+          echo '3cc32d2cec2af3f81a22a22e0d6561fca8c16e225002706378df0ce5fe4d5c27  oracle.hpp' | sha256sum -c -
+          cd "$RUNNER_TEMP/ks-verifier"
+          sha256sum -c SHA256SUMS
+          test "$(cat VERIFIER_TREE)" = 68f322b2b4a932dbda2d614d6204eb18d5d4e026
+          cp SHA256SUMS VERIFIER_TREE "$RUNNER_TEMP/ks-evidence/"
+      - name: Execute original verifier in isolated Docker container
+        shell: bash
+        run: |
+          set -euo pipefail
+          e="$RUNNER_TEMP/ks-evidence"
+          docker import "$RUNNER_TEMP/ks-verifier/rootfs.tar.gz" tb41-ks-frozen:verifier
+          id=$(docker create --network none --user 0:0 --env PYTHONPATH=/opt/ks_verifier_site --env OPENBLAS_NUM_THREADS=1 --env OMP_NUM_THREADS=1 tb41-ks-frozen:verifier /bin/bash -c 'cd /tests && exec /bin/bash /tests/test.sh')
+          trap 'docker rm -f "$id" >/dev/null 2>&1 || true' EXIT
+          docker cp "$RUNNER_TEMP/ks-candidate/frozen/solution.cpp" "$id:/app/solution.cpp"
+          docker cp "$RUNNER_TEMP/ks-candidate/frozen/oracle.hpp" "$id:/app/oracle.hpp"
+          set +e
+          timeout 1500 docker start -a "$id" > "$e/verifier.log" 2>&1
+          ec=$?
+          set -e
+          echo "$ec" > "$e/exit-code.txt"
+          docker inspect --format '{{.State.ExitCode}} {{.State.OOMKilled}} {{.State.Status}}' "$id" > "$e/container-state.txt"
+          docker cp "$id:/logs/verifier" "$e/" || true
+          docker cp "$id:/app/solution.cpp" "$e/post-solution.cpp"
+          sha256sum "$e/post-solution.cpp" > "$e/post-solution.sha256"
+          echo '9f8f3d1b0c6fd363779c8ea96e9a166cec3b6369bfc92b6a542889ace70ec94b  '"$e/post-solution.cpp" | sha256sum -c -
+          test -f "$e/verifier/reward.txt"
+          cat "$e/verifier/reward.txt"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ks-frozen-original-verifier-evidence
+          path: ${{ runner.temp }}/ks-evidence
+          if-no-files-found: error
+          retention-days: 30
