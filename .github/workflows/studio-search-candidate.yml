@@ -1,0 +1,98 @@
+name: Studio search verification and Windows candidate
+on:
+  push:
+    branches: [build/studio-search-a4d52afe]
+    paths: [.github/workflows/studio-search-candidate.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    env:
+      SOURCE_TREE: b20735626f87af581dd8e5d6e0a0ca3fc09696cd
+      SOURCE_DIR: DeepSeek-Reasonix-studio/DeepSeek-Reasonix-studio
+      BASELINE_SHA: a4d52afe8ef1cba11bd4b4104c63083a7d9c9143
+      CSC_IDENTITY_AUTO_DISCOVERY: "false"
+      REASONIX_GOARCH: amd64
+      REASONIX_VERSION: 0.0.2-search
+    steps:
+      - name: Enable long paths
+        shell: bash
+        run: git config --global core.longpaths true
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Verify source and reconstruct product root
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse "HEAD:$SOURCE_DIR")" = "$SOURCE_TREE"
+          tree=$(git rev-parse "HEAD:$SOURCE_DIR")
+          synthetic=$(printf 'Studio search source %s\n' "$BASELINE_SHA" | git -c user.name=Build -c user.email=build@example.invalid commit-tree "$tree")
+          git config --local core.autocrlf false
+          git checkout --force --detach "$synthetic"
+          test "$(git rev-parse 'HEAD^{tree}')" = "$SOURCE_TREE"
+          test -z "$(git status --porcelain)"
+          mkdir -p "$RUNNER_TEMP/reasonix-release"
+          git archive --format=zip --prefix=ReasonixStudio-source/ -o "$RUNNER_TEMP/reasonix-release/ReasonixStudio-source-a4d52afe.zip" HEAD
+      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e
+        with:
+          go-version: "1.26.11"
+          cache: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
+        with:
+          version: 10
+          run_install: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: "24"
+      - name: Build production SPA
+        working-directory: desktop/frontend-next
+        shell: bash
+        run: pnpm install --frozen-lockfile && pnpm build
+      - name: Build Go host and pinned computer driver
+        working-directory: desktop/electron
+        shell: bash
+        run: pnpm install --frozen-lockfile && pnpm run build:host
+      - name: Build unsigned NSIS x64 installer
+        working-directory: desktop/electron
+        shell: bash
+        run: pnpm exec electron-builder --win nsis --x64 --publish never -c.extraMetadata.version=0.0.2-search
+      - name: Locate exact installer and smoke test native installation
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $installers = @(Get-ChildItem dist -Filter '*installer.exe' -File)
+          if ($installers.Count -ne 1) { throw "Expected exactly one installer, found $($installers.Count)" }
+          & ./scripts/install-smoke.ps1 -Installer $installers[0].FullName -Architecture amd64
+          if ($LASTEXITCODE -ne 0) { throw "Install smoke failed" }
+          Copy-Item $installers[0].FullName "$env:RUNNER_TEMP/reasonix-release/ReasonixStudio-search-windows-amd64-installer.exe"
+          $files = Get-ChildItem "$env:RUNNER_TEMP/reasonix-release" -File
+          $files | ForEach-Object { "$((Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower())  $($_.Name)" } | Set-Content "$env:RUNNER_TEMP/reasonix-release/SHA256SUMS.txt"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ReasonixStudio-search-windows-amd64
+          path: ${{ runner.temp }}/reasonix-release/
+          if-no-files-found: error
+          retention-days: 30
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e
+        with:
+          go-version: "1.26.11"
+          cache: false
+      - name: Verify candidate tree and run repository checks
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD:DeepSeek-Reasonix-studio/DeepSeek-Reasonix-studio)" = "b20735626f87af581dd8e5d6e0a0ca3fc09696cd"
+          sudo apt-get update
+          sudo apt-get install -y bubblewrap ripgrep
+          cd DeepSeek-Reasonix-studio/DeepSeek-Reasonix-studio/
+          go test -count=1 -timeout=18m ./internal/tools/builtin/ ./internal/assembly/boot/ ./internal/state/history/ ./internal/state/historycatalog/ ./internal/base/retrieval/
