@@ -52,6 +52,7 @@ import { useRate, useTrail } from "./num";
 import { useCompactNow } from "./CompactNow";
 import { DOCK, Gutter } from "./Gutter";
 import { Find } from "./Find";
+import { useConversationPane } from "./ConversationSearch";
 import { useFind } from "./usefind";
 import { RunAnalysis } from "./RunAnalysis";
 import { useBrowserTabs } from "./BrowserPanel";
@@ -446,6 +447,7 @@ function PaneView({ port, hub, rt, title, active, visible, sideHost, side, onFoc
   });
 
   const find = useFind(s.items, findPulse, active, useCallback(() => showView("flow"), [showView]), findTogglePulse);
+  useConversationPane(active, { path: rt.sessionPath || status?.sessionPath || "", root: rt.root, host: rt.host, title, items: s.items }, find.locate);
   useHistorySearch(historyPaging, find.open, find.query);
 
   const onRunDetail = useCallback(() => showView("analysis"), [showView]);

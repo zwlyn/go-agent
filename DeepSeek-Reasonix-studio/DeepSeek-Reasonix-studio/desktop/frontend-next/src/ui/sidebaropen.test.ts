@@ -5,7 +5,7 @@ import { useSidebarOpen, type SidebarOpenRequest } from "./sidebaropen";
 
 /** The sidebar's two ways of landing: a conversation already on screen returns
  *  its pane to the reading view, and one that is not opens a new pane. */
-function harness(runtimes: { id: string; sessionPath?: string }[]) {
+function harness(runtimes: { id: string; sessionPath?: string; host?: string }[]) {
   const openPane = vi.fn(async (_req: SidebarOpenRequest) => undefined);
   const setActive = vi.fn();
   const requests: Record<string, { to: string; n: number }>[] = [];
@@ -57,4 +57,11 @@ describe("picking a conversation from the sidebar", () => {
     });
     expect(h.openPane).toHaveBeenCalledWith({ root: "/work" });
   });
+});
+
+it("does not switch to a remote pane with the same path as a local search result", async () => {
+  const h = harness([{ id: "r", host: "remote", sessionPath: "/s/a" }]);
+  await act(async () => { await h.open({ sessionPath: "/s/a" }); });
+  expect(h.openPane).toHaveBeenCalledWith({ sessionPath: "/s/a" });
+  expect(h.setActive).not.toHaveBeenCalled();
 });
