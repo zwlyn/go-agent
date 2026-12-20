@@ -30,6 +30,12 @@ From the Reasonix root with Go 1.26.11:
 
 The local boot suite also reported nine failures, including Unix socket permission errors, write controls and egress checks. These do not establish a product regression or a pass. Recheck on an independent runner. The dedicated history packages and all selected Studio tests passed.
 
-## Next verification
+## Independent CI verification (2026-12-20)
 
-Keep the change off main until the outstanding repository checks pass. Re-run the two Go packages on a Linux runner with working bubblewrap isolation. Smoke-test Ctrl+K in a Windows candidate using a fresh reply containing a table, a previously closed session and a reused pane. Build the candidate from the PR tree separately from the frozen baseline.
+- Candidate product tree: `b20735626f87af581dd8e5d6e0a0ca3fc09696cd`; product commit: `a4d52afe8ef1cba11bd4b4104c63083a7d9c9143`.
+- [GitHub Actions run 50616765307](https://github.com/zwlyn/go-agent/actions/runs/50616765307) tested that exact product tree and passed both jobs.
+- Linux job 156185192005: all five Go packages passed, including builtin and boot in which the local sandbox and network checks had failed.
+- Windows job 156185191840: production SPA, Go host, x64 NSIS installer, native installation smoke and artifact upload all passed. Installer is unsigned; the Windows smoke covered installation, not the live Ctrl+K workflow. The search workflow itself was covered by the 264 selected frontend tests, including the cross-session and live-reply interactions.
+- [Windows artifact 17362705789](https://github.com/zwlyn/go-agent/actions/runs/50616765307/artifacts/17362705789) contains the installer, source archive and checksums. Artifact ZIP SHA-256: `968d442a0fb2837913e664d2eb17d3647e8548c4448663465556f45805991419`. Expiry: 2027-01-19.
+
+The outstanding independent Linux gate is now green. Merge the tested product tree (this documentation update changes only PROJECT_STATE.md) through PR #7, with head identity checked. Keep all frozen benchmark commits, results and packaging unchanged. User-machine Windows search acceptance remains a useful follow-up; do not claim it was performed by installation smoke.
