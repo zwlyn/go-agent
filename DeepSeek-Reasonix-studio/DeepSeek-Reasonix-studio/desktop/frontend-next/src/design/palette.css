@@ -55,3 +55,9 @@
 .palette-help { justify-content: space-between; gap: 12px; }
 .palette-hit > small[data-inline] { margin-inline-start: 0; }
 .palette-dot[data-run="none"] { background: transparent; }
+.palette-hit[data-passage] { height: auto; min-height: 54px; padding-block: 6px; }
+.palette-hit[data-passage] > span { flex: 1; }
+.palette-hit[data-passage] > small { max-width: 35%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.palette-hit em { display: block; overflow: hidden; text-overflow: ellipsis; color: var(--muted); font: var(--w-reg) var(--fs-meta)/1.5 var(--ui); }
+.palette-hit mark { color: var(--text); background: color-mix(in srgb, var(--focus) 24%, transparent); }
+.palette-status { padding: 8px 16px; color: var(--muted); font: var(--w-reg) var(--fs-meta)/1.5 var(--ui); }

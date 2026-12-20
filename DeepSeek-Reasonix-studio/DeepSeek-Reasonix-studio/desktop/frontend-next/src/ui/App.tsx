@@ -47,6 +47,7 @@ import { useMachineBooks } from "./machinebooks";
 import { usePaint } from "./paint";
 import { useZoomKeys } from "./zoomkeys";
 import { rememberActivePane, savedActivePane } from "./activepane";
+import { ConversationSearch } from "./ConversationSearch";
 import { Sidebar } from "./Sidebar";
 import { PeerThreadsProvider } from "./peerthreads";
 import { WallpaperStage } from "./WallpaperStage";import { useAddWorkspace } from "./addws";
@@ -551,6 +552,7 @@ export function App({ hub }: { hub: HubPort }) {
 
   return (
     <CompositionNewContext.Provider value={(id) => {const rt=runtimes.find((v)=>v.id===active);void (rt?.host?openRemotePane(rt.host,rt.root,undefined,id):openPane({root:newSessionRoot,agentComposition:id})).catch(fail);}}>
+    <ConversationSearch active={active}>
     <PeerThreadsProvider port={activePort} hub={hub} onOpen={openPeerSession}>
     <div
       className="app"
@@ -791,6 +793,7 @@ export function App({ hub }: { hub: HubPort }) {
       <StopHint armed={stopArmed} />
     </div>
     </PeerThreadsProvider>
+    </ConversationSearch>
     </CompositionNewContext.Provider>
   );
 }

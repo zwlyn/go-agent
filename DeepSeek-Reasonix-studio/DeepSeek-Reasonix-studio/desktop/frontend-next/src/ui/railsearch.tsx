@@ -1,7 +1,6 @@
 import { StudioIcon } from "./StudioIcon";
-import { type ReactNode, createContext, useContext, useEffect, useRef, useState } from "react";
+import { type ReactNode, createContext, useContext, useEffect, useState } from "react";
 import { t } from "../i18n";
-import { chord } from "./keys";
 
 // The rail is a list of machines, so the box at the top of it asks the whole
 // list. It owns the word and publishes it; both lists read it. Lifting the state
@@ -14,26 +13,13 @@ export const useRailQuery = () => useContext(RailQuery).trim().toLowerCase();
 
 export function RailSearch({ children, resetKey }: { children: ReactNode; resetKey?: unknown }) {
   const [q, setQ] = useState("");
-  const find = useRef<HTMLInputElement>(null);
   useEffect(() => { setQ(""); }, [resetKey]);
-
-  useEffect(() => {
-    const onKey = (ev: KeyboardEvent) => {
-      if (ev.key !== "k" || !(ev.metaKey || ev.ctrlKey)) return;
-      ev.preventDefault();
-      find.current?.focus();
-      find.current?.select();
-    };
-    addEventListener("keydown", onKey);
-    return () => removeEventListener("keydown", onKey);
-  }, []);
 
   return (
     <>
       <div className="wsfind" data-query={q ? "" : undefined}>
         <StudioIcon name="search" />
         <input
-          ref={find}
           type="search"
           value={q}
           onChange={(ev) => setQ(ev.target.value)}
@@ -41,7 +27,6 @@ export function RailSearch({ children, resetKey }: { children: ReactNode; resetK
           placeholder={t("chat.search_sessions_or_projects")}
           aria-label={t("chat.search_sessions_or_projects")}
         />
-        <kbd hidden={!!q}>{chord("K")}</kbd>
         <button className="clr" hidden={!q} onClick={() => setQ("")} aria-label={t("common.clear")}>
           <StudioIcon name="close" />
         </button>

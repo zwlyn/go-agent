@@ -750,7 +750,7 @@ export function fromHistory(msgs: HistoryMessage[], options: { snapshot?: string
             continue;
           }
           if (!part.text && !reasoning) continue;
-          out.push({ t: "say", id: allocate(), text: part.text, reasoning, done: true, model: m.modelRef, thoughtMs: reasoning ? m.thoughtMs : undefined });
+          out.push({ t: "say", id: allocate(), msgIndex: m.msgIndex, text: part.text, reasoning, done: true, model: m.modelRef, thoughtMs: reasoning ? m.thoughtMs : undefined });
           reasoning = undefined;
         }
         out.push(...worked(m.workDurationMs, turnStart).map((item) => options.snapshot ? { ...item, id: allocate() } : item));

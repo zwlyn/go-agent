@@ -1,11 +1,13 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useModalFocus } from "./useModalFocus";
-import type { TreeWorkspace } from "../port/hub";
+import { Preview, sessionKey, usePaletteText } from "./paletteText";
+import type { Passage } from "./ConversationSearch";
+import type { HubPort, TreeWorkspace } from "../port/hub";
 import { t } from "../i18n";
 import { StudioIcon, type StudioIconName } from "./StudioIcon";
 import { ageWord } from "./SessionAge";
 
-/** One thing the palette can do. Sessions are found by title; a command is
+/** One thing the palette can do. A command is
  *  found by its own words and by the terms someone would reach for instead,
  *  which is why keywords are carried rather than matched against the label. */
 export interface Command {
@@ -38,6 +40,8 @@ const PREFIX_OF: Record<Exclude<Scope, "">, string> = { actions: ">", sessions: 
 interface Props {
   open: boolean;
   onClose: () => void;
+  hub?: Pick<HubPort, "searchHistory">;
+  onMatch?: (match: Passage) => void;
   commands: Command[];
   tree: PaletteWorkspace[];
   onOpenSession: (path: string, workspace: PaletteWorkspace) => void;
@@ -52,6 +56,7 @@ interface Hit {
   label: string;
   icon: StudioIconName;
   note?: string;
+  snippet?: string;
   alert?: boolean;
   dot?: "running" | "halt" | "none";
   inline?: boolean;
@@ -77,10 +82,10 @@ function remember(key: string) {
   } catch {}
 }
 
-export function Palette({ open, onClose, commands, tree, onOpenSession, settings = [], onOpenSetting, runOf }: Props) {
+export function Palette({ open, onClose, hub, onMatch, commands, tree, onOpenSession, settings = [], onOpenSetting, runOf }: Props) {
   const [query, setQuery] = useState("");
   const [scope, setScope] = useState<Scope>("");
-  const [at, setAt] = useState(0);
+  const [selection, select] = useState<string | null>(null);
   const box = useRef<HTMLInputElement>(null);
   const list = useRef<HTMLDivElement>(null);
   const sheet = useRef<HTMLDivElement>(null);
@@ -92,10 +97,12 @@ export function Palette({ open, onClose, commands, tree, onOpenSession, settings
     if (!open) return;
     setQuery("");
     setScope("");
-    setAt(0);
+    select(null);
     box.current?.focus();
   }, [open]);
 
+  const needle = open && (scope === "" || scope === "sessions") ? query.trim() : "";
+  const { matches, note } = usePaletteText(hub, needle, tree);
   const groups = useMemo(() => {
     const q = query.trim().toLowerCase();
     const wants = (kind: Exclude<Scope, "">) => scope === "" || scope === kind;
@@ -105,16 +112,26 @@ export function Palette({ open, onClose, commands, tree, onOpenSession, settings
       : [];
     const sessions: Hit[] = [];
     if (wants("sessions")) {
+      for (const [key, match] of matches) {
+        sessions.push({
+          key, label: match.title, icon: "clock", snippet: match.snippet,
+          note: [match.project, t(match.role === "user" ? "chat.find_scope_user" : "chat.find_scope_reply")].filter(Boolean).join(" · "),
+          run: () => onMatch?.(match),
+        });
+      }
+      const titles: Hit[] = [];
       for (const workspace of tree) {
         for (const session of workspace.sessions) {
-          if (sessions.length >= LIMIT) break;
+          if (titles.length >= (q ? 20 : LIMIT)) break;
+          const key = sessionKey(session.path, workspace.host);
+          if (matches.has(key)) continue;
           const title = session.title || session.name;
           if (q && !`${title} ${workspace.name} ${workspace.host ?? ""}`.toLowerCase().includes(q)) continue;
           const run = runOf?.(session.runtimeId);
           const dot = run === "running" || run === "halt" ? run : undefined;
           const age = !dot && session.lastActiveAt ? ageWord(session.lastActiveAt, Date.now()) : "";
-          sessions.push({
-            key: `s:${workspace.host ?? ""}:${session.path}`,
+          titles.push({
+            key,
             label: title,
             icon: "clock",
             dot: dot ?? "none",
@@ -124,6 +141,9 @@ export function Palette({ open, onClose, commands, tree, onOpenSession, settings
           });
         }
       }
+      const exact = titles.filter((h) => h.label.toLowerCase() === q);
+      sessions.unshift(...exact);
+      sessions.push(...titles.filter((h) => h.label.toLowerCase() !== q));
     }
     const found: Hit[] = wants("settings") && (q || scope === "settings")
       ? settings.filter((x) => !q || `${x.label} ${x.keywords} ${x.path}`.toLowerCase().includes(q)).slice(0, LIMIT)
@@ -153,12 +173,12 @@ export function Palette({ open, onClose, commands, tree, onOpenSession, settings
       }
     }
     return ordered.filter((g) => g.hits.length > 0);
-  }, [commands, tree, settings, query, scope, onOpenSession, onOpenSetting, runOf]);
+  }, [matches, onMatch, commands, tree, settings, query, scope, onOpenSession, onOpenSetting, runOf]);
 
   const flat = useMemo(() => groups.flatMap((g) => g.hits), [groups]);
   // A cursor past the end of a shorter list selects nothing and Enter does
   // nothing, which reads as the palette having stopped working.
-  const cursor = flat.length === 0 ? -1 : Math.min(at, flat.length - 1);
+  const cursor = flat.length === 0 ? -1 : Math.max(0, flat.findIndex((hit) => hit.key === selection));
 
   const pick = useCallback(
     (hit: Hit | undefined) => {
@@ -196,14 +216,15 @@ export function Palette({ open, onClose, commands, tree, onOpenSession, settings
                 setScope(PREFIX[value]);
                 setQuery("");
               } else setQuery(value);
-              setAt(0);
+              select(null);
             }}
             onKeyDown={(e) => {
+              if (e.nativeEvent.isComposing || e.keyCode === 229) return;
               if (e.key === "Escape") return onClose();
               if (e.key === "Tab") {
                 e.preventDefault();
                 setScope((current) => SCOPES[(SCOPES.indexOf(current) + 1) % SCOPES.length]);
-                setAt(0);
+                select(null);
                 return;
               }
               if (e.key === "Backspace" && query === "" && scope !== "") {
@@ -219,7 +240,7 @@ export function Palette({ open, onClose, commands, tree, onOpenSession, settings
               e.preventDefault();
               if (flat.length === 0) return;
               const step = e.key === "ArrowDown" ? 1 : -1;
-              setAt((n) => (Math.min(n, flat.length - 1) + step + flat.length) % flat.length);
+              select(flat[(cursor + step + flat.length) % flat.length].key);
             }}
           />
           <kbd className="palette-esc" aria-hidden="true">Esc</kbd>
@@ -227,7 +248,7 @@ export function Palette({ open, onClose, commands, tree, onOpenSession, settings
         <div className="palette-chips" role="group" aria-label={t("app.search_scope")}>
           {(["actions", "sessions", "settings"] as const).map((kind) => (
             <button key={kind} type="button" className="palette-chip" data-action="palette.scope" data-value={kind} aria-pressed={scope === kind}
-              onClick={() => { setScope(scope === kind ? "" : kind); setAt(0); box.current?.focus(); }}>
+              onClick={() => { setScope(scope === kind ? "" : kind); select(null); box.current?.focus(); }}>
               <b>{PREFIX_OF[kind]}</b>{t(SCOPE_LABEL[kind])}
             </button>
           ))}
@@ -240,20 +261,22 @@ export function Palette({ open, onClose, commands, tree, onOpenSession, settings
                 <button
                   key={hit.key}
                   className="palette-hit"
+                  data-passage={hit.snippet ? "" : undefined}
                   data-action="palette.pick"
                   data-target={hit.key}
                   aria-selected={flat[cursor]?.key === hit.key}
-                  onMouseMove={() => setAt(flat.findIndex((h) => h.key === hit.key))}
+                  onMouseMove={() => select(hit.key)}
                   onClick={() => pick(hit)}
                 >
                   {hit.dot ? <i className="palette-dot" data-run={hit.dot} aria-hidden="true" /> : <StudioIcon name={hit.icon} />}
-                  <span>{hit.label}</span>
+                  <span>{hit.label}{hit.snippet && <Preview text={hit.snippet} query={needle} />}</span>
                   {hit.note && <small data-alert={hit.alert ? "" : undefined} data-inline={hit.inline ? "" : undefined}>{hit.note}</small>}
                 </button>
               ))}
             </div>
           ))}
-          {flat.length === 0 && <div className="palette-empty">{t("app.nothing_matches")}</div>}
+          {note && <div className="palette-status" role="status">{note}</div>}
+          {!note && flat.length === 0 && <div className="palette-empty">{t(scope === "sessions" ? "common.nothing_matches" : "app.nothing_matches")}</div>}
         </div>
         <div className="palette-help"><span>{t("app.palette_keys")}</span><span>{t("app.palette_scopes")}</span></div>
       </div>

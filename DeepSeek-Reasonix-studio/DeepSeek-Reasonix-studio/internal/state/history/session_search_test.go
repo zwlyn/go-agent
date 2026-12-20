@@ -3,6 +3,7 @@ package history
 import (
 	"context"
 	"path/filepath"
+	"strings"
 	"testing"
 	"time"
 
@@ -40,7 +41,7 @@ func TestSearchSessionsFindsWordsInAnyIndexedWorkspaceOncePerSession(t *testing.
 	second := filepath.Join(b, "beta.jsonl")
 	saveSession(t, first,
 		provider.Message{Role: provider.RoleUser, Content: "how do we rotate the zebra credentials?"},
-		provider.Message{Role: provider.RoleAssistant, Content: "Rotate the zebra credentials monthly."})
+		provider.Message{Role: provider.RoleAssistant, Content: "Rotate the zebra credentials monthly.\n\n| 项目 |\n| --- |\n| 存在纯销为0 |"})
 	saveSession(t, second, provider.Message{Role: provider.RoleUser, Content: "zebra stripes are unrelated here"})
 	processHistoryCatalog.register([]historycatalog.Root{
 		{Path: a, Source: "project", Scope: "project", WorkspaceRoot: a},
@@ -76,6 +77,14 @@ func TestSearchSessionsFindsWordsInAnyIndexedWorkspaceOncePerSession(t *testing.
 	}
 	if hits[0].Path != first {
 		t.Fatalf("the session matching both words should rank first, got %s", hits[0].Path)
+	}
+	chinese, err := SearchSessions(ctx, "纯销", 10)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(chinese) != 1 || chinese[0].Path != first || chinese[0].Role != provider.RoleAssistant ||
+		chinese[0].MessageIndex != 1 || !strings.Contains(chinese[0].Snippet, "纯销") {
+		t.Fatalf("expected the indexed table in the assistant reply, got %#v", chinese)
 	}
 	if _, err := SearchSessions(ctx, "  ", 10); err == nil {
 		t.Fatal("an empty query must be refused")

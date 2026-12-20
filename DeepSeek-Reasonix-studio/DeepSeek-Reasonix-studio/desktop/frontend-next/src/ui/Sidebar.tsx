@@ -1,7 +1,7 @@
 import { FEEDBACK_RETIRED } from "../feedbackchannel";
 import { SidebarTools } from "./SidebarTools";
 import { FeedbackBadge, feedbackEntryTab } from "./feedbackentry";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useContext, useEffect, useMemo, useRef, useState } from "react";
 import { t } from "../i18n";
 import logoWordmark from "../assets/logo-wordmark.svg";
 import type { ApprovalMode } from "../port/port";
@@ -19,6 +19,7 @@ import { UpdateNotice } from "./UpdateNotice";
 import { useHiddenHosts } from "../state/remotehide";
 import { useSidebarFolds } from "../state/sidebarFolds";
 import { chord } from "./keys";
+import { LocatePassage } from "./ConversationSearch";
 import { Palette, type Command } from "./Palette";
 import { Workspaces } from "./Workspaces";
 import { OpenProject } from "./OpenProject";
@@ -137,6 +138,7 @@ export function Sidebar({
 }: Props) {
   const [railScope, setRailScope] = useState<SessionScope>("all");
 
+  const locate = useContext(LocatePassage);
   const [palette, setPalette] = useState(false);
   const [projectPicker, setProjectPicker] = useState(false);
   const [recent, setRecent] = useState(false);
@@ -280,6 +282,11 @@ export function Sidebar({
         reachable by the shortcut that opens this. */}
     <Palette
       open={palette}
+      hub={hub}
+      onMatch={(match) => {
+        if (match.itemId) return locate(match);
+        void onOpen({ root: match.root, sessionPath: match.path }).then(() => locate(match)).catch(onError);
+      }}
       onClose={() => setPalette(false)}
       commands={commands}
       tree={paletteTree}

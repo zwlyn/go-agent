@@ -7,6 +7,7 @@ export interface SidebarOpenRequest {
 }
 
 export interface SidebarRuntime {
+  host?: string;
   id: string;
   sessionPath?: string;
 }
@@ -27,7 +28,7 @@ export function useSidebarOpen<V extends string>(
 ) {
   return useCallback(
     (req: SidebarOpenRequest): Promise<void> => {
-      const held = req.sessionPath ? runtimes.find((rt) => rt.sessionPath === req.sessionPath) : undefined;
+      const held = req.sessionPath ? runtimes.find((rt) => !rt.host && rt.sessionPath === req.sessionPath) : undefined;
       if (!held) {
         // The caller awaits this to know an open failed; `void` here would
         // swallow the rejection and leave the row stuck on its old selection.
