@@ -92,24 +92,28 @@ func (a *Agent) noteVerificationOutcome(passed bool) {
 	if !a.effortEscalation || a.turn.verifyFailures < 2 {
 		return
 	}
-	if a.autoEffort.Load() != nil {
-		return
-	}
 	levels := a.RequestEffortLevels()
 	if len(levels) == 0 {
 		return
 	}
 	user := a.sess.effort.get()
-	target := ""
-	best := effortRank(levels, user)
-	for _, lv := range levels {
-		if r := effortRank(levels, lv); r > best {
-			best, target = r, lv
-		}
+	userRank := effortRank(levels, user)
+	current := userRank
+	if ptr := a.autoEffort.Load(); ptr != nil {
+		current = effortRank(levels, *ptr)
 	}
-	if target == "" {
+	// Stage the escalation when the provider exposes more than two depths:
+	// two failures raise one notch below the top, further failures (4+) reach
+	// the top. With two or fewer levels, or when the user is already at the
+	// penultimate level, jump straight to the top.
+	targetRank := len(levels) - 1
+	if a.turn.verifyFailures < 4 && len(levels) > 2 && userRank < len(levels)-2 {
+		targetRank = len(levels) - 2
+	}
+	if targetRank <= current {
 		return
 	}
+	target := levels[targetRank]
 	a.autoEffort.Store(&target)
 	a.svc.sink.Emit(event.Event{
 		Kind: event.Notice, Level: event.LevelInfo, Code: event.NoticeCodeReasoningGovernor,

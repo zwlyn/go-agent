@@ -83,8 +83,16 @@ func TestVerificationFailuresEscalateEffortUntilPass(t *testing.T) {
 		t.Fatalf("after one failure effort = %q, want unchanged", got)
 	}
 	a.noteVerificationOutcome(false)
+	if got := a.effectiveRequestEffort(); got != "high" {
+		t.Fatalf("after two failures effort = %q, want high", got)
+	}
+	a.noteVerificationOutcome(false)
+	if got := a.effectiveRequestEffort(); got != "high" {
+		t.Fatalf("after three failures effort = %q, want high", got)
+	}
+	a.noteVerificationOutcome(false)
 	if got := a.effectiveRequestEffort(); got != "max" {
-		t.Fatalf("after two failures effort = %q, want max", got)
+		t.Fatalf("after four failures effort = %q, want max", got)
 	}
 	if err := a.Run(context.Background(), "hello"); err != nil {
 		t.Fatal(err)
