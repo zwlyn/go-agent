@@ -11,6 +11,8 @@ export interface ContextBreakdown {
   reply: number;
   output: number;
   compact_at: number;
+  rollover_at?: number;
+  rollover_mode?: "off" | "suggest" | "auto";
   boundary: string;
   capacity_at: number;
   // The largest single messages of each class, largest first; sizes and the

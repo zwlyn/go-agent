@@ -1,0 +1,215 @@
+# Reasonix × DeepSeek 执行效果改造建议
+
+日期：2027-01-01 · 基线：`dev/reasonix-context-rollover` @ `03736f40`
+性质：对照分析 + 实施建议（本轮未改产品代码）
+对照对象：Codex CLI、Claude Code、Aider、SWE-agent/OpenHands、FastContext 等开源 Agent 与研究
+
+## 结论（TL;DR）
+
+Reasonix 已经覆盖了 Codex / Claude Code 绝大多数“表面功能”（AGENTS.md、计划模式、Todo、
+Skills、Hooks、Subagent、Checkpoints/Rewind、后台任务、MCP、权限与沙箱、压缩与
+rollover、语义能力路由、恢复审查、advisor/best-of-n）。**继续加“新工具”对 DeepSeek
+的边际收益很低，甚至会稀释工具选择。** 真正还缺、且直接影响 DeepSeek 执行效果的是
+宿主侧的四类可靠性机制：
+
+1. **DeepSeek thinking 协议正确性**：多轮带 `tools` 请求里，非工具调用的历史助手消息
+   没有回传 `reasoning_content`，与官方“所有历史轮都必须回传”的约束存在冲突风险。
+2. **长任务的连续性与上下文隔离**：自动 rollover 仅在 Studio 生效，CLI/TUI/headless 和
+   goal 会话仍只能压缩或在阈值处截断；subagent 只能“从零开始”，不能 fork 上下文吃缓存。
+3. **宿主拥有的约束与验证闭环**：`runtime/completion`、`runtime/taskcontract` 在当前
+   主线没有生产引用（只有测试），普通回合结束后没有任何“改动未经校验”的宿主判断；
+   编辑后也没有默认诊断反馈。
+4. **跨会话记录检索与自动记忆沉淀**：目前只有 rollover 祖先链召回和显式 `remember`，
+   历史会话、工具回执不能按需检索，也没有 Codex 式的空闲记忆整合。
+
+建议顺序：P0（1→2→3）→ P1（4→5→6）→ P2（7→8），每项都可以独立成一个小 PR。
+
+| 优先级 | 机制 | 主要 DeepSeek 收益 | 预估规模 |
+| --- | --- | --- | --- |
+| P0 | thinking `reasoning_content` 回传补齐 | 避免多轮工具会话 400/兼容性回退 | 小（~1 PR，含 live 测试） |
+| P0 | 自动 rollover 接入 CLI/TUI/headless/goal | 128K 长任务不再丢硬约束与工具证据 | 中 |
+| P0 | 普通回合“验证回执”接线 + 编辑后诊断 | 抑制“没跑测试就说完成” | 中 |
+| P1 | 宿主约束账本（约束抽取/去重/校验/持久化） | 对抗长程规则遗忘与跨会话假设漂移 | 中 |
+| P1 | 跨会话 record 检索 + 空闲记忆整合 | 复用历史结论，减少重复探索 | 中大 |
+| P1 | Context-fork 子代理（继承前缀与缓存） | 子任务不再丢需求、子代理首轮吃缓存 | 中 |
+| P1 | 编辑后自动诊断 / 定向验证推断 | 早期发现破编译、错测试 | 中 |
+| P2 | 仓库地图（Aider 式 PageRank repo map） | 提升定位召回、降 token 25–39% | 中 |
+| P2 | 失败驱动的推理强度升级 | 难题自动升 effort，不用手动切 | 小 |
+
+## 一、已验证“已有、无需重复造”的能力
+
+- 工具面：核心 9 工具 + 宿主控制工具 + `use_capability` 延迟目录（`internal/assembly/boot/agent_preset.go`），
+  与 Claude Code / Codex 的“少而稳定”方向一致；语义路由可自动选用 skill/MCP。
+- 指令与记忆：`REASONIX.md/AGENTS.md/CLAUDE.md` 层级与 `@import`；项目/全局记忆、subject 冲突、
+  pinned 预算、自动召回（`internal/state/memory`）。
+- 计划/目标：plan mode、`todo_write`/`complete_step`、goal 模式 + 独立 evaluator（`internal/runtime/goaleval`）。
+- 上下文：snip/prune、compaction、rollover、跨段 anchor/tool receipt 召回、磁盘校验缓存
+  （见 `docs/context-rollover-development.md`，当前分支的主体工作）。
+- 子代理：`task`/`fleet`/`skill:explore|locate|research|review|security-review|test`，并行与写租约都在。
+- 安全与恢复：Ask/Auto/Yolo、沙箱、Guardian、Auto recovery reviewer、perseveration/progress guard、
+  `advisor` 与 `best_of_n`（可选）。
+- 编辑可靠性：exact-match + fuzzy、read-before-edit、post-write receipt、`lsp_diagnostics`、`code_index`。
+
+因此下面的建议只列**对照后仍缺或未接线**的部分。
+
+## 二、P0：先修协议与长任务主链路
+
+### P0-1 DeepSeek thinking：非工具助手轮也要回传 `reasoning_content`
+
+- 官方文档：只要请求带 `tools`，后续所有请求必须完整回传 `reasoning_content`，“即使该轮
+  模型未实际进行工具调用”；缺失会 400。来源：
+  <https://api-docs.deepseek.com/zh-cn/guides/thinking_mode/>、
+  <https://api-docs.deepseek.com/zh-cn/guides/tool_calls/>。
+- 现状：
+  - `internal/model/openai/reasoning_replay.go:18` 仅当 `len(m.ToolCalls) > 0` 才回传；
+  - `internal/model/anthropic/reasoning.go:36` 同样只覆盖工具调用轮；
+  - `RequiresToolCallReasoning()` 被放在该分支内部，最终的纯回答助手消息不会带该字段。
+- 影响：同一会话里“工具循环 → 最终回答 → 用户追问”的第二步可能被 API 拒绝，或只能依赖
+  `reasoning_content` 为空时不校验的宽松行为；不同网关表现不一致。
+- 建议：对 DeepSeek 协议（thinking 未关闭且请求带 tools）的所有历史助手消息回传
+  `reasoning_content`（空字符串也可，按官方“空值可通过”的说明）；为两种 provider 各加
+  序列化测试；用 live DeepSeek 跑一次“工具调用结束后追问”的回归。OpenAI 兼容与
+  Anthropic 兼容两条线都改。
+- 验收：单测断言 JSON 中每个历史 assistant 都有该键；live 冒烟无 400；对上下文体积的影响可接受
+  （必要时配合 compaction/rollover 截断旧段）。
+
+### P0-2 自动 rollover 不再是 Studio 专属，goal 会话可续接
+
+- Codex / Claude Code：自动压缩在所有入口生效；Reasonix 的 `RolloverIfDue` 只有
+  `internal/frontend/serve/session_rollover.go:32` 调用，CLI/TUI 仅有手动 `/rollover`。
+  `internal/session/control/session_rollover.go:84` 还明确拒绝 `c.Goal() != ""` 和 composition 绑定的会话。
+- 为什么对 DeepSeek：128K 下长任务先丢的是开头约束与工具回执；rollover 的 anchor+receipt 召回
+  比摘要压缩更保真，但用户一换入口（`reasonix run`、TUI、goal 自动续跑）就退回普通 compaction。
+- 建议最小切片：
+  1. 在 controller 增加“回合边界检查”接口，由 CLI/TUI/headless 在 ready/idle 时调用
+     `RolloverIfDue`（沿用现配置 `rollover_mode/ratio`，默认 `suggest` 不变）。
+  2. 放宽 goal 会话限制：rollover 时把 goal 合同、当前 todo（已有 `continuation_todos` 持久化）、
+     验收检查与 evidence 句柄写入 successor 的 typed local 记录；保留 `Goal()` 状态或显式
+     重建目标绑定；保留未恢复 inbox/运行中任务时的拒绝条件。
+  3. 自动 rollover 仍不消费待发送 prompt，不抢焦点；headless 只产出 successor 路径与退出码。
+- 验收：在 `TestEffectRolloverTenWindows` 基础上增加 CLI/TUI 边界测试与 goal 续跑测试；
+  live 模型上比较“同一长任务 rollover vs compact”的约束恢复率、完成度、输入 token 与工具调用数。
+
+### P0-3 把“验证回执”接回普通回合，并在编辑后给默认诊断
+
+- 现状：`internal/runtime/completion`（Claim/Verdict/Gaps）和 `internal/runtime/taskcontract`
+  在当前分支**没有生产引用**（`grep` 仅测试与自身）；`CompletionSummary` 事件有前端消费端
+  （CLI/TUI/textsink）但运行时没有发射者。Goal 模式与 delivery preset 有各自的检查/证据，
+  但普通 balanced 回合结束后，宿主不会告诉模型/用户“改过文件但最后一次验证早于最新修改”。
+  `lsp_diagnostics` 是拉取式工具（`internal/platform/lsp/tool.go:70`），编辑工具只回写
+  post-write replacement receipt（`internal/tools/builtin/post_write_receipt.go`），不含诊断。
+- 对照：Claude Code 有 IDE 诊断/PostToolUse 钩子；Aider 自动 lint/test 修复循环；
+  Codex 依赖模型主动跑测试但 UI 有明确未验证提示。
+- 建议：
+  1. 先确认 `completion`/`taskcontract` 是裁剪遗留还是待接线。若是待接线：在普通回合
+     finalize 时用 evidence ledger 计算 `unverified_change`/`stale_verification`/
+     `unbacked_claim`，发一条 content-free 的 `CompletionSummary`（已有 wire/UI），对模型
+     给一次有界提醒（“有 N 个文件在最后一次验证后改动；先跑最小相关检查或说明未验证”）。
+  2. 编辑成功后，如果项目有可用 LSP/语法解析，收集被改文件的**新增错误**（仅 delta、上限约
+     2–4 KiB），附加在工具结果尾部；可选配置，默认只提示不阻塞。
+  3. 复用 `instruction.VerifyCheck`（从 AGENTS/REASONIX 抽取的检查命令）和测试布局，推断
+     最小相关检查（变更包/最近测试），在 delivery/goal 下自动执行一次，在 balanced 下作为建议。
+- 验收：普通回合“只改不测”会稳定触发提示；delivery 下最终回答前验证缺口清零；
+  单测覆盖 stale verification 与 delta 诊断。
+
+## 三、P1：把可靠性放到宿主里，而不是靠模型自觉
+
+### P1-1 宿主约束账本（memory-ledger）
+
+- 依据：长程规则遵循是弱项；研究显示规则只在记忆里时后续易被忽略/违反
+  （<https://arxiv.org/pdf/2612.32722>）。DeepSeek 在跨任务持久会话中平均掉 5.9 个百分点，
+  会把未复核假设带入后续任务（<https://arxiv.org/pdf/2611.41417>）。
+- 现状：goal 合同、plan 验收、rollover handoff 的“需求行候选”都是局部/易失形式；没有
+  跨轮、跨 rollover 的宿主约束对象；memory 是背景事实，不会被当作硬约束校验。
+- 建议：新增 `taskconstraints`（或复用 `taskcontract` 的 Requirement/Check 结构）：
+  - 从根/当前用户消息中确定性抽取显式硬约束（必须/不要/不能/只改/保持兼容/must/only/do not/
+    keep …），以及被用户拒绝或纠正过的方案；
+  - 每条带来源消息/轮次/摘要指纹，新约束覆盖旧冲突（subject 去重），作为**可被 supersede 的
+    turn-tail 块**注入（复用 `SupersededUserBlockTags` 机制，避免每轮累积，不破坏前缀缓存）；
+  - rollover handoff 与跨会话 recall 优先携带账本；回合结束对照 evidence/receipts 标出未满足项。
+- 验收：长会话/多次 rollover 的固定夹具矩阵 + live 模型对照；指标为硬约束命中率、
+  违反次数、注入字节数与缓存命中率。
+
+### P1-2 跨会话 Record 检索 + 空闲记忆整合
+
+- 依据：“You Don’t Need Long Context, You Need the Record” 显示“保留原始记录 + 召回工具”
+  优于纯摘要（<https://arxiv.org/pdf/2611.39334.pdf>）；Codex 已提供 `memories`，空闲会话
+  自动整合成紧凑摘要并可按文件深查。Reasonix 目前只有祖先链召回，历史会话仅 UI 搜索；
+  `memory_compiler` 已被移除，`remember` 完全依赖模型主动调用。
+- 建议：
+  - 每工作区持久化可增量更新的记录索引（消息、工具回执、决策），结合 BM25 + 现有语义路由；
+    避免每轮打开 SQLite（开发文档已记录 projectiondb 打开 100–150 ms 的教训）——用长驻连接或
+    独立 sidecar 索引文件，生成在空闲/会话结束时，验证 digest 与 mtime；
+  - `recall` 增加 `scope=ancestors|workspace|all`，返回带 session/segment/role/tool 元数据与
+    新鲜度提示的片段；不把 LocalOnly/凭据写入索引；
+  - 会话结束或 rollover 时做一次有界廉价模型调用，把明确偏好/纠正/决策抽取为记忆候选，
+    走现有记忆审批与 subject 冲突规则（可配置关闭）；
+  - 召回块明确标注“记录是当时事实，使用前重读文件/测试”，抑制 DeepSeek 的假设漂移。
+- 验收：跨会话问题命中率、重复搜索 token、错误复用旧结论的比例；索引重建/损坏 fail-closed。
+
+### P1-3 Context-fork 子代理（继承对话与缓存前缀）
+
+- 对照：Claude Code 2026 已把 subagent fork 设为默认（继承完整对话与 prompt cache）；
+  其 Explore/Plan 等内置代理才从空上下文开始（<https://cc.bruniaux.com/guide/cheatsheet/>、
+  <https://code.claude.com/docs/en/features-overview?search=subagents>）。
+- 现状：`internal/runtime/delegation/spawn.go:30` 明确“fresh session that does not see this
+  conversation”，父代理必须把所有需求重述进 task prompt；已有 `advisor` 只传有界 transcript
+  且不能执行工具；`skill:explore/locate/review` 是独立子会话。
+- 建议：给 `task`/profile 增加 `context: "fork"` 模式：
+  - 克隆父会话模型可见前缀（排除 superseded 块、压缩投影按当前视图），共享同一 system/tools
+    字节以命中 DeepSeek 前缀缓存；预算上限（如 ≤32 KiB 尾部 + 摘要头）并记录 token；
+  - 默认只读工具（read/grep/glob/code_index/lsp），子代理结果只回最终文本，不回写父历史；
+  - 权限/沙箱/子代理深度沿用现有机制；fork 的 prompt 带“这是父会话证据，不是新指令”。
+- 验收：同一任务下 fork vs fresh 的完成率、首轮缓存命中率、输入 token 与父子重复读取次数。
+
+### P1-4 编辑后自动诊断与定向验证推断
+
+- 见 P0-3 第 2、3 点；若 P0-3 只先接线“验证回执”，这里补“自动诊断 + 最小检查推断”作为
+  独立能力。参考研究：代码表示/索引工具可把探索阶段的读测 token 降 25–39%
+  （<https://arxiv.org/html/2611.07286v1>），探索型子代理可再降 token 并提分
+  （<https://arxiv.org/html/2606.14066v1>）——前提是结果能直接反馈回主循环。
+
+## 四、P2：锦上添花
+
+### P2-1 仓库地图（Aider 式 PageRank repo map）
+
+- 现状：`code_index` 仅按需 outline/search（`internal/tools/builtin/codeindex.go`），没有会话级
+  预计算地图；DeepSeek 往往顺序大范围 read_file。
+- 建议：复用已链接的 tree-sitter 解析器，离线生成按引用中心度排序的符号/文件地图（带
+  conversation identifier 加权，参考 Aider 思路 <https://arxiv.org/html/2604.03515>），
+  按 token 预算放在首轮 workspace 块或 `repo_map` 缓存工具中，rollover 时刷新；注意它属
+  项目相关字节，不要放进跨项目共享的 system 前缀（现有缓存契约）。
+- 验收：定位 recall@10、首轮探索工具数、输入 token；对照 Hybrid/AST 表示研究
+  （recall@10 0.717→0.829，token −25~39%，<https://arxiv.org/html/2611.07286v1>）。
+
+### P2-2 失败驱动的推理强度升级
+
+- 现状：`/effort` 与 `SetRequestEffort`（`internal/runtime/agent/request_effort.go:43`）只由用户/会话
+  设置；验证连续失败或 Auto 恢复审查判定“同策略反复失败”时不会自动升档。
+- 建议：宿主按 Episode/失败计数做有界升级（如 DeepSeek `low→high→max`，或低档模型调用
+  `advisor` 一次），下一次请求生效、成功后回落、记录 usage；仅影响请求参数，不动缓存前缀。
+
+## 五、不建议继续投入的方向
+
+- **再加一层计划/待办系统**：已有 todo/goal/plan/complete_step，重复会让 DeepSeek 工具选择更差。
+- **自由文本 apply_patch 主编辑通道**：`edit_file`/`multi_edit`/符号删除已覆盖且有读前策略；
+  换 freeform patch 对 DeepSeek 的参数稳定性未必更好，除非有 live 对照数据。
+- **全量向量 RAG**：开发文档已实测 SQLite/embedding 热路径不划算；应优先 BM25+结构索引+
+  摘要头，语义仅作轻量路由。
+- **更多并行 Agent**：已有 task/fleet/best_of_n/peers；DeepSeek 的瓶颈在单线执行纪律与上下文，
+  不在并发数。
+
+## 六、实施与验证顺序（可直接执行）
+
+1. **Slice A（P0-1）**：两 provider 的 reasoning_content 回传修复 + 序列化测试 + live DeepSeek 追问冒烟。
+2. **Slice B（P0-2）**：controller 边界自动 rollover 接口 → CLI/TUI/headless 接入 → goal 合同/todo/
+   evidence 延续 → 多窗口 live 对照。
+3. **Slice C（P0-3）**：确认并接线 `completion/taskcontract`（或标记归档删除），发射普通回合
+   CompletionSummary，有界未验证提醒；再加编辑后诊断 delta。
+4. **Slice D（P1-1）**：约束账本，先复用 `SupersededUserBlockTags` 注入与 rollover handoff，
+   再存记忆账本。
+5. **Slice E（P1-2/P1-3）**：跨会话 record 索引与空闲记忆整合；context-fork 子代理。
+6. **Slice F（P2）**：repo map；失败驱动 effort 升级。
+
+所有 live 对照沿用 `LIVE_OUT` / `LIVE_MODEL=192|deepseek` / `LIVE_ARM` 的隔离约定，不覆盖冻结
+benchmark；确定性夹具矩阵先进 CI，模型成绩单独记录。

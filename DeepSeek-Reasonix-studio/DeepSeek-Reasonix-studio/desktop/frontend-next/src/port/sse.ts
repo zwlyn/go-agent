@@ -500,6 +500,9 @@ export class SsePort extends SseTerminal implements AgentPort {
   async branchAt(turn: number, name: string) {
     return (await this.post0<{ path: string }>("/branch/at", { turn, name })).path;
   }
+  async rollover(automatic = false) {
+    return (await this.post0<{ path: string }>("/session/rollover", { automatic })).path;
+  }
   continueFromTail(path: string) {
     return this.post0<{ path: string; dropped: number }>("/session/tail", { path });
   }

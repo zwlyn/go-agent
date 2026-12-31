@@ -108,6 +108,16 @@ func SessionGoalState(sessionPath string) string {
 	return sessionStem(sessionPath) + ".goal-state.json"
 }
 
+// SessionContinuationLedger is the persisted continuation constraint ledger
+// (<id>.constraints.json). It carries durable user constraints across context
+// rollover segments and is owned by the session beside its transcript.
+func SessionContinuationLedger(sessionPath string) string {
+	if sessionPath == "" {
+		return ""
+	}
+	return sessionStem(sessionPath) + ".constraints.json"
+}
+
 // SessionExecution is the append-only record of delegated executions a turn
 // opened (<id>.execution.jsonl): that they existed and under what authority,
 // written before the work starts because a turn is only appended when it ends.
@@ -372,6 +382,7 @@ func SessionSidecarFiles(sessionPath string) []string {
 		SessionConflictLog(sessionPath),
 		SessionRecoveryState(sessionPath),
 		SessionContext(sessionPath),
+		SessionContinuationLedger(sessionPath),
 	}
 }
 

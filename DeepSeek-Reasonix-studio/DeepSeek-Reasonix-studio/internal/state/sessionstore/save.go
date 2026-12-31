@@ -1959,7 +1959,7 @@ func ListNativeSessions(dir string) ([]SessionInfo, error) {
 			out = append(out, sessionInfoFromOrder(session, preview, turns, false))
 			continue
 		}
-		if turns == 0 {
+		if turns == 0 && !session.Continuation {
 			// Never had user interaction — an empty conversation that should not
 			// appear in the history panel or the resume picker.
 			continue

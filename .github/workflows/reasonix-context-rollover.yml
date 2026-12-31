@@ -1,0 +1,36 @@
+name: Reasonix context rollover development
+on:
+  push:
+    branches: [dev/reasonix-context-rollover]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  rollover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: DeepSeek-Reasonix-studio/DeepSeek-Reasonix-studio
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.26.11'
+          cache: false
+      - name: Targeted rollover and existing session regression
+        run: |
+          go test ./internal/contract/config ./internal/contract/settings ./internal/session/control ./internal/state/sessionstore ./internal/frontend/serve ./internal/assembly/boot -run 'Rollover|ContinuationRecall|BranchAt|ForkSessionTail|ListSessions|ContextReport' -count=1 -v
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+          run_install: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Studio typecheck and bundle
+        working-directory: DeepSeek-Reasonix-studio/DeepSeek-Reasonix-studio/desktop/frontend-next
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm build
+          pnpm exec vitest run src/ui/RolloverOffer.interaction.test.tsx src/ui/usesubmit.test.tsx --maxWorkers=2

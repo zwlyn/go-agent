@@ -98,6 +98,16 @@ func (c *Client) Resume(ctx context.Context, path string) error {
 	return c.do(ctx, http.MethodPost, "/resume", map[string]string{"path": path}, nil)
 }
 
+// Rollover saves a bounded handoff in a fresh continuation session and returns
+// its path. The caller owns switching to it (Resume).
+func (c *Client) Rollover(ctx context.Context) (string, error) {
+	var out struct {
+		Path string `json:"path"`
+	}
+	err := c.do(ctx, http.MethodPost, "/session/rollover", map[string]any{"automatic": false}, &out)
+	return out.Path, err
+}
+
 // sessionPicker chooses a saved conversation to continue. query narrows the
 // list as it is typed; sel indexes the narrowed list.
 type sessionPicker struct {

@@ -46,7 +46,7 @@ func renderAgentDelta(buf *strings.Builder, c, d *Config) bool {
 		fmt.Fprintf(buf, "plan_mode_read_only_commands = %s\n", renderStringArray(c.Agent.PlanModeReadOnlyCommands))
 		wrote = true
 	}
-	return wrote
+	return renderRolloverSettings(buf, c, d) || wrote
 }
 
 // renderAgentTail writes the rest of the [agent] scalar delta, including the

@@ -102,6 +102,18 @@ func (s *Server) resumeInto(path string) (int, error) {
 	// cannot land on different sessions. Validate first to avoid slow holders.
 	s.bindMu.Lock()
 	defer s.bindMu.Unlock()
+	if settings != nil && settings.Continuation != nil && currentModelRef(s.ctl()) != settings.Model && !s.branchModelAvailable(settings.Model) {
+		return http.StatusConflict, refusal(http.StatusConflict, "settings.unknown_model", errors.New("the continuation model is unavailable; choose it before opening this history"), nil)
+	}
+	if settings != nil && settings.Continuation != nil && settings.Continuation.ParentProviderFingerprint != "" {
+		target, ok := runtimeTargetForModel(s.ctl(), settings.Model)
+		if live, liveOK := s.ctl().(interface{ RuntimeSelection() control.RuntimeSelection }); liveOK && currentModelRef(s.ctl()) == settings.Model {
+			target, ok = live.RuntimeSelection(), true
+		}
+		if !ok || target.ProviderFingerprint != settings.Continuation.ParentProviderFingerprint {
+			return http.StatusConflict, refusal(http.StatusConflict, "settings.unknown_model", errors.New("the continuation provider has changed; restore the original provider before opening this history"), nil)
+		}
+	}
 	// Snapshot the current session before switching away — while this process
 	// still holds its lease.
 	if err := s.ctl().Snapshot(); err != nil {

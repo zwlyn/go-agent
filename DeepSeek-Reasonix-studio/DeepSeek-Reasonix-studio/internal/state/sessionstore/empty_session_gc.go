@@ -115,7 +115,7 @@ func sessionMetaCountsTurns(path string) bool {
 	if err != nil {
 		return true
 	}
-	return ok && meta.Turns > 0
+	return ok && (meta.Turns > 0 || meta.Continuation != nil)
 }
 
 // sessionHoldsNoUserMessage reports that the transcript replays whole and holds

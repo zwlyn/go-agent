@@ -7,6 +7,7 @@ import (
 
 	"reasonix/internal/contract/config"
 	"reasonix/internal/runtime/agent"
+	"reasonix/internal/session/control"
 )
 
 // contextView is the gauge and what fills it. Named rather than anonymous
@@ -31,12 +32,16 @@ type contextView struct {
 	// The largest single messages of each class, so a heavy class can be opened
 	// to the one that made it heavy. Sizes and names only; no message text.
 	Largest []agent.ContextHolder `json:"largest,omitempty"`
+	RolloverMode string `json:"rollover_mode"`
+	RolloverAt int `json:"rollover_at"`
 }
 
 func (s *Server) contextView() contextView {
 	used, window := s.ctl().ContextSnapshot()
 	b := s.ctl().ContextBreakdown()
+	mode, ratio := s.rolloverPolicy()
 	return contextView{
+		RolloverMode: mode, RolloverAt: control.RolloverThreshold(window, b.CompactAt, ratio),
 		Used: used, Window: window,
 		System: b.System, Tools: b.Tools, User: b.User, Reply: b.Reply, Output: b.Output,
 		CompactAt: b.CompactAt, Boundary: b.Boundary, CapacityAt: b.CapacityAt, Largest: b.Largest,

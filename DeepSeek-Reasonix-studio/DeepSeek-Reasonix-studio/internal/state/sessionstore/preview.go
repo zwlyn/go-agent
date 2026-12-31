@@ -38,6 +38,7 @@ var TransientUserBlockTags = []string{
 	"scheduled-run",
 	"mcp-prompt-failure",
 	"refused-calls",
+	"continuation-context",
 }
 
 // SupersededUserBlockTags names the transient blocks carrying standing state
@@ -54,6 +55,11 @@ var SupersededUserBlockTags = []string{
 	"project-instructions",
 	"scheduled-run",
 	"current-date",
+	// Continuation recall is standing history evidence re-retrieved for every
+	// real turn; older copies in retained history are stale duplicates. Without
+	// this entry each turn adds up to 8 KiB (and repeats the same anchors) for
+	// the rest of the session, inflating context and re-triggering rollover.
+	"continuation-context",
 }
 
 // SupersededUserBlock indexes SupersededUserBlockTags so the two cannot drift.

@@ -38,6 +38,7 @@ type SessionInfo struct {
 // session pickers and prompt-history navigation. It intentionally avoids reading
 // JSONL content; callers that need previews can layer that on afterwards.
 type SessionOrderInfo struct {
+	Continuation bool
 	Path           string
 	CreatedAt      time.Time
 	LastActivityAt time.Time

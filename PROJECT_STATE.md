@@ -39,3 +39,8 @@ The local boot suite also reported nine failures, including Unix socket permissi
 - [Windows artifact 17362705789](https://github.com/zwlyn/go-agent/actions/runs/50616765307/artifacts/17362705789) contains the installer, source archive and checksums. Artifact ZIP SHA-256: `968d442a0fb2837913e664d2eb17d3647e8548c4448663465556f45805991419`. Expiry: 2027-01-19.
 
 The outstanding independent Linux gate is now green. Merge the tested product tree (this documentation update changes only PROJECT_STATE.md) through PR #7, with head identity checked. Keep all frozen benchmark commits, results and packaging unchanged. User-machine Windows search acceptance remains a useful follow-up; do not claim it was performed by installation smoke.
+
+
+## Active experimental work (2026-12-31)
+
+Reasonix long-context rollover is under development on `dev/reasonix-context-rollover`, draft PR #8. See `DeepSeek-Reasonix-studio/DeepSeek-Reasonix-studio/docs/context-rollover-development.md` for exact checkpoints, CI evidence and remaining live-model/Windows checks. Stable main and frozen benchmark are not changed.

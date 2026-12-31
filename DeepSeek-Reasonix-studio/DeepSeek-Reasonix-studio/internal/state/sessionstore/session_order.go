@@ -108,6 +108,7 @@ func orderInfoOf(full string, e fs.DirEntry) (SessionOrderInfo, bool) {
 	row.RecoveryReason = meta.RecoveryReason
 	row.RecoveryDigest = meta.RecoveryDigest
 	row.ParentID = meta.ParentID
+	row.Continuation = meta.Continuation != nil
 	row.RecoveryRootID = meta.RecoveryRootID
 	row.Turns = meta.Turns
 	row.Preview = meta.Preview

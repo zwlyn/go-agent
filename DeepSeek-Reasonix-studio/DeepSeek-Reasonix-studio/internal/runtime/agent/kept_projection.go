@@ -39,6 +39,37 @@ func carriesStandingState(m provider.Message) bool {
 	return m.Role == provider.RoleUser && !m.LocalOnly && !isCompactionSummary(m)
 }
 
+// continuationRecallTag mirrors the control package's block tag. Continuation
+// recall is re-retrieved for every real user turn, so unlike once-owed standing
+// state it is present on many retained user messages. Older copies are stale
+// query-specific evidence; drop them from every model-visible view so they do
+// not accumulate turn after turn before the first fold. Runs on slices owned by
+// the caller (Snapshot copies), never on the canonical transcript.
+func supersedeContinuationRecall(msgs []provider.Message) []provider.Message {
+	const tag = "continuation-context"
+	seen := false
+	for i := range slices.Backward(msgs) {
+		m := &msgs[i]
+		if !carriesStandingState(*m) || m.HostAuthored {
+			continue
+		}
+		if !strings.Contains(m.Content, "<"+tag+">") {
+			continue
+		}
+		m.Content = filterLeadingBlocks(m.Content, func(got, opening string) bool {
+			if got != tag {
+				return false
+			}
+			if seen {
+				return true
+			}
+			seen = true
+			return false
+		})
+	}
+	return msgs
+}
+
 // filterLeadingBlocks walks the host-injected block chain that opens content and
 // drops the ones drop reports. It walks the chain rather than matching anywhere
 // in the text: a block the host did not inject is the user's own prose, and a

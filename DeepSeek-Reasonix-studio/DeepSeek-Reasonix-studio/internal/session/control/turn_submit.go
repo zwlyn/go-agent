@@ -11,6 +11,7 @@ import (
 	"reasonix/internal/contract/event"
 	"reasonix/internal/contract/provider"
 	"reasonix/internal/ext/skill"
+	"reasonix/internal/state/sessionstore"
 )
 
 // Submit is the one-call entry for a simple frontend: it takes raw user input
@@ -286,6 +287,14 @@ func (c *Controller) submitCommandOrTurnReady(trimmed, input, display string, sc
 	switch {
 	case trimmed == "/compact" || strings.HasPrefix(trimmed, "/compact "):
 		go c.compactAndReport(strings.TrimSpace(strings.TrimPrefix(trimmed, "/compact")))
+	case trimmed == "/rollover":
+		path, err := c.Rollover()
+		if err != nil {
+			c.notice(err.Error())
+		} else {
+			c.notice("Continuation created. Open or switch to " + sessionstore.BranchID(path))
+		}
+		return turnNoTurn
 	case slashWord(trimmed) == "/context":
 		c.reportContext()
 	case slashWord(trimmed) == "/new":
