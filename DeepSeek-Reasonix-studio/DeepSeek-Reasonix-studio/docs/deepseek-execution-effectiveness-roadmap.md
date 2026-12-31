@@ -226,3 +226,4 @@ benchmark；确定性夹具矩阵先进 CI，模型成绩单独记录。
 - [x] **P1-2（记录检索 + 候选提取）**：`recall` 新增 `scope=workspace`，按工作区扫描最近 24 个历史会话（单文件 ≤4 MiB、跳过 LocalOnly/Derived/HostAuthored），返回带 session/时间/role 的历史片段并显式提示“当时记录，先重读文件/重跑检查”，排除当前会话；`constraints.Preferences` 在 rollover handoff 生成 `<memory-candidates>` 候选（不自动写入 memory store，未做模型空闲整合调用）。
 - [x] **P1-3（context-fork 精简版）**：`spawn_agents` 每任务新增 `context:"fresh"|"fork"`；fork 把父会话最近纯文本 user/assistant 轮（≤32 KiB、跳过工具调用/host 提醒、保留 task-constraints/continuation handoff）渲染为 `<fork-context>` 证据块注入子会话。未克隆原始消息前缀，因此不保证父子共享 provider 前缀缓存。
 - [x] **P2-2（第一版）**：失败驱动的推理深度升级——同一回合连续 2 次验证命令失败后，后续请求自动使用 provider 支持的最高深度（`Options.EffortEscalation`，boot 默认开启），首次验证通过即回落到会话自选深度；不修改用户设置、只影响请求参数、不改提示前缀。
+- [x] **P2-1（按需版）**：`code_index action=map` 输出按跨文件引用加权排序的 `<repo_map>`（文件 + 代表符号，默认 1200 / 最大 4000 token 预算，最多 400 文件），供首轮定向；尚未自动注入首轮 workspace 块，也未做跨请求缓存或 PageRank 迭代。

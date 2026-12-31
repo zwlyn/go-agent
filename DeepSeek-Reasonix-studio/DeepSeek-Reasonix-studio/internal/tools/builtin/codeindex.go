@@ -30,18 +30,19 @@ type codeIndex struct {
 func (codeIndex) Name() string { return "code_index" }
 
 func (codeIndex) Description() string {
-	return "Lightweight built-in code symbol index. Prefer lsp_* for language semantics and installed code graph MCP tools for call graph, impact, and architecture relationships; use this as the local fallback for file outlines and symbol definition candidates, then verify with read_file or grep."
+	return "Lightweight built-in code symbol index. Prefer lsp_* for language semantics and installed code graph MCP tools for call graph, impact, and architecture relationships; use this as the local fallback for file outlines and symbol definition candidates, then verify with read_file or grep. action=map returns a compact reference-ranked repository map within a token budget for a first orientation pass before reading files."
 }
 
 func (codeIndex) Schema() json.RawMessage {
 	return json.RawMessage(`{
 "type":"object",
 "properties":{
-  "action":{"type":"string","enum":["outline","search"],"description":"outline lists symbols under path; search finds symbol definition candidates by name."},
+  "action":{"type":"string","enum":["outline","search","map"],"description":"outline lists symbols under path; search finds symbol definition candidates by name; map returns a compact reference-ranked map of the repository (or path) within a token budget."},
   "path":{"type":"string","description":"File or directory path to inspect (default \".\")."},
   "query":{"type":"string","description":"Symbol name or substring for action=search."},
   "kind":{"type":"string","description":"Optional symbol kind filter, such as func, method, class, type, interface, const, var, struct, enum, trait."},
-  "limit":{"type":"integer","description":"Maximum symbols to return (default 100, max 200).","minimum":1}
+  "limit":{"type":"integer","description":"Maximum symbols to return (default 100, max 200).","minimum":1},
+  "budget":{"type":"integer","description":"For action=map: approximate token budget (default 1200, max 4000).","minimum":200}
 },
 "required":["action"]
 }`)
@@ -64,6 +65,7 @@ type codeIndexArgs struct {
 	Query  string `json:"query"`
 	Kind   string `json:"kind"`
 	Limit  int    `json:"limit"`
+	Budget int    `json:"budget"`
 }
 
 type codeSymbol struct {
@@ -81,11 +83,18 @@ func (c codeIndex) Execute(ctx context.Context, args json.RawMessage) (string, e
 		return "", fmt.Errorf("invalid args: %w", err)
 	}
 	p.Action = strings.ToLower(strings.TrimSpace(p.Action))
-	if p.Action != "outline" && p.Action != "search" {
-		return "", fmt.Errorf("action must be outline or search")
+	if p.Action != "outline" && p.Action != "search" && p.Action != "map" {
+		return "", fmt.Errorf("action must be outline, search or map")
 	}
 	if p.Path == "" {
 		p.Path = "."
+	}
+	if p.Action == "map" {
+		root := resolveIn(c.workDir, p.Path)
+		if err := refuseNetworkPath(root, c.netRoots); err != nil {
+			return "", err
+		}
+		return c.repoMap(ctx, root, p.Budget)
 	}
 	if p.Limit <= 0 {
 		p.Limit = codeIndexDefaultLimit
