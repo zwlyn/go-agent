@@ -109,3 +109,8 @@ been produced by these checks.
   the provider and conversation history. The handoff still quotes task state.
 - Include local remote-pane restrictions and a slash-command interaction test.
 - These corrections are pending CI. No live model performance claim.
+- Run 52914932606 failed to compile because the typed local marker accidentally
+  replaced the unrelated existing Responses API continuation error file.
+  Restore that provider contract byte-for-byte from the parent and move the
+  new marker to continuation_todos.go. Local TypeScript and 13 focused
+  frontend tests passed on the same product edits. Repeat Go CI.
