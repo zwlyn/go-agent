@@ -222,4 +222,5 @@ benchmark；确定性夹具矩阵先进 CI，模型成绩单独记录。
   `Options.VerifyNudge`（boot 默认开启）在“有改动但无最新通过验证”的最终回答前注入一次有界宿主提醒；
   `Options.PostEditDiagnostics` 在成功编辑后把 LSP 诊断（最多 2 文件、3s/文件、截断）附在工具结果后。
 - [x] **P1-1**：宿主约束账本 `internal/runtime/constraints`——从真实用户消息确定性抽取显式硬约束（中英文 must/must not/only/keep compatible…），同对象禁止规则新覆盖旧、最多 12 条；每轮以 `<task-constraints>` 瞬态块贴近用户文本注入，并加入 `SupersededUserBlockTags` 避免历史累积；rollover handoff 携带该块到后继会话。
-- [ ] P1-2 跨会话 record 检索与空闲记忆整合；[ ] P1-3 context-fork 子代理；[ ] P1-4 定向验证推断。
+- [x] **P1-4**：未验证提醒附带定向检查推断（`verify_suggest.go`：按改动文件与工作区标记推断 `go test ./<pkg>`、`python -m pytest`/`py_compile`、`cargo check`、`npm test`，最多 3 条，与项目声明检查去重）。
+- [ ] P1-2 跨会话 record 检索与空闲记忆整合；[ ] P1-3 context-fork 子代理。

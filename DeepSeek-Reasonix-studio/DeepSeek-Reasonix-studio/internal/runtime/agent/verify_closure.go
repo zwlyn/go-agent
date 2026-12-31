@@ -114,6 +114,11 @@ func (a *Agent) verificationNudgeMessage(gap string, rep completion.Report) stri
 			b.WriteString(".")
 		}
 	}
+	if targeted := a.targetedChecks(rep.Changes); len(targeted) > 0 {
+		b.WriteString(" Suggested targeted checks: ")
+		b.WriteString(strings.Join(targeted, " ; "))
+		b.WriteString(".")
+	}
 	b.WriteString(" Do not claim completion yet: run the smallest relevant verification now and fix any failure, or if verification truly cannot run here, say plainly what remains unverified.")
 	return b.String()
 }
