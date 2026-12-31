@@ -21,7 +21,10 @@ func TestEffectRolloverThirtyTwoWindows(t *testing.T) {
 
 func testEffectRolloverWindows(t *testing.T, rollovers int) {
 	t.Helper()
-	h := newProjectionHarness(t, "context-rollover-effect", "", "\ncontext_window = 131072\n")
+	// Each window count registers its own recording provider kind; the
+	// process-wide registry rejects a duplicate registration.
+	kind := fmt.Sprintf("context-rollover-effect-%d", rollovers)
+	h := newProjectionHarness(t, kind, "", "\ncontext_window = 131072\n")
 	h.ctrl.EnsureSessionPath()
 	const rootConstraint = "库存协议要求 ALPHA-481：必须匹配已签订协议"
 	const finalRequest = "FINAL_QUERY：请确认库存协议要求"

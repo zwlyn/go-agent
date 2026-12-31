@@ -22,6 +22,11 @@ const (
 	continuationScanBytes = 64 * 1024 * 1024
 	continuationPartRunes = 640
 	continuationOverlap   = 96
+	// Root opening anchors: the earliest user-authored messages of the root
+	// session are the original goal and hard constraints. They are carried
+	// without lexical matching so a paraphrased follow-up does not lose them
+	// when no query bigram occurs in the old wording.
+	continuationRootAnchors = 3
 )
 
 type continuationPassage struct {
@@ -83,7 +88,7 @@ func (c *Controller) continuationRecall(query string) string {
 		}
 	}
 	var docs []continuationDocument
-	var rootMessage *continuationPassage
+	var rootAnchors []continuationPassage
 	complete := false
 	scanBytes, budgetLimited := 0, false
 	seen := map[string]bool{sessionstore.BranchID(c.SessionPath()): true}
@@ -142,10 +147,10 @@ func (c *Controller) continuationRecall(query string) string {
 				continue
 			}
 			passage := continuationPassage{Session: id, Segment: segment, Index: i, Role: m.Role}
-			if id == root && m.Role == provider.RoleUser && rootMessage == nil {
-				first := passage
-				first.Excerpt = continuationFirstPart(body)
-				rootMessage = &first
+			if id == root && m.Role == provider.RoleUser && len(rootAnchors) < continuationRootAnchors {
+				anchor := passage
+				anchor.Excerpt = continuationFirstPart(body)
+				rootAnchors = append(rootAnchors, anchor)
 			}
 			remaining := continuationScanBytes - scanBytes
 			if len(body) > remaining {
@@ -166,7 +171,7 @@ func (c *Controller) continuationRecall(query string) string {
 		}
 		current = parent
 	}
-	return renderContinuationRecall(terms, docs, rootMessage, complete && !budgetLimited)
+	return renderContinuationRecall(terms, docs, rootAnchors, complete && !budgetLimited)
 }
 
 func continuationPrefixBytes(s string, maxBytes int) string {
@@ -248,7 +253,7 @@ func appendContinuationParts(docs []continuationDocument, p continuationPassage,
 	return docs
 }
 
-func renderContinuationRecall(terms []string, docs []continuationDocument, root *continuationPassage, complete bool) string {
+func renderContinuationRecall(terms []string, docs []continuationDocument, anchors []continuationPassage, complete bool) string {
 	counts := make([]map[string]int, len(docs))
 	total := 0
 	for i := range docs {
@@ -278,8 +283,14 @@ func renderContinuationRecall(terms []string, docs []continuationDocument, root 
 		fmt.Fprintf(&b, "%s\n", data)
 		return true
 	}
-	if root != nil {
-		appendPassage(*root)
+	// Root anchors are emitted first and stay regardless of query wording;
+	// matched passages only fill what remains of the injection budget.
+	anchored := make(map[continuationPassage]bool, len(anchors))
+	for _, anchor := range anchors {
+		if !appendPassage(anchor) {
+			break
+		}
+		anchored[anchor] = true
 	}
 	added := 0
 	for _, doc := range docs {
@@ -287,7 +298,7 @@ func renderContinuationRecall(terms []string, docs []continuationDocument, root 
 			break
 		}
 		p := doc.passage
-		if root != nil && root.Session == p.Session && root.Index == p.Index && root.StartRune == p.StartRune && root.Excerpt == p.Excerpt {
+		if anchored[p] {
 			continue
 		}
 		if appendPassage(p) {
