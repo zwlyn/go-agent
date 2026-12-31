@@ -24,6 +24,7 @@ type BranchMeta struct {
 	ID            string    `json:"id"`
 	Name          string    `json:"name,omitempty"`
 	ParentID      string    `json:"parent_id,omitempty"`
+	Continuation  *ContinuationMeta `json:"continuation,omitempty"`
 	CreatedAt     time.Time `json:"created_at"`
 	UpdatedAt     time.Time `json:"updated_at"`
 	Scope         string    `json:"scope,omitempty"`

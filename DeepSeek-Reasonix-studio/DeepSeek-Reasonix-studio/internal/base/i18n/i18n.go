@@ -345,6 +345,7 @@ type Messages struct {
 	CmdRewind            string // /rewind
 	CmdTree              string // /tree
 	CmdBranch            string // /branch
+	CmdRollover          string // /rollover
 	CmdBrowser           string // /browser
 	CmdSwitchBranch      string // /switch
 	CmdResume            string // /resume

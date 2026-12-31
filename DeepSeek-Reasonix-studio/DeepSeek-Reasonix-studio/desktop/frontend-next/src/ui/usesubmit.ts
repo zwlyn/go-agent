@@ -1,4 +1,4 @@
-import { useCallback, type Dispatch } from "react";
+import { useCallback, useRef, type Dispatch } from "react";
 import { HttpError, type AgentPort, type ChipCall } from "../port/port";
 import { localId } from "../state/session";
 import type { reduceTraj } from "../state/trajectory";
@@ -17,15 +17,17 @@ type Dispatcher = Dispatch<never>;
  *  client's to add and its to take back when the line did not leave: reporting
  *  the refusal alone would leave a transcript showing a turn that never
  *  happened, with the composer already emptied. */
-export function useSubmit({ port, running, dispatch, trajDispatch, refreshStatus, fail }: {
+export function useSubmit({ port, running, dispatch, trajDispatch, refreshStatus, fail, onOpenSession }: {
   port: AgentPort;
   running: boolean;
   dispatch: Dispatcher;
   trajDispatch: Dispatch<TrajAction>;
   refreshStatus: () => void;
   fail: (e: unknown) => void;
+  onOpenSession?: (path: string) => void;
 }) {
   const runningIntent = useRunningMessageIntent();
+  const rolling = useRef(false);
   // The kernel refuses a submit it cannot start with a code, not a sentence:
   // the words are fine, the timing is not. Queueing them is what that code
   // asks for.
@@ -46,6 +48,19 @@ export function useSubmit({ port, running, dispatch, trajDispatch, refreshStatus
 
   return useCallback(
     async (text: string, chips?: ChipCall): Promise<Submitted> => {
+      if (!chips && text.trim() === "/rollover" && onOpenSession) {
+        if (rolling.current) return false;
+        rolling.current = true;
+        try {
+          onOpenSession(await port.rollover());
+          return true;
+        } catch (e) {
+          fail(e);
+          return false;
+        } finally {
+          rolling.current = false;
+        }
+      }
       const queuedWhileRunning = running;
       const id = localId();
       dispatch({ kind: "__user", text, pending: queuedWhileRunning, id } as never);
@@ -65,6 +80,6 @@ export function useSubmit({ port, running, dispatch, trajDispatch, refreshStatus
         return e instanceof HttpError && e.reason?.code === "shell.unavailable_over_http" ? "shell_unavailable" : false;
       }
     },
-    [port, running, runningIntent, dispatch, trajDispatch, submitOrQueue, fail],
+    [port, running, runningIntent, dispatch, trajDispatch, submitOrQueue, fail, onOpenSession],
   );
 }

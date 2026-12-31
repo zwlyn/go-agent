@@ -416,6 +416,10 @@ export class MockPort extends MockWorkspace implements AgentPort {
     return `/mock/branch-${turn}.jsonl`;
   }
 
+  async rollover(): Promise<string> {
+    return "/mock/continuation.jsonl";
+  }
+
   async continueFromTail(path: string): Promise<{ path: string; dropped: number }> {
     return { path: path.replace(/\.jsonl$/, "-tail.jsonl"), dropped: 12 };
   }

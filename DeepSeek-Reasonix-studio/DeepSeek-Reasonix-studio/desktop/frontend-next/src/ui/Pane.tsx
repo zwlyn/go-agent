@@ -418,7 +418,7 @@ function PaneView({ port, hub, rt, title, active, visible, sideHost, side, onFoc
 
   const { slots, moveSurface, atComposer, inRail } = useSurfaceSlots(port, s.views, notify);
 
-  const submit = useSubmit({ port, running, dispatch, trajDispatch, refreshStatus, fail });
+  const submit = useSubmit({ port, running, dispatch, trajDispatch, refreshStatus, fail, onOpenSession });
 
   const [inserted, setInserted] = useState<{ n: number; text: string; session?: { id: string; title: string } }>({ n: 0, text: "" });
   // Guidance said from this window stands in the transcript as its own bubble

@@ -22,6 +22,7 @@ func SubmitSlashCommands(m i18n.Messages) []SlashItem {
 		{Label: "/agent", Insert: "/agent ", Hint: "Agent compositions", Descend: true},
 		{Label: "/compact", Insert: "/compact ", Hint: m.CmdCompact},
 		{Label: "/context", Insert: "/context", Hint: m.CmdContext},
+		{Label: "/rollover", Insert: "/rollover", Hint: m.CmdRollover},
 		{Label: "/new", Insert: "/new", Hint: m.CmdNew},
 		{Label: "/clear", Insert: "/clear", Hint: m.CmdClear},
 		{Label: "/rewind", Insert: "/rewind", Hint: m.CmdRewind},
