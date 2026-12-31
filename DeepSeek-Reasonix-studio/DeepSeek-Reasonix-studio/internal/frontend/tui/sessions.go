@@ -327,3 +327,75 @@ func (m *model) pickerPanel() []string {
 	lines = append(lines, termrender.Dim(i18n.M.ResumePickFilter+" · "+i18n.M.ResumePickHint))
 	return panel(lines, m.width, accentEdge)
 }
+
+// ContextWindow is the filled/limit gauge plus the continuity policy the
+// kernel has for this session. Used by the terminal client to decide whether
+// an idle session should rollover to a fresh window after a turn.
+type ContextWindow struct {
+	Used         int    `json:"used"`
+	Window       int    `json:"window"`
+	CompactAt    int    `json:"compact_at"`
+	RolloverMode string `json:"rollover_mode"`
+	RolloverAt   int    `json:"rollover_at"`
+}
+
+// Context reads the server's context gauge and rollover policy.
+func (c *Client) Context(ctx context.Context) (ContextWindow, error) {
+	var out ContextWindow
+	err := c.do(ctx, http.MethodGet, "/context", nil, &out)
+	return out, err
+}
+
+// Rollover asks the server to continue this conversation in a fresh window.
+// automatic=true lets the server enforce its own mode/threshold and leaves a
+// busy or below-threshold session alone.
+func (c *Client) Rollover(ctx context.Context, automatic bool) (string, error) {
+	var out struct {
+		Path string `json:"path"`
+	}
+	if err := c.do(ctx, http.MethodPost, "/session/rollover", map[string]bool{"automatic": automatic}, &out); err != nil {
+		return "", err
+	}
+	return out.Path, nil
+}
+
+type autoRolloverMsg struct {
+	path string
+	err  error
+}
+
+// maybeAutoRollover runs after a top-level turn finishes. It only acts when the
+// session is configured for automatic rollover and the host's own threshold
+// (which already clamps to the compaction boundary) has been reached; the
+// kernel still refuses a busy rotation and returns an empty path.
+func (m *model) maybeAutoRollover() tea.Cmd {
+	return func() tea.Msg {
+		cw, err := m.client.Context(m.ctx)
+		if err != nil || cw.RolloverMode != "auto" || cw.RolloverAt <= 0 || cw.Used < cw.RolloverAt {
+			return nil
+		}
+		path, err := m.client.Rollover(m.ctx, true)
+		if err != nil {
+			return autoRolloverMsg{err: err}
+		}
+		if path == "" {
+			return nil
+		}
+		if err := m.client.Resume(m.ctx, path); err != nil {
+			return autoRolloverMsg{path: path, err: err}
+		}
+		return autoRolloverMsg{path: path}
+	}
+}
+
+// onAutoRollover switches the screen to the continuation the kernel created.
+func (m *model) onAutoRollover(msg autoRolloverMsg) tea.Cmd {
+	if msg.err != nil {
+		m.tr.AddNotice("warn", "rollover: "+msg.err.Error())
+		return m.commit()
+	}
+	if msg.path == "" {
+		return nil
+	}
+	return m.onResumed(resumedMsg{})
+}

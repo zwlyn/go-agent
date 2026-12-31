@@ -2,6 +2,7 @@ package control
 
 import (
 	"encoding/json"
+	"os"
 	"strings"
 	"testing"
 
@@ -173,5 +174,39 @@ func TestRolloverHandoffKeepsOlderRequirementsAndMidTurnAssistantText(t *testing
 	}
 	if len(body) > rolloverHandoffBytes {
 		t.Fatalf("handoff exceeded byte budget: %d", len(body))
+	}
+}
+
+func TestRolloverCarriesGoalStateToContinuation(t *testing.T) {
+	c, _, _ := runTwoTurns(t)
+	c.SetGoal("finish the migration")
+	source := c.SessionPath()
+	path, err := c.Rollover()
+	if err != nil {
+		t.Fatalf("rollover with active goal: %v", err)
+	}
+	raw, err := os.ReadFile(goalStatePath(path))
+	if err != nil {
+		t.Fatalf("continuation goal sidecar missing: %v", err)
+	}
+	var state goalState
+	if err := json.Unmarshal(raw, &state); err != nil {
+		t.Fatalf("parse continuation goal state: %v", err)
+	}
+	if state.Goal != "finish the migration" || state.Status != GoalStatusRunning {
+		t.Fatalf("continuation goal state = %+v", state)
+	}
+	if c.SessionPath() != source {
+		t.Fatal("rollover must not switch the active session before the frontend opens the child")
+	}
+	child, err := sessionstore.LoadSession(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := c.Resume(child, path); err != nil {
+		t.Fatalf("resume continuation: %v", err)
+	}
+	if c.Goal() != "finish the migration" || c.GoalStatus() != GoalStatusRunning {
+		t.Fatalf("resumed goal = %q (%s), want finish the migration (%s)", c.Goal(), c.GoalStatus(), GoalStatusRunning)
 	}
 }

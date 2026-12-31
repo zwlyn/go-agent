@@ -594,6 +594,25 @@ func (g *goalMachine) buildStateLocked(todos []evidence.TodoItem) (path string, 
 	return g.statePath, b, true
 }
 
+// stateForPath marshals the in-memory Goal state as if it were bound to path,
+// leaving the machine's own state path untouched. Used by rollover to copy the
+// Goal contract onto the continuation session without mutating the source.
+func (g *goalMachine) stateForPath(path string, todos []evidence.TodoItem) ([]byte, bool) {
+	if strings.TrimSpace(path) == "" {
+		return nil, false
+	}
+	g.mu.Lock()
+	defer g.mu.Unlock()
+	if strings.TrimSpace(g.goal) == "" {
+		return nil, false
+	}
+	saved := g.statePath
+	g.statePath = path
+	_, data, ok := g.buildStateLocked(todos)
+	g.statePath = saved
+	return data, ok
+}
+
 // writeState preserves the existing best-effort behavior for background Goal
 // progress. Callers that need transactional persistence use writeStateErr.
 func (g *goalMachine) writeState(path string, data []byte) {

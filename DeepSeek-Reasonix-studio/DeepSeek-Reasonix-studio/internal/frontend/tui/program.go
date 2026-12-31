@@ -348,7 +348,7 @@ func (m *model) update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		cmds := []tea.Cmd{m.commit(), rearm, m.noteRunning(was)}
 		if turnDone {
 			m.noteTurnEnd()
-			cmds = append(cmds, m.commit(), m.fetchMeters(), m.viewedOnTurnEnd())
+			cmds = append(cmds, m.commit(), m.fetchMeters(), m.viewedOnTurnEnd(), m.maybeAutoRollover())
 		}
 		cmds = append(cmds, m.refetchMoved()...)
 		return m, tea.Batch(cmds...)
@@ -472,6 +472,8 @@ func (m *model) onScreenMsg(msg tea.Msg) (tea.Cmd, bool) {
 		return m.onDeleted(msg), true
 	case resumedMsg:
 		return m.onResumed(msg), true
+	case autoRolloverMsg:
+		return m.onAutoRollover(msg), true
 	case checkpointsMsg:
 		return m.onCheckpoints(msg), true
 	case rewindPlanMsg:

@@ -81,8 +81,8 @@ func (c *Controller) rollover(ratio float64) (string, error) {
 		}
 	}
 	source := c.SessionPath()
-	if c.CompositionBinding() != nil || c.Goal() != "" {
-		return "", fmt.Errorf("%w: rollover requires an ordinary conversation without a bound goal", ErrBranchUnavailable)
+	if c.CompositionBinding() != nil {
+		return "", fmt.Errorf("%w: rollover requires an ordinary conversation without a composition binding", ErrBranchUnavailable)
 	}
 	if c.PendingPrompt() || c.hasUnfinishedSessionJobs(source) {
 		return "", ErrTurnRunning
@@ -186,6 +186,15 @@ func (c *Controller) rollover(ratio float64) (string, error) {
 	}
 	if err := saveConversationBranch(path, child, meta, func() error { return nil }); err != nil {
 		return "", err
+	}
+	// Carry an existing Goal (running, paused, blocked, or finished) into the
+	// continuation. The sidecar is keyed by session path; without the copy the
+	// successor would silently lose the goal contract, budgets and progress on
+	// its first turn. The source keeps its own copy untouched.
+	if goalData, ok := c.goals.stateForPath(goalStatePath(path), todos); ok {
+		if err := c.goals.writeStateErr(goalStatePath(path), goalData); err != nil {
+			return "", err
+		}
 	}
 	return path, nil
 }

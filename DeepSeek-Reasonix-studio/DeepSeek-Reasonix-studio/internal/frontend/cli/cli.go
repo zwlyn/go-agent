@@ -526,6 +526,15 @@ func runAgent(args []string, version string) int {
 
 	chain.begin(ctrl, version, prompt)
 	runErr := ctrl.Run(ctx, prompt)
+	// Headless continuity: when the session is configured for automatic
+	// rollover and the completed turn crossed the policy threshold, leave a
+	// handoff continuation on disk. A later `--continue`/resume picks it up;
+	// a turn that was cancelled or never happened is left alone.
+	if cfg != nil && ctx.Err() == nil && runErr == nil {
+		if mode, ratio := cfg.RolloverPolicy(ctrl.ModelRef()); mode == "auto" {
+			_, _ = ctrl.RolloverIfDue(ratio)
+		}
+	}
 	reporter.RecordRecovery(ctrl.DrainRecoveryMetrics())
 	completion := classifyRunCompletion(runErr).withFolderRefusal(chain.refusedByFolderTrust(os.Stderr))
 	if cfg != nil {
