@@ -12,13 +12,22 @@ import (
 // Verify the original constraint actually crosses the model request boundary
 // after ten physical session changes, without copying the previous handoffs.
 func TestEffectRolloverTenWindows(t *testing.T) {
+	testEffectRolloverWindows(t, 10)
+}
+
+func TestEffectRolloverThirtyTwoWindows(t *testing.T) {
+	testEffectRolloverWindows(t, 32)
+}
+
+func testEffectRolloverWindows(t *testing.T, rollovers int) {
+	t.Helper()
 	h := newProjectionHarness(t, "context-rollover-effect", "", "\ncontext_window = 131072\n")
 	h.ctrl.EnsureSessionPath()
 	const rootConstraint = "库存协议要求 ALPHA-481：必须匹配已签订协议"
 	const finalRequest = "FINAL_QUERY：请确认库存协议要求"
 	h.turn(rootConstraint)
 	rootID := sessionstore.BranchID(h.ctrl.SessionPath())
-	for i := 2; i <= 11; i++ {
+	for i := 2; i <= rollovers+1; i++ {
 		path, err := h.ctrl.Rollover()
 		if err != nil {
 			t.Fatalf("segment %d rollover: %v", i, err)
@@ -37,7 +46,7 @@ func TestEffectRolloverTenWindows(t *testing.T) {
 		if err := h.ctrl.Resume(child, path); err != nil {
 			t.Fatal(err)
 		}
-		if i < 11 {
+		if i < rollovers+1 {
 			h.turn(fmt.Sprintf("工作阶段 %d：处理报表格式", i))
 		}
 	}
