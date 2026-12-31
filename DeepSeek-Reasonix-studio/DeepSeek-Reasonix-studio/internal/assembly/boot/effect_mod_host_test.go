@@ -26,6 +26,10 @@ type modProvider struct {
 	mu      sync.Mutex
 	reqs    []provider.Request
 	command string
+	// issued records that this scripted turn already asked for its one command,
+	// so a host-authored follow-up (the verification nudge) gets a final text
+	// instead of re-running the command.
+	issued bool
 }
 
 func (p *modProvider) Name() string { return "boot-effect-mod" }
@@ -33,10 +37,13 @@ func (p *modProvider) Name() string { return "boot-effect-mod" }
 func (p *modProvider) Stream(_ context.Context, req provider.Request) (<-chan provider.Chunk, error) {
 	p.mu.Lock()
 	p.reqs = append(p.reqs, req)
+	issue := p.command != "" && !p.issued && req.Messages[len(req.Messages)-1].Role != provider.RoleTool
+	if issue {
+		p.issued = true
+	}
 	p.mu.Unlock()
 	ch := make(chan provider.Chunk, 3)
-	last := req.Messages[len(req.Messages)-1]
-	if last.Role != provider.RoleTool && p.command != "" {
+	if issue {
 		args, _ := json.Marshal(map[string]string{"command": p.command})
 		ch <- provider.Chunk{Type: provider.ChunkToolCall, ToolCall: &provider.ToolCall{ID: "call-1", Name: "bash", Arguments: string(args)}}
 	} else {
@@ -145,7 +152,10 @@ func setModsSwitch(t *testing.T, on bool) {
 
 func runModTurn(t *testing.T, prov *modProvider, command string) {
 	t.Helper()
+	prov.mu.Lock()
 	prov.command = command
+	prov.issued = false
+	prov.mu.Unlock()
 	res, err := BuildRuntime(t.Context(), Options{Sink: event.Discard})
 	if err != nil {
 		t.Fatal(err)

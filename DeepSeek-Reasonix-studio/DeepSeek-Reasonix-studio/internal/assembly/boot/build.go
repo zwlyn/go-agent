@@ -502,7 +502,7 @@ func (b *builder) controller() (*control.Controller, error) {
 func (b *builder) executor() *agent.Agent {
 	cfg, entry, t := b.cfg, b.model.entry, &b.tools
 	triageProv, triageRef, triagePrice := resolveTriage(cfg, b.model.ref, b.proxy)
-	ag := agent.New(b.execProv, t.reg, newObservedSession(b.prompt.prompt), agent.Options{
+	agentOpts := agent.Options{
 		MaxSteps:       t.maxSteps,
 		MaxStepsKey:    b.opts.MaxStepsKey,
 		Temperature:    cfg.Agent.Temperature,
@@ -535,9 +535,46 @@ func (b *builder) executor() *agent.Agent {
 		SubagentDepth:     0,
 		MaxSubagentDepth:  t.sub.maxDepth,
 		ProviderRetries:   agent.ProviderRetriesFromConfig(cfg.Agent.MaxProviderRetries),
-	}, b.sink)
+		// Ordinary turns get the verification closure: one bounded reminder
+		// when files changed without a fresh passing check, plus post-edit LSP
+		// diagnostics appended to successful edits.
+		VerifyNudge: true,
+	}
+	if t.lsp != nil {
+		agentOpts.PostEditDiagnostics = postEditDiagnostics(t.lsp)
+	}
+	ag := agent.New(b.execProv, t.reg, newObservedSession(b.prompt.prompt), agentOpts, b.sink)
 	ag.SetNativeVideo(nativeVideoSource(entry, cfg))
 	return ag
+}
+
+// postEditDiagnostics adapts the session's language-server manager into the
+// agent's post-edit diagnostic hook: at most two changed files, bounded wait per
+// file, silent on unsupported files or a server that failed to answer.
+func postEditDiagnostics(mgr *lsp.Manager) func(ctx context.Context, paths []string) string {
+	return func(ctx context.Context, paths []string) string {
+		var b strings.Builder
+		for i, p := range paths {
+			if i >= 2 {
+				break
+			}
+			dctx, cancel := context.WithTimeout(ctx, 3*time.Second)
+			out, err := mgr.Diagnostics(dctx, p)
+			cancel()
+			if err != nil {
+				continue
+			}
+			out = strings.TrimSpace(out)
+			if out == "" || strings.HasPrefix(out, "no diagnostics for ") {
+				continue
+			}
+			if b.Len() > 0 {
+				b.WriteString("\n")
+			}
+			b.WriteString(out)
+		}
+		return b.String()
+	}
 }
 
 // perseverationRetries resolves the degenerate-generation-loop budget for the

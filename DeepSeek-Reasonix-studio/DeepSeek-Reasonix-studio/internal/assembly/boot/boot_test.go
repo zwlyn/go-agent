@@ -4259,6 +4259,9 @@ model = "x"
 	prov := testutil.NewMock("additional-dir-write",
 		testutil.Turn{ToolCalls: []provider.ToolCall{{ID: "write-1", Name: "write_file", Arguments: fmt.Sprintf(`{"path":%q,"content":"ok"}`, target)}}},
 		testutil.Turn{Text: "done"},
+		// One extra final turn answers the host verification nudge sent after the
+		// unverified write.
+		testutil.Turn{Text: "done"},
 	)
 	setBootTokenProfileTestProvider(t, prov)
 	ctrl, err := Build(context.Background(), Options{Sink: event.Discard, AdditionalDirs: []string{extra}})

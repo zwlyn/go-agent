@@ -328,6 +328,8 @@ type Agent struct {
 	// hardest review. Empty means undeclared, and the host says so rather than
 	// guessing sensitivity from how a path is spelled.
 	projectSensitivePaths []string
+	// verifyNudge arms the end-of-turn verification closure (Options.VerifyNudge).
+	verifyNudge bool
 
 	// deliveryProfile enables the runtime-enforced delivery contract. The stable
 	// profile prompt explains intent; this is host state and never enters the
@@ -718,6 +720,7 @@ func New(prov provider.Provider, tools *tool.Registry, session *sessionstore.Ses
 		capabilityLedger:       opts.CapabilityLedger,
 		capabilityAudit:        opts.CapabilityAudit,
 		strictAlternatingRoles: opts.StrictAlternatingRoles,
+		verifyNudge:            opts.VerifyNudge,
 	}
 	a.sess.output.outputBudget = outputBudgetOf(prov)
 	if a.sess.path != "" {
@@ -873,6 +876,7 @@ func (a *Agent) Run(ctx context.Context, input string) (runErr error) {
 	state.runLimitHostOwned = runLimitHostOwned
 	state.workDurationMs = workDurationMs
 	err := a.runToolLoop(ctx, state)
+	a.emitCompletionSummary(err)
 	report(state.answeredMs, err)
 	return err
 }

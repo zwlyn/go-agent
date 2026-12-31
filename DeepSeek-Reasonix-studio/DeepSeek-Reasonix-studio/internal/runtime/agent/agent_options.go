@@ -2,6 +2,7 @@
 package agent
 
 import (
+	"context"
 	"reasonix/internal/contract/ablation"
 	"reasonix/internal/contract/provider"
 	"reasonix/internal/contract/tool"
@@ -162,6 +163,19 @@ type Options struct {
 	// Deprecated: prefer AgentPreset + turn TaskPolicy. Still honored when
 	// AgentPreset is empty for one compatibility version of direct constructors.
 	DeliveryProfile bool
+
+	// VerifyNudge arms the end-of-turn verification closure: when a turn
+	// mutated workspace files and no passing verification covers the latest
+	// change, the host gives the model one bounded reminder to run the smallest
+	// relevant check (or explicitly state what remains unverified) before the
+	// final answer is accepted. Direct constructors leave it off.
+	VerifyNudge bool
+
+	// PostEditDiagnostics, when set, returns a bounded diagnostic summary for
+	// paths a successful edit/write just changed. The text is appended to that
+	// tool's result so the model fixes new errors in the same round instead of
+	// waiting for a later manual lsp_diagnostics call. nil disables it.
+	PostEditDiagnostics func(ctx context.Context, paths []string) string
 
 	// AgentPreset is the session role setting (balanced|delivery). Empty
 	// falls back to balanced unless DeliveryProfile is true (then delivery).

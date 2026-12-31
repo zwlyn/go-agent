@@ -575,3 +575,18 @@ func hasSuccessfulCompleteStepForTodo(receipts []Receipt, index int, current []T
 	}
 	return false
 }
+
+// LastReceipt returns the most recently filed receipt, if any. Callers use it
+// immediately after recording one call to inspect what that call actually
+// touched without scanning the whole turn ledger.
+func (l *Ledger) LastReceipt() (Receipt, bool) {
+	if l == nil {
+		return Receipt{}, false
+	}
+	l.mu.Lock()
+	defer l.mu.Unlock()
+	if len(l.receipts) == 0 {
+		return Receipt{}, false
+	}
+	return l.receipts[len(l.receipts)-1], true
+}

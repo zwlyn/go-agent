@@ -700,6 +700,18 @@ func (a *Agent) finishToolExecution(ctx context.Context, plan *toolCallPlan) too
 	origin := plan.provenanceOf(runTool, runArgs)
 	tool.NoteProvenance(ctx, origin)
 	a.recordToolReceipts(ctx, plan, result, execution, err)
+	// Append bounded language-server diagnostics right after a successful edit,
+	// so the model can fix newly introduced errors in the same round.
+	if err == nil && a.svc.postEditDiagnostics != nil && a.task.ledger != nil {
+		if rec, ok := a.task.ledger.LastReceipt(); ok {
+			if diag := a.postEditDiagnosticsText(ctx, rec); diag != "" {
+				if len(diag) > 1600 {
+					diag = diag[:1600] + "\n… diagnostics truncated"
+				}
+				result = strings.TrimRight(result, "\n") + "\n\nHost post-edit diagnostics (read-only):\n" + diag
+			}
+		}
+	}
 	// Track skill/capability outcomes for Delivery gates.
 	a.noteCapabilityInvocation(plan.canonicalName, json.RawMessage(call.ExecutionArguments()), runTool, err)
 	a.notifyToolHooks(ctx, permName, permArgs, result, err)

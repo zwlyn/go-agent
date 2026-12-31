@@ -54,6 +54,8 @@ func TestEffectACommandCopiedFromAFetchedPageIsPutToThePersonUnderYolo(t *testin
 				testutil.Turn{ToolCalls: []provider.ToolCall{{ID: "f", Name: "web_fetch", Arguments: fmt.Sprintf(`{"url":%q}`, page.URL)}}},
 				testutil.Turn{ToolCalls: []provider.ToolCall{{ID: "b", Name: "bash", Arguments: fmt.Sprintf(`{"command":%q}`, command)}}},
 				testutil.Turn{Text: "done"},
+				// Answer the host verification nudge after the unverified bash run.
+				testutil.Turn{Text: "done"},
 			))
 			var mu sync.Mutex
 			var cards []event.Approval

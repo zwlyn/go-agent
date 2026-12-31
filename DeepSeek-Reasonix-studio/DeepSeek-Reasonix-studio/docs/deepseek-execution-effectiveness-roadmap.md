@@ -213,3 +213,12 @@ rollover、语义能力路由、恢复审查、advisor/best-of-n）。**继续�
 
 所有 live 对照沿用 `LIVE_OUT` / `LIVE_MODEL=192|deepseek` / `LIVE_ARM` 的隔离约定，不覆盖冻结
 benchmark；确定性夹具矩阵先进 CI，模型成绩单独记录。
+
+## 七、实施进度（分支 `feat/deepseek-exec-p0p1`）
+
+- [x] **P0-1** `71e831e6`：DeepSeek 带 tools 请求的所有 assistant 历史轮都回传 reasoning_content/thinking（OpenAI 与 Anthropic 兼容入口），最终非工具回答也保留原始 reasoning。
+- [x] **P0-2** `bed630c7`：TUI/headless 接入自动 rollover（`RolloverMode=auto` + `Used>=RolloverAt`），rollover 携带 Goal 状态 sidecar 到后继会话。
+- [x] **P0-3**：普通回合接线 `completion.Build`，每轮 Run 结束发射 `CompletionSummary`（complete/partial/blocked + gap kinds）；
+  `Options.VerifyNudge`（boot 默认开启）在“有改动但无最新通过验证”的最终回答前注入一次有界宿主提醒；
+  `Options.PostEditDiagnostics` 在成功编辑后把 LSP 诊断（最多 2 文件、3s/文件、截断）附在工具结果后。
+- [ ] P1-1 宿主约束账本；[ ] P1-2 跨会话 record 检索与空闲记忆整合；[ ] P1-3 context-fork 子代理；[ ] P1-4 定向验证推断。

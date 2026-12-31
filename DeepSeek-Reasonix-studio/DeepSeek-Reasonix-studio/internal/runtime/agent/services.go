@@ -1,6 +1,7 @@
 package agent
 
 import (
+	"context"
 	"sync/atomic"
 
 	"reasonix/internal/base/diff"
@@ -97,6 +98,9 @@ type agentServices struct {
 	// pathObserver is told which workspace files this agent's completed tool
 	// calls touched. Sub-agents have none: their reads are not the session's.
 	pathObserver PathObserver
+	// postEditDiagnostics returns bounded language-server diagnostics for paths
+	// a successful edit just changed; nil disables automatic diagnostics.
+	postEditDiagnostics func(ctx context.Context, paths []string) string
 }
 
 // newAgentServices binds the collaborators New resolved. It exists so New stays
@@ -107,25 +111,26 @@ func newAgentServices(
 	configWrite tool.ConfigWriteApprover, hooks ToolHooks, opts Options,
 ) agentServices {
 	return agentServices{
-		prov:              prov,
-		triage:            opts.TriageProvider,
-		triageRef:         opts.TriageModelRef,
-		triagePricing:     opts.TriagePricing,
-		screenExternal:    opts.ScreenExternalContent,
-		tools:             tools,
-		pricing:           opts.Pricing,
-		sink:              sink,
-		gate:              gate,
-		checkTargetAccess: opts.CheckTargetAccess,
-		extensions:        opts.Extensions,
-		recoveryGate:      opts.RecoveryGate,
-		sandboxEscape:     sandboxEscape,
-		configWrite:       configWrite,
-		hooks:             hooks,
-		jobs:              opts.Jobs,
-		memQueue:          opts.MemoryQueue,
-		writeScheduler:    opts.WriteScheduler,
-		workspaceLease:    opts.WorkspaceLease,
-		mutationObserver:  opts.MutationObserver,
+		prov:                prov,
+		triage:              opts.TriageProvider,
+		triageRef:           opts.TriageModelRef,
+		triagePricing:       opts.TriagePricing,
+		screenExternal:      opts.ScreenExternalContent,
+		tools:               tools,
+		pricing:             opts.Pricing,
+		sink:                sink,
+		gate:                gate,
+		checkTargetAccess:   opts.CheckTargetAccess,
+		extensions:          opts.Extensions,
+		recoveryGate:        opts.RecoveryGate,
+		sandboxEscape:       sandboxEscape,
+		configWrite:         configWrite,
+		hooks:               hooks,
+		jobs:                opts.Jobs,
+		memQueue:            opts.MemoryQueue,
+		writeScheduler:      opts.WriteScheduler,
+		workspaceLease:      opts.WorkspaceLease,
+		mutationObserver:    opts.MutationObserver,
+		postEditDiagnostics: opts.PostEditDiagnostics,
 	}
 }

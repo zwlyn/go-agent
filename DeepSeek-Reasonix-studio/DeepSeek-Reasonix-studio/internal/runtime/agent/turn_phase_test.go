@@ -14,6 +14,8 @@ import (
 type phaseSink struct {
 	phases      []string
 	completions int
+	lastVerdict string
+	lastGaps    []string
 }
 
 func (s *phaseSink) Emit(e event.Event) {
@@ -22,6 +24,10 @@ func (s *phaseSink) Emit(e event.Event) {
 	}
 	if e.Kind == event.CompletionSummary {
 		s.completions++
+		if e.Completion != nil {
+			s.lastVerdict = e.Completion.Verdict
+			s.lastGaps = append([]string(nil), e.Completion.GapKinds...)
+		}
 	}
 }
 
