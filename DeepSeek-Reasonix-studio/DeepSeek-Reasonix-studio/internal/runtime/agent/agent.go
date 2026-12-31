@@ -330,6 +330,10 @@ type Agent struct {
 	projectSensitivePaths []string
 	// verifyNudge arms the end-of-turn verification closure (Options.VerifyNudge).
 	verifyNudge bool
+	// effortEscalation arms failure-driven depth escalation; autoEffort holds a
+	// host-chosen override that never overwrites the user's session choice.
+	effortEscalation bool
+	autoEffort       atomic.Pointer[string]
 
 	// deliveryProfile enables the runtime-enforced delivery contract. The stable
 	// profile prompt explains intent; this is host state and never enters the
@@ -721,6 +725,7 @@ func New(prov provider.Provider, tools *tool.Registry, session *sessionstore.Ses
 		capabilityAudit:        opts.CapabilityAudit,
 		strictAlternatingRoles: opts.StrictAlternatingRoles,
 		verifyNudge:            opts.VerifyNudge,
+		effortEscalation:       opts.EffortEscalation,
 	}
 	a.sess.output.outputBudget = outputBudgetOf(prov)
 	if a.sess.path != "" {

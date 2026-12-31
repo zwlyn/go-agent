@@ -538,7 +538,8 @@ func (b *builder) executor() *agent.Agent {
 		// Ordinary turns get the verification closure: one bounded reminder
 		// when files changed without a fresh passing check, plus post-edit LSP
 		// diagnostics appended to successful edits.
-		VerifyNudge: true,
+		VerifyNudge:      true,
+		EffortEscalation: true,
 	}
 	if t.lsp != nil {
 		agentOpts.PostEditDiagnostics = postEditDiagnostics(t.lsp)

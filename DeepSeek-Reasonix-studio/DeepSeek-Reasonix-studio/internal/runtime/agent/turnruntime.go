@@ -16,6 +16,7 @@ type turnRuntime struct {
 	emptyFinalBlocks   int
 	handoffNudges      int
 	verifyNudged       bool
+	verifyFailures     int
 	usedAnyTool        bool
 	contextToolRepairs int
 	graceRound         bool

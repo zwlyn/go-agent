@@ -74,3 +74,53 @@ func (*mockProviderNoEffort) Stream(context.Context, provider.Request) (<-chan p
 	close(ch)
 	return ch, nil
 }
+
+func TestVerificationFailuresEscalateEffortUntilPass(t *testing.T) {
+	p := &effortProbe{levels: []string{"low", "high", "max"}}
+	a := New(p, tool.NewRegistry(), sessionstore.NewSession("sys"), Options{EffortEscalation: true}, event.Discard)
+	a.noteVerificationOutcome(false)
+	if got := a.effectiveRequestEffort(); got != "" {
+		t.Fatalf("after one failure effort = %q, want unchanged", got)
+	}
+	a.noteVerificationOutcome(false)
+	if got := a.effectiveRequestEffort(); got != "max" {
+		t.Fatalf("after two failures effort = %q, want max", got)
+	}
+	if err := a.Run(context.Background(), "hello"); err != nil {
+		t.Fatal(err)
+	}
+	if len(p.efforts) != 1 || p.efforts[0] != "max" {
+		t.Fatalf("request efforts = %v, want [max]", p.efforts)
+	}
+	a.noteVerificationOutcome(true)
+	if err := a.Run(context.Background(), "again"); err != nil {
+		t.Fatal(err)
+	}
+	if len(p.efforts) != 2 || p.efforts[1] != "" {
+		t.Fatalf("request efforts after pass = %v, want second empty", p.efforts)
+	}
+}
+
+func TestEffortEscalationKeepsUserChoiceAndClearsOnUserChange(t *testing.T) {
+	p := &effortProbe{levels: []string{"low", "high", "max"}}
+	a := New(p, tool.NewRegistry(), sessionstore.NewSession("sys"), Options{EffortEscalation: true}, event.Discard)
+	a.SetRequestEffort("high")
+	a.noteVerificationOutcome(false)
+	a.noteVerificationOutcome(false)
+	if got := a.effectiveRequestEffort(); got != "max" {
+		t.Fatalf("escalated effort = %q, want max", got)
+	}
+	if a.RequestEffort() != "high" {
+		t.Fatalf("session effort = %q, want high untouched", a.RequestEffort())
+	}
+	a.SetRequestEffort("high")
+	if got := a.effectiveRequestEffort(); got != "high" {
+		t.Fatalf("after explicit user change effort = %q, want high", got)
+	}
+	// Already at the highest level: no escalation is needed or announced.
+	a.SetRequestEffort("max")
+	a.noteVerificationOutcome(false)
+	if a.autoEffort.Load() != nil {
+		t.Fatal("auto effort set although user already chose the highest level")
+	}
+}

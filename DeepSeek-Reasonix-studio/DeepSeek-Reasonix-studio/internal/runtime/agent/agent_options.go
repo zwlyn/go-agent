@@ -171,6 +171,12 @@ type Options struct {
 	// final answer is accepted. Direct constructors leave it off.
 	VerifyNudge bool
 
+	// EffortEscalation arms failure-driven reasoning depth escalation: when two
+	// verification runs fail consecutively in a turn, later requests use the
+	// highest depth the provider accepts; the first passing verification drops
+	// back to the session's chosen effort. Requests only, never the prompt.
+	EffortEscalation bool
+
 	// PostEditDiagnostics, when set, returns a bounded diagnostic summary for
 	// paths a successful edit/write just changed. The text is appended to that
 	// tool's result so the model fixes new errors in the same round instead of

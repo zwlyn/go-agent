@@ -700,6 +700,14 @@ func (a *Agent) finishToolExecution(ctx context.Context, plan *toolCallPlan) too
 	origin := plan.provenanceOf(runTool, runArgs)
 	tool.NoteProvenance(ctx, origin)
 	a.recordToolReceipts(ctx, plan, result, execution, err)
+	if plan.verification && execution != nil {
+		switch execution.Verification {
+		case tool.ShellVerificationPassed:
+			a.noteVerificationOutcome(true)
+		case tool.ShellVerificationFailed:
+			a.noteVerificationOutcome(false)
+		}
+	}
 	// Append bounded language-server diagnostics right after a successful edit,
 	// so the model can fix newly introduced errors in the same round.
 	if err == nil && a.svc.postEditDiagnostics != nil && a.task.ledger != nil {
