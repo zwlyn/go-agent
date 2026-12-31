@@ -90,3 +90,10 @@ been produced by these checks.
 - For resume into a runtime already running the continuation's model, use
   that runtime's actual provider identity, not an independently resolved
   static catalog identity.
+
+## Configuration governance correction
+- Slice 3 commit e2706c38b30794e623f8c5bc5695b93d6b76778f, run 52913836147:
+  config and sessionstore tests passed; controller/serve initialization failed
+  with setting.undeclared for the new rollover keys. Declare these keys as
+  Guarded/Immediate, meaning only user config edits opt in; the server reads
+  them on each policy check. Do not claim a pass until the corrected CI succeeds.
