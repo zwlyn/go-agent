@@ -223,4 +223,5 @@ benchmark；确定性夹具矩阵先进 CI，模型成绩单独记录。
   `Options.PostEditDiagnostics` 在成功编辑后把 LSP 诊断（最多 2 文件、3s/文件、截断）附在工具结果后。
 - [x] **P1-1**：宿主约束账本 `internal/runtime/constraints`——从真实用户消息确定性抽取显式硬约束（中英文 must/must not/only/keep compatible…），同对象禁止规则新覆盖旧、最多 12 条；每轮以 `<task-constraints>` 瞬态块贴近用户文本注入，并加入 `SupersededUserBlockTags` 避免历史累积；rollover handoff 携带该块到后继会话。
 - [x] **P1-4**：未验证提醒附带定向检查推断（`verify_suggest.go`：按改动文件与工作区标记推断 `go test ./<pkg>`、`python -m pytest`/`py_compile`、`cargo check`、`npm test`，最多 3 条，与项目声明检查去重）。
-- [ ] P1-2 跨会话 record 检索与空闲记忆整合；[ ] P1-3 context-fork 子代理。
+- [x] **P1-2（记录检索 + 候选提取）**：`recall` 新增 `scope=workspace`，按工作区扫描最近 24 个历史会话（单文件 ≤4 MiB、跳过 LocalOnly/Derived/HostAuthored），返回带 session/时间/role 的历史片段并显式提示“当时记录，先重读文件/重跑检查”，排除当前会话；`constraints.Preferences` 在 rollover handoff 生成 `<memory-candidates>` 候选（不自动写入 memory store，未做模型空闲整合调用）。
+- [x] **P1-3（context-fork 精简版）**：`spawn_agents` 每任务新增 `context:"fresh"|"fork"`；fork 把父会话最近纯文本 user/assistant 轮（≤32 KiB、跳过工具调用/host 提醒、保留 task-constraints/continuation handoff）渲染为 `<fork-context>` 证据块注入子会话。未克隆原始消息前缀，因此不保证父子共享 provider 前缀缓存。
