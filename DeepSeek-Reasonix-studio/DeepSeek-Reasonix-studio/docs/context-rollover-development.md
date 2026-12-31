@@ -266,6 +266,22 @@ been produced by these checks.
 - Verification: `go vet ./internal/session/control`, targeted recall matrix
   and boot rollover/continuation tests pass.
 
+## Compact cache codec without gob bloat (2026-12-31)
+
+- **No new packaged dependency.** `encoding/gob` was the only importer of that
+  stdlib package in the app; a stripped minimal binary grew by about 0.5 MiB
+  when it was linked. The disk cache now uses a fixed-layout binary codec built
+  on `encoding/binary`, which the app already links: magic + schema version +
+  uvarint lengths/flags + raw UTF-8 strings + trailing 8-byte FNV-1a checksum.
+  No new production imports beyond packages already in the binary, and the
+  cache payload is smaller than gob (no type descriptors). Cache schema version
+  is 3; old gob files fail the magic/version check and are rebuilt/pruned.
+- **Corruption fails closed.** The checksum rejects truncated, trailing-byte,
+  bit-flipped, or wrong-version payloads; payloads over the 16 MiB limit are
+  rejected before creating a file; decode caps slice preallocation and validates
+  consumed length. Tests: `TestContinuationDiskCacheCodecRoundTripAndCorruption`
+  plus the existing cross-process reuse and tool-metadata round-trip tests.
+
 Still next (not in this change): true persistent cross-process FTS index +
 hybrid retrieval (only whole-chain verified cache reuse is covered; SQLite/
 projectiondb is not fast enough for the per-turn path without a long-lived
