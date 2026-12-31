@@ -39,6 +39,9 @@ var TransientUserBlockTags = []string{
 	"mcp-prompt-failure",
 	"refused-calls",
 	"continuation-context",
+	// The host-owned constraint ledger is restated on every real turn; older
+	// copies in retained history are superseded by the newest one.
+	"task-constraints",
 }
 
 // SupersededUserBlockTags names the transient blocks carrying standing state

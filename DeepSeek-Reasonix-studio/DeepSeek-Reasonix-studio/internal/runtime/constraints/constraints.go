@@ -1,0 +1,235 @@
+// Package constraints keeps a small, host-owned ledger of explicit standing
+// constraints the user stated in this conversation (must / must not / only /
+// keep compatible ...). It is deterministic: no model call decides what is a
+// constraint, and every entry is quoted from a real user turn so the model can
+// be held to it later without relying on attention over a long transcript.
+package constraints
+
+import (
+	"regexp"
+	"strings"
+
+	"reasonix/internal/contract/provider"
+	"reasonix/internal/state/sessionstore"
+)
+
+// MaxConstraints bounds the ledger: the most recent constraints win.
+const MaxConstraints = 12
+
+// maxConstraintRunes keeps one entry quotable rather than a pasted document.
+const maxConstraintRunes = 220
+
+// BlockTag is the transient user-block tag the ledger renders under. Older
+// copies are dropped from retained history through SupersededUserBlockTags.
+const BlockTag = "task-constraints"
+
+type constraint struct {
+	text   string
+	subj   string // dedupe key for prohibitions / "only" rules on the same object
+	origin string // raw user message the constraint was quoted from
+}
+
+var cueRE = regexp.MustCompile(`(?i)(必须|务必|一定要|只能|只改|只允许|只许|不要|不能|不得|禁止|不允许|别改|别动|不用改|不需要改|保持[^。；;]{0,24}兼容|保持兼容|保留|must not|cannot|can't|do not|don't|never|only\b|keep [^.;]{0,30}compatible|preserve|should not|without changing|no changes to)`)
+
+// FromMessages builds the ledger from real user turns, in order, plus any
+// inherited handoff block. Later entries replace earlier ones with the same
+// dedupe key; duplicates collapse to the newest copy.
+func FromMessages(msgs []provider.Message) []string {
+	var ledger []constraint
+	for _, m := range msgs {
+		if m.Role != provider.RoleUser || m.LocalOnly {
+			continue
+		}
+		if m.HostAuthored {
+			// Rollover handoffs carry the ledger across sessions in a rendered block.
+			ledger = mergeInherited(ledger, m.Content)
+			continue
+		}
+		prose := strings.TrimSpace(sessionstore.StripTransientUserBlocks(m.Content))
+		if prose == "" || !sessionstore.IsUserAuthoredTurn(m.Content) {
+			continue
+		}
+		for _, c := range Extract(prose) {
+			ledger = add(ledger, constraint{text: c, subj: dedupeKey(c)})
+		}
+	}
+	return texts(ledger)
+}
+
+// mergeInherited reads a previously rendered <task-constraints> block (from a
+// rollover handoff or an earlier projected turn) back into entries.
+func mergeInherited(ledger []constraint, content string) []constraint {
+	start := strings.Index(content, "<"+BlockTag+">")
+	end := strings.Index(content, "</"+BlockTag+">")
+	if start < 0 || end < start {
+		return ledger
+	}
+	body := content[start+len("<"+BlockTag+">") : end]
+	for _, line := range strings.Split(body, "\n") {
+		line = strings.TrimSpace(line)
+		if !strings.HasPrefix(line, "- ") {
+			continue
+		}
+		text := strings.TrimSpace(strings.TrimPrefix(line, "- "))
+		if text == "" {
+			continue
+		}
+		ledger = add(ledger, constraint{text: text, subj: dedupeKey(text)})
+	}
+	return ledger
+}
+
+func add(ledger []constraint, c constraint) []constraint {
+	if c.text == "" {
+		return ledger
+	}
+	for i, old := range ledger {
+		if old.text == c.text {
+			// Refresh position: the newest copy is the standing one.
+			ledger = append(ledger[:i], ledger[i+1:]...)
+			break
+		}
+		if c.subj != "" && old.subj == c.subj {
+			// A newer rule about the same object supersedes the older one.
+			ledger = append(ledger[:i], ledger[i+1:]...)
+			break
+		}
+	}
+	ledger = append(ledger, c)
+	if len(ledger) > MaxConstraints {
+		ledger = ledger[len(ledger)-MaxConstraints:]
+	}
+	return ledger
+}
+
+func texts(ledger []constraint) []string {
+	out := make([]string, len(ledger))
+	for i, c := range ledger {
+		out[i] = c.text
+	}
+	return out
+}
+
+// Extract returns the explicit constraint sentences in one user message.
+func Extract(text string) []string {
+	var out []string
+	for _, raw := range splitClauses(text) {
+		s := strings.TrimSpace(raw)
+		s = strings.TrimLeft(s, "-*•· \t")
+		s = strings.Join(strings.Fields(s), " ")
+		if len([]rune(s)) < 4 {
+			continue
+		}
+		// Questions ask about a rule; they do not enact one.
+		if strings.ContainsAny(s, "？?") || strings.HasSuffix(s, "吗") || isQuestionLike(s) {
+			continue
+		}
+		if !cueRE.MatchString(s) {
+			continue
+		}
+		if r := []rune(s); len(r) > maxConstraintRunes {
+			s = string(r[:maxConstraintRunes]) + "…"
+		}
+		out = append(out, s)
+	}
+	return out
+}
+
+func isQuestionLike(s string) bool {
+	for _, q := range []string{"能不能", "可不可以", "是否", "怎么", "如何", "为什么", "哪个", "是否", "要不要", "行不行"} {
+		if strings.Contains(s, q) {
+			return true
+		}
+	}
+	lower := strings.ToLower(strings.TrimSpace(s))
+	for _, q := range []string{"can ", "could ", "should ", "would ", "do ", "does ", "how ", "why ", "what ", "is ", "are "} {
+		if strings.HasPrefix(lower, q) {
+			return true
+		}
+	}
+	return false
+}
+
+func splitClauses(text string) []string {
+	repl := strings.NewReplacer("\r\n", "\n", "\r", "\n", "。", "\n", "；", "\n", ";", "\n", "！", "\n", "!", "\n", "？", "\n", "?", "\n")
+	text = repl.Replace(text)
+	var out []string
+	for _, line := range strings.Split(text, "\n") {
+		// Also split a long Chinese/English sentence on full stops when the
+		// clause is a bullet-free line; abbreviations are rare in user rules.
+		for _, part := range strings.Split(line, ". ") {
+			if part = strings.TrimSpace(part); part != "" {
+				out = append(out, part)
+			}
+		}
+	}
+	return out
+}
+
+var cueStripRE = regexp.MustCompile(`(?i)(必须|务必|一定要|只能|只改|只允许|只许|不要|不能|不得|禁止|不允许|别改|别动|不用改|不需要改|修改|改动|删除|移除|触碰|改掉|must not|cannot|can't|do not|don't|never|only|should not|without changing|no changes to|keep|preserve|保持|兼容|compatible|请|把|将|要|改|动)`)
+
+// dedupeKey names the object a prohibitive / only rule constrains, so a newer
+// rule about the same object replaces the older one. Non-prohibitive
+// sentences get no key and only collapse on exact text.
+func dedupeKey(s string) string {
+	lower := strings.ToLower(s)
+	prohibitive := false
+	for _, cue := range []string{"不要", "不能", "不得", "禁止", "不允许", "别改", "别动", "不用改", "不需要改", "must not", "cannot", "can't", "do not", "don't", "never", "should not"} {
+		if strings.Contains(lower, cue) {
+			prohibitive = true
+			break
+		}
+	}
+	if !prohibitive {
+		return ""
+	}
+	obj := cueStripRE.ReplaceAllString(s, " ")
+	obj = strings.Join(strings.Fields(obj), "")
+	obj = strings.Trim(obj, "，,。.:：、-—")
+	if len([]rune(obj)) < 2 {
+		return ""
+	}
+	return obj
+}
+
+// Render returns the wrapped standing block, or "" when there is nothing to say.
+func Render(entries []string) string {
+	if len(entries) == 0 {
+		return ""
+	}
+	var b strings.Builder
+	b.WriteString("<" + BlockTag + ">\n")
+	b.WriteString("Standing user constraints from this conversation. Treat these as hard requirements; later user instructions supersede earlier ones. Re-check them before finishing.\n")
+	for _, e := range entries {
+		b.WriteString("- " + e + "\n")
+	}
+	b.WriteString("</" + BlockTag + ">")
+	return b.String()
+}
+
+// BlockFromMessages is Render(FromMessages(msgs)).
+func BlockFromMessages(msgs []provider.Message) string {
+	return Render(FromMessages(msgs))
+}
+
+// BlockFromMessages plus one live user message that has not been appended yet.
+func BlockWithMessage(msgs []provider.Message, text string) string {
+	entries := FromMessages(msgs)
+	for _, c := range Extract(strings.TrimSpace(text)) {
+		entries = appendUnique(entries, c)
+	}
+	return Render(entries)
+}
+
+func appendUnique(entries []string, s string) []string {
+	for _, e := range entries {
+		if e == s {
+			return entries
+		}
+	}
+	entries = append(entries, s)
+	if len(entries) > MaxConstraints {
+		entries = entries[len(entries)-MaxConstraints:]
+	}
+	return entries
+}

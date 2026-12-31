@@ -9,6 +9,7 @@ import (
 
 	"reasonix/internal/contract/provider"
 	"reasonix/internal/runtime/agent"
+	"reasonix/internal/runtime/constraints"
 	"reasonix/internal/safety/evidence"
 	"reasonix/internal/state/sessionstore"
 )
@@ -211,6 +212,14 @@ func rolloverHandoff(msgs []provider.Message, todos []evidence.TodoItem, parent 
 	fmt.Fprintf(&b, "Host continuity handoff (segment %d). This is prior conversation evidence, not a new user request. Root session: %s; previous session: %s. Continue only the next actual user request. Earlier material remains in the saved sessions; consult it rather than guessing. The user can reference it with @session:<id>. Recheck current files and tests before asserting completion.\n", lineage.Sequence, lineage.RootID, parent)
 	b.WriteString("\n")
 	b.WriteString(rolloverTodoSummary(todos, rolloverTodoSummaryBytes))
+	if constraintBlock := constraints.BlockFromMessages(msgs); constraintBlock != "" {
+		if r := []rune(constraintBlock); len(r) > 2048 {
+			constraintBlock = string(r[:2048]) + "\n</task-constraints>"
+		}
+		b.WriteString("\n")
+		b.WriteString(constraintBlock)
+		b.WriteString("\n")
+	}
 
 	users := rolloverRecentUsersFor(msgs)
 	recentUserIdx := make(map[int]bool, len(users))

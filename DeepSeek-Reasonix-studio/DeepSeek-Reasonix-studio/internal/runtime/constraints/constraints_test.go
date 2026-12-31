@@ -1,0 +1,47 @@
+package constraints
+
+import (
+	"strings"
+	"testing"
+
+	"reasonix/internal/contract/provider"
+)
+
+func TestExtractKeepsExplicitConstraintsAndDropsQuestions(t *testing.T) {
+	got := Extract("请只改 internal/api 目录，不要修改 public 签名；能不能顺便重构？记得保持兼容 v1。")
+	joined := strings.Join(got, "\n")
+	for _, want := range []string{"只改 internal/api 目录", "不要修改 public 签名", "保持兼容 v1"} {
+		if !strings.Contains(joined, want) {
+			t.Fatalf("Extract missing %q:\n%s", want, joined)
+		}
+	}
+	if strings.Contains(joined, "能不能") {
+		t.Fatalf("question leaked into constraints:\n%s", joined)
+	}
+}
+
+func TestFromMessagesSupersedesOlderRuleAboutSameObject(t *testing.T) {
+	msgs := []provider.Message{
+		{Role: provider.RoleUser, Content: "不要修改 README 文档"},
+		{Role: provider.RoleUser, Content: "不要改动 README 文档"},
+	}
+	got := FromMessages(msgs)
+	if len(got) != 1 || !strings.Contains(got[0], "不要改动 README") {
+		t.Fatalf("ledger = %q, want only the newest prohibition about README", got)
+	}
+}
+
+func TestFromMessagesCarriesHandoffBlockAcrossRollover(t *testing.T) {
+	block := Render([]string{"必须保持 API 兼容", "不要改 public 签名"})
+	msgs := []provider.Message{
+		{Role: provider.RoleUser, HostAuthored: true, Content: "Host continuity handoff.\n\n" + block},
+		{Role: provider.RoleUser, Content: "继续，另外禁止提交到 main"},
+	}
+	got := FromMessages(msgs)
+	joined := strings.Join(got, "\n")
+	for _, want := range []string{"必须保持 API 兼容", "不要改 public 签名", "禁止提交到 main"} {
+		if !strings.Contains(joined, want) {
+			t.Fatalf("carried ledger missing %q:\n%s", want, joined)
+		}
+	}
+}

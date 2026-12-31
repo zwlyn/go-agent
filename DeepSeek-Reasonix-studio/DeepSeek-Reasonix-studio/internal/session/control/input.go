@@ -9,6 +9,7 @@ import (
 
 	"reasonix/internal/contract/planmode"
 	"reasonix/internal/ext/skill"
+	"reasonix/internal/runtime/constraints"
 	"reasonix/internal/runtime/langpref"
 	"reasonix/internal/state/memory"
 )
@@ -132,6 +133,14 @@ func (c *Controller) composeWithGoal(
 
 	blocks := c.turnBlocksFor(source, includeHookContext, notes, plan, goal, goalStatus, goalStopCause, responseLanguage, reasoningLanguage)
 	var tail string
+	if includeHookContext && c.executor != nil {
+		// Restate the standing constraint ledger closest to the user text: it
+		// is derived from the conversation every turn, so older copies in
+		// history are superseded without accumulating bytes.
+		if block := constraints.BlockWithMessage(c.executor.Session().Snapshot(), source); block != "" {
+			blocks = append(blocks, turnBlock{"task-constraints", block})
+		}
+	}
 	if includeHookContext {
 		tail = c.recallTail(source, len(notes) > 0)
 		if recalled := c.continuationRecall(source); recalled != "" {

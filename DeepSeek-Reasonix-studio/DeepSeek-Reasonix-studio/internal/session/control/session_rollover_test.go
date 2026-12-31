@@ -6,6 +6,7 @@ import (
 	"strings"
 	"testing"
 
+	"context"
 	"reasonix/internal/contract/provider"
 	"reasonix/internal/safety/evidence"
 	"reasonix/internal/state/sessionstore"
@@ -208,5 +209,40 @@ func TestRolloverCarriesGoalStateToContinuation(t *testing.T) {
 	}
 	if c.Goal() != "finish the migration" || c.GoalStatus() != GoalStatusRunning {
 		t.Fatalf("resumed goal = %q (%s), want finish the migration (%s)", c.Goal(), c.GoalStatus(), GoalStatusRunning)
+	}
+}
+
+func TestConstraintLedgerRidesTurnsAndRollover(t *testing.T) {
+	c, ag, _ := runTwoTurns(t)
+	prompt := "只改 internal/api 目录，不要修改 public 签名"
+	if err := c.runOneTurn(context.Background(), orchestratedTurn{input: prompt, raw: prompt}); err != nil {
+		t.Fatalf("constraint turn: %v", err)
+	}
+	var lastUser string
+	for _, m := range ag.Session().Snapshot() {
+		if m.Role == provider.RoleUser && !m.HostAuthored {
+			lastUser = m.Content
+		}
+	}
+	if !strings.Contains(lastUser, "<task-constraints>") || !strings.Contains(lastUser, "不要修改 public 签名") {
+		t.Fatalf("projected turn missing constraint ledger:\n%s", lastUser)
+	}
+	path, err := c.Rollover()
+	if err != nil {
+		t.Fatalf("rollover: %v", err)
+	}
+	child, err := sessionstore.LoadSession(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(child.Messages) == 0 || !strings.Contains(child.Messages[0].Content, "<task-constraints>") || !strings.Contains(child.Messages[0].Content, "不要修改 public 签名") {
+		t.Fatalf("continuation handoff missing constraint ledger: %+v", child.Messages)
+	}
+	if err := c.Resume(child, path); err != nil {
+		t.Fatalf("resume continuation: %v", err)
+	}
+	composed := c.compose("继续", "继续", true)
+	if !strings.Contains(composed, "<task-constraints>") || !strings.Contains(composed, "不要修改 public 签名") {
+		t.Fatalf("continuation turn lost constraint ledger:\n%s", composed)
 	}
 }
