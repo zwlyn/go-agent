@@ -81,3 +81,15 @@ func TestRolloverRefusesRunningTurn(t *testing.T) {
 		t.Fatalf("expected busy refusal, got %v", err)
 	}
 }
+
+func TestRolloverThreshold(t *testing.T) {
+	if got := RolloverThreshold(131072, 98304, 0.60); got != 78643 {
+		t.Fatalf("rollover threshold: %d", got)
+	}
+	if got := RolloverThreshold(131072, 65536, 0.60); got != 65536 {
+		t.Fatalf("rollover cannot be later than compaction: %d", got)
+	}
+	if got := RolloverThreshold(0, 0, 0.60); got != 0 {
+		t.Fatalf("unknown window cannot trigger: %d", got)
+	}
+}

@@ -70,6 +70,9 @@ func (c *Controller) continuationRecall(query string) string {
 	scanBytes, budgetLimited := 0, false
 	seen := map[string]bool{sessionstore.BranchID(c.SessionPath()): true}
 	for depth := 0; depth < continuationRecallSegments && current.Continuation != nil; depth++ {
+		if current.Continuation.ParentProviderFingerprint != c.RuntimeSelection().ProviderFingerprint {
+			break
+		}
 		id := current.ParentID
 		path := paths[id]
 		if path == "" || seen[id] {

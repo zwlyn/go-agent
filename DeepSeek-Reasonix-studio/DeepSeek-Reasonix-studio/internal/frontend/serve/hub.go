@@ -387,6 +387,10 @@ func (h *Hub) openBound(ctx context.Context, req OpenRequest, inherited *agentco
 		return nil, fmt.Errorf("open %s: %w", root, err)
 	}
 	if settings != nil {
+		if lineage := settings.Continuation; lineage != nil && lineage.ParentProviderFingerprint != "" && lineage.ParentProviderFingerprint != built.Controller.RuntimeSelection().ProviderFingerprint {
+			built.Controller.Close()
+			return nil, fmt.Errorf("open continuation: %w", provider.ErrUnknownModel)
+		}
 		built.Controller.SetPlanMode(settings.Mode == "plan")
 	}
 	srv := New(built.Controller, bc, h.opts.Serve)

@@ -36,11 +36,11 @@ func TestContinuationRecallAcrossSegments(t *testing.T) {
 	if err := c.Resume(child, segment3); err != nil {
 		t.Fatal(err)
 	}
-	got := c.continuationRecall("库存交接已签订协议")
+	got := c.Compose("库存交接已签订协议")
 	if !strings.Contains(got, "必须匹配已签订协议") || !strings.Contains(got, sessionstore.BranchID(rootPath)) {
 		t.Fatalf("original evidence not retrieved: %q", got)
 	}
-	if strings.Contains(got, "Host continuity handoff") || len(got) > continuationRecallBytes {
+	if strings.Contains(got, "Host continuity handoff") || len(c.continuationRecall("库存交接已签订协议")) > continuationRecallBytes {
 		t.Fatalf("synthetic or excessive evidence: %q", got)
 	}
 	c.modelRef = "cloud-test"

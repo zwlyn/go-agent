@@ -177,6 +177,7 @@ type SessionHistory interface {
 	Branch(name string) (string, error)
 	BranchAt(turn int, name string) (string, error)
 	Rollover() (string, error)
+	RolloverIfDue(ratio float64) (string, error)
 	ForkSessionTail(sourcePath string) (path string, dropped int, err error)
 	Branches() ([]sessionstore.BranchInfo, error)
 	BranchTreeText() string

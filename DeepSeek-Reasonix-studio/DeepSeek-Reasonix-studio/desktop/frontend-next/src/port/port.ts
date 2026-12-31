@@ -582,7 +582,7 @@ export interface AgentPort extends RunningWorkPort, MemoryHoldPort, WorkspacePre
   // Copies the conversation up to the end of a turn into a new session and
   // answers with its path; this session stays where it is.
   branchAt(turn: number, name: string): Promise<string>;
-  rollover(): Promise<string>;
+  rollover(automatic?: boolean): Promise<string>;
   availableUndo(): Promise<RewindUndo | null>;
   // Reverses a committed rewind. Only reachable while the caller still holds the
   // transaction id the commit returned.

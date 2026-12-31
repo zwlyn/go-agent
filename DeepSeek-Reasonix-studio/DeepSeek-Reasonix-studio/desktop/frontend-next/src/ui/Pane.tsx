@@ -420,6 +420,8 @@ function PaneView({ port, hub, rt, title, active, visible, sideHost, side, onFoc
   const { slots, moveSurface, atComposer, inRail } = useSurfaceSlots(port, s.views, notify);
 
   const submit = useSubmit({ port, running, dispatch, trajDispatch, refreshStatus, fail, onOpenSession });
+  const rolloverFocus = useRef({ active, running, visible });
+  rolloverFocus.current = { active, running, visible };
 
   const [inserted, setInserted] = useState<{ n: number; text: string; session?: { id: string; title: string } }>({ n: 0, text: "" });
   // Guidance said from this window stands in the transcript as its own bubble
@@ -650,7 +652,14 @@ function PaneView({ port, hub, rt, title, active, visible, sideHost, side, onFoc
           {connect && <ConnectNote offer={connect} />}
           {!connect && <PostureNote port={port} status={status} onChanged={refreshStatus} />}
           {!connect && !rt.readOnly && <MemorySuggestRow port={port} running={running} onError={notify} />}
-          {!connect && !rt.readOnly && onOpenSession && <RolloverOffer context={ctx} blocked={running || blocked || !!status?.goal || !!status?.agentComposition} onContinue={() => submit("/rollover")} />}
+          {!connect && !rt.readOnly && onOpenSession && <RolloverOffer context={ctx} active={active && visible} running={running} blocked={blocked || !!status?.goal || !!status?.agentComposition} onContinue={async (automatic) => {
+            if (!automatic) return submit("/rollover");
+            try {
+              const path = await port.rollover(true);
+              const now = rolloverFocus.current;
+              if (path && now.active && now.visible && !now.running) onOpenSession(path);
+            } catch (e) { fail(e); }
+          }} />}
         {/* Views the user (or the extension) put next to the composer. They sit
             above it rather than inside it: the input box is the one thing an
             extension must never be able to crowd out. */}

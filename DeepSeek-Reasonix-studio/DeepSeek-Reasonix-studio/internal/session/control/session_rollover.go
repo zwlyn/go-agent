@@ -7,6 +7,7 @@ import (
 	"strings"
 
 	"reasonix/internal/contract/provider"
+	"reasonix/internal/runtime/agent"
 	"reasonix/internal/safety/evidence"
 	"reasonix/internal/state/sessionstore"
 )
@@ -16,6 +17,30 @@ const rolloverHandoffBytes = 16 * 1024
 // Rollover saves a bounded, host-authored handoff in a new conversation.
 // Opening the returned path is a separate operation owned by the frontend.
 func (c *Controller) Rollover() (string, error) {
+	return c.rollover(0)
+}
+
+func (c *Controller) RolloverIfDue(ratio float64) (string, error) {
+	if !(ratio > 0.10 && ratio < 0.95) {
+		return "", nil
+	}
+	return c.rollover(ratio)
+}
+
+// RolloverThreshold uses the actual provider-visible input window and the
+// existing emergency compaction boundary, not the canonical log size.
+func RolloverThreshold(window, compactAt int, ratio float64) int {
+	if window <= 0 || !(ratio > 0.10 && ratio < 0.95) {
+		return 0
+	}
+	at := int(float64(window) * ratio)
+	if compactAt > 0 {
+		at = min(at, compactAt)
+	}
+	return max(1, at)
+}
+
+func (c *Controller) rollover(ratio float64) (string, error) {
 	if c.executor == nil || c.sessionDir == "" || c.SessionPath() == "" {
 		return "", fmt.Errorf("%w: no persisted conversation", ErrBranchUnavailable)
 	}
@@ -29,6 +54,21 @@ func (c *Controller) Rollover() (string, error) {
 		return "", err
 	}
 	defer c.endRotation()
+	if ratio > 0 {
+		at := RolloverThreshold(c.executor.ContextWindow(), c.executor.CompactTrigger(), ratio)
+		if at == 0 {
+			return "", nil
+		}
+		usage := c.executor.ContextBreakdown()
+		if at-usage.System-usage.Tools < min(8192, usage.Window/10) {
+			return "", nil
+		}
+		report := c.executor.ContextReport()
+		folded := report.LastSource >= at && (report.LastMode == agent.CompactionModeArchived || report.LastMode == agent.CompactionModeSummarized)
+		if usage.Total < at && !folded {
+			return "", nil
+		}
+	}
 	source := c.SessionPath()
 	if c.CompositionBinding() != nil || c.Goal() != "" {
 		return "", fmt.Errorf("%w: rollover requires an ordinary conversation without a bound goal", ErrBranchUnavailable)
@@ -76,6 +116,7 @@ func (c *Controller) Rollover() (string, error) {
 		return "", fmt.Errorf("%w: incomplete source transcript", ErrBranchUnavailable)
 	}
 	lineage.ParentDigest = state.DigestHex
+	lineage.ParentProviderFingerprint = c.RuntimeSelection().ProviderFingerprint
 	infos, err := sessionstore.ListNativeSessions(c.SessionDir())
 	if err != nil {
 		return "", err

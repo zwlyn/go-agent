@@ -21,8 +21,7 @@ Local Go compiler 1.26.11 is unavailable (the executable named go is unrelated).
 Slice 1 commit 5cc6a093d30c785bba6ca98e56aaa8c247104349: local TypeScript
 check passed; GitHub Actions run 52912494673 concluded success for targeted
 Go control/sessionstore/serve regression and Studio build. No live model
-benchmark has been executed. Automatic rollover is not enabled; the user
-must invoke /rollover. Do not merge until CI and a real desktop smoke pass.
+benchmark has been executed. Slice 1 was manual only. Do not merge until final CI and a real desktop smoke pass.
 
 ## Slice 2 (experimental)
 - Same-revision rollover requests reuse the existing continuation instead of
@@ -36,13 +35,47 @@ must invoke /rollover. Do not merge until CI and a real desktop smoke pass.
   automatic model fallback on continuation open and resume.
 - Studio offers a manual rollover button when actual usage reaches the
   earlier of 60% window or configured compact threshold, while idle.
-- Slice 2: CI pending; no live-model quality or Windows UI smoke yet.
+- Slice 2 commit 280aafc6444b21a5b32de600cc734a5f9061ae0a: GitHub Actions
+  run 52913208534 concluded success; local TypeScript and offer interaction
+  test passed. No live-model quality or Windows UI smoke yet.
+
+## Slice 3 (experimental)
+- `[agent]` accepts rollover_mode = "off" | "suggest" | "auto" (default
+  suggest), rollover_ratio (default 0.60), and optional rollover_model_ratios
+  keyed by exact provider/model ID. The server compares the actual projected
+  token pressure against the earlier of the chosen and compact boundaries.
+- Auto is opt-in for Studio only. An active pane must observe a real run close
+  before trying rollover; the kernel rechecks its idle rotation gate, live
+  context, model settings and pending work. Automatic rollover does not
+  consume a pending prompt or send any input into the new session. A new run
+  before the open leaves the successor available without stealing focus.
+- Refuse automatic rollover if fixed prefix consumes almost all of the
+  threshold. An applied archive/summary at threshold also makes rollover due.
+- Persist and verify provider build fingerprints in new continuation metadata.
+  Refuse automatic fallback to a changed provider. Intentional model changes
+  inside the session remain subject to the existing explicit model switch.
+- Local TypeScript and both offer interaction tests passed before final
+  kernel adjustments; final CI pending.
+- Suggested local configuration:
+
+```toml
+[agent]
+compact_ratio = 0.75
+rollover_mode = "auto"
+rollover_ratio = 0.60
+rollover_model_ratios = { "deepseek/deepseek-chat" = 0.80 }
+```
+
+Use the actual configured model reference for a per-model override. The
+global compact ratio is still the upper bound for every model.
 
 ## Next
-Automatic rollover remains disabled pending a safe desktop ownership
-transition that cannot lose or duplicate user input and cannot move an
-active goal, inbox or approval. Test at least ten windows with the local
-model and compare against current compaction. Extend retrieval to verified
-tool receipts and indexed long chains; the current scan is bounded and
-does not promise complete retrieval.
+Test at least ten windows with the local model and compare against current
+compaction. Extend retrieval to verified tool receipts, indexed long chains
+and live goal continuity; the current scan is bounded and does not promise
+complete retrieval. Old conversations stay readable and writable for
+intentional branching; changing an ancestor invalidates automatic retrieval
+from that revision. No automatic rollover on CLI, remote/headless turns,
+or during a single ongoing turn. No Windows installer or model results have
+been produced by these checks.
 

@@ -1127,6 +1127,9 @@ type AgentConfig struct {
 	// readable, but loading clears it and rendering omits it.
 	AutoPlanClassifier string  `toml:"auto_plan_classifier"`
 	CompactRatio       float64 `toml:"compact_ratio"`
+	RolloverMode        string             `toml:"rollover_mode"`
+	RolloverRatio       float64            `toml:"rollover_ratio"`
+	RolloverModelRatios map[string]float64 `toml:"rollover_model_ratios"`
 	// Retired: a fold keeps no history verbatim, so these four are read and
 	// ignored. Old files that name them still load.
 	Keep               []string `toml:"keep"`
