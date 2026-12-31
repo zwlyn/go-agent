@@ -28,7 +28,7 @@ func NewSpawner(runner *Runner) *Spawner { return &Spawner{runner: runner} }
 func (*Spawner) Name() string { return SpawnToolName }
 
 func (*Spawner) Description() string {
-	return "Run independent tasks in parallel, each in its own fresh session that does not see this conversation. A sub-agent has three tools: read_file, write_file and bash. In plan mode it can only read. Give each task a short title and a self-contained task. Every sub-agent's full answer is archived; you get back its title, a reference, and the opening of its answer. When an answer is cut off, read the rest with " + spawnReadToolRef + " using the reference. Each result also lists the files the sub-agent read and wrote, so you can open the exact ones yourself. Do not delegate reading a file you are about to edit: read it yourself. Use sub-agents for broad searches, for questions that need only a conclusion, and for independent work that can run in parallel. Sub-agents cannot start sub-agents."
+	return "Run independent tasks in parallel. By default each task starts in its own fresh session that does not see this conversation; set context:\"fork\" on a task to inherit a bounded digest of the parent conversation (prior discussion, decisions and standing constraints) as evidence instead of restating everything in the task text. A sub-agent has three tools: read_file, write_file and bash. In plan mode it can only read. Give each task a short title and a clear task; a fresh task must be self-contained. Every sub-agent's full answer is archived; you get back its title, a reference, and the opening of its answer. When an answer is cut off, read the rest with " + spawnReadToolRef + " using the reference. Each result also lists the files the sub-agent read and wrote, so you can open the exact ones yourself. Do not delegate reading a file you are about to edit: read it yourself. Use sub-agents for broad searches, for questions that need only a conclusion, and for independent work that can run in parallel. Sub-agents cannot start sub-agents."
 }
 
 func (*Spawner) Schema() json.RawMessage {
@@ -45,7 +45,8 @@ func (*Spawner) Schema() json.RawMessage {
       "properties":{
         "title":{"type":"string","description":"Short label for the task, shown to the user."},
         "task":{"type":"string","description":"What to find out. Be specific about the evidence or summary to return."},
-        "tools":{"type":"array","items":{"type":"string"},"description":"Optional narrowing of the sub-agent tools: any of read_file, write_file, bash."}
+        "tools":{"type":"array","items":{"type":"string"},"description":"Optional narrowing of the sub-agent tools: any of read_file, write_file, bash."},
+        "context":{"type":"string","enum":["fresh","fork"],"description":"Defaults to fresh (empty session). fork inherits a bounded digest of this conversation as evidence for follow-up analysis tasks."}
       },
       "required":["title","task"],
       "additionalProperties":false
@@ -74,9 +75,10 @@ func (*Spawner) ResolveProfile(args json.RawMessage) *event.Profile {
 }
 
 type spawnTask struct {
-	Title string   `json:"title"`
-	Task  string   `json:"task"`
-	Tools []string `json:"tools"`
+	Title   string   `json:"title"`
+	Task    string   `json:"task"`
+	Tools   []string `json:"tools"`
+	Context string   `json:"context"`
 }
 
 type spawnResult struct {
@@ -128,7 +130,7 @@ func (s *Spawner) Execute(ctx context.Context, args json.RawMessage) (string, er
 func (s *Spawner) one(ctx context.Context, index int, t spawnTask, head int) spawnResult {
 	title := truncateRunes(strings.TrimSpace(t.Title), spawnTitleRunes)
 	res := spawnResult{Title: title}
-	out, err := s.runner.Run(ctx, RunSpec{Title: title, Task: t.Task, Kind: "task", Name: title, Tools: t.Tools, Index: index})
+	out, err := s.runner.Run(ctx, RunSpec{Title: title, Task: t.Task, Kind: "task", Name: title, Tools: t.Tools, Context: t.Context, Index: index})
 	res.Ref = out.Ref
 	if err != nil {
 		res.Error = err.Error()

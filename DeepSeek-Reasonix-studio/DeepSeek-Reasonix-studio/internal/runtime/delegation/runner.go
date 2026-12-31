@@ -53,6 +53,10 @@ type RunSpec struct {
 	MaxSteps     int
 	Index        int
 	ReadOnly     bool
+	// Context selects how the child starts: "" / "fresh" starts empty;
+	// "fork" inherits a bounded, evidence-labelled digest of the parent
+	// conversation (see ForkContextBlock).
+	Context string
 }
 
 type RunOutput struct {
@@ -123,6 +127,19 @@ func (r *Runner) Run(ctx context.Context, spec RunSpec) (RunOutput, error) {
 	defer run.Release()
 	if err := agent.BindChildComposition(ctx, run.Session, false); err != nil {
 		return RunOutput{}, err
+	}
+	if strings.EqualFold(strings.TrimSpace(spec.Context), "fork") {
+		reader, ok := tool.TranscriptReaderFrom(ctx)
+		if !ok {
+			run.Release()
+			return RunOutput{}, fmt.Errorf("fork sub-agent requires the parent conversation")
+		}
+		block, _ := ForkContextBlock(reader.Transcript())
+		if block == "" {
+			run.Release()
+			return RunOutput{}, fmt.Errorf("fork sub-agent found no parent conversation to inherit")
+		}
+		run.Session.Add(provider.Message{Role: provider.RoleUser, HostAuthored: true, Content: block})
 	}
 	if err := r.Store.MarkRunning(run); err != nil {
 		return RunOutput{}, err
