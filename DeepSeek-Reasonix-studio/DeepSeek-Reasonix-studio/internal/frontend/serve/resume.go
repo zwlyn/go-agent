@@ -107,6 +107,9 @@ func (s *Server) resumeInto(path string) (int, error) {
 	}
 	if settings != nil && settings.Continuation != nil && settings.Continuation.ParentProviderFingerprint != "" {
 		target, ok := runtimeTargetForModel(s.ctl(), settings.Model)
+		if live, liveOK := s.ctl().(interface{ RuntimeSelection() control.RuntimeSelection }); liveOK && currentModelRef(s.ctl()) == settings.Model {
+			target, ok = live.RuntimeSelection(), true
+		}
 		if !ok || target.ProviderFingerprint != settings.Continuation.ParentProviderFingerprint {
 			return http.StatusConflict, refusal(http.StatusConflict, "settings.unknown_model", errors.New("the continuation provider has changed; restore the original provider before opening this history"), nil)
 		}

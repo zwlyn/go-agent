@@ -20,7 +20,7 @@ jobs:
           cache: false
       - name: Targeted rollover and existing session regression
         run: |
-          go test ./internal/contract/config ./internal/session/control ./internal/state/sessionstore ./internal/frontend/serve -run 'Rollover|ContinuationRecall|BranchAt|ForkSessionTail|ListSessions|ContextReport' -count=1
+          go test ./internal/contract/config ./internal/session/control ./internal/state/sessionstore ./internal/frontend/serve ./internal/assembly/boot -run 'Rollover|ContinuationRecall|BranchAt|ForkSessionTail|ListSessions|ContextReport' -count=1
       - uses: pnpm/action-setup@v4
         with:
           version: 10

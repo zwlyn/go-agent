@@ -79,3 +79,14 @@ from that revision. No automatic rollover on CLI, remote/headless turns,
 or during a single ongoing turn. No Windows installer or model results have
 been produced by these checks.
 
+
+## Slice 4 test checkpoint
+- Local frontend regression passed 83 tests across RolloverOffer,
+  branch-pane, reply.branch and Composer interaction suites. jsdom reported
+  canvas warnings but the four suites completed successfully.
+- Add provider-boundary effect test `TestEffectRolloverTenWindows` via the
+  real boot assembly and a recording provider; this is a deterministic
+  integration test, not a live model benchmark. CI must demonstrate it passes.
+- For resume into a runtime already running the continuation's model, use
+  that runtime's actual provider identity, not an independently resolved
+  static catalog identity.
