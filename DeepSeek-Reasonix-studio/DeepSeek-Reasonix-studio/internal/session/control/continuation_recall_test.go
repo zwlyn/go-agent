@@ -387,3 +387,26 @@ func TestContinuationRecallMatchesIdentifierSubtokens(t *testing.T) {
 		t.Fatalf("exact camelCase identifier query did not match: %s", got)
 	}
 }
+
+func TestContinuationAppendPartsStreamsExactRuneWindows(t *testing.T) {
+	body := strings.Repeat("检x", 700)
+	passage := continuationPassage{Session: "s", Segment: 1, Index: 0, Role: provider.RoleUser}
+	docs := appendContinuationParts(nil, passage, body, []string{"x"})
+	runes := []rune(body)
+	var wantStarts []int
+	for start := 0; start < len(runes); start += continuationPartRunes - continuationOverlap {
+		wantStarts = append(wantStarts, start)
+	}
+	if len(docs) != len(wantStarts) {
+		t.Fatalf("got %d windows, want %d", len(docs), len(wantStarts))
+	}
+	for i, doc := range docs {
+		start := wantStarts[i]
+		end := min(start+continuationPartRunes, len(runes))
+		want := string(runes[start:end])
+		if doc.passage.StartRune != start || doc.passage.Excerpt != want {
+			t.Fatalf("window %d mismatch: start=%d wantStart=%d excerptBytes=%d wantBytes=%d",
+				i, doc.passage.StartRune, start, len(doc.passage.Excerpt), len(want))
+		}
+	}
+}

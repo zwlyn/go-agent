@@ -677,10 +677,29 @@ func continuationPossibleTerms(text string, terms []string) []string {
 	return possible
 }
 
+func continuationAppendWindow(docs []continuationDocument, p continuationPassage, body string, startRune, startByte, endByte int, possible []string) []continuationDocument {
+	part := body[startByte:endByte]
+	if matching := continuationPossibleTerms(part, possible); len(matching) > 0 {
+		tokens := continuationTokens(part)
+		counts := continuationMatchingCounts(tokens, matching)
+		if len(counts) > 0 {
+			passage := p
+			passage.StartRune = startRune
+			passage.Excerpt = part
+			docs = append(docs, continuationDocument{passage: passage, counts: counts, length: len(tokens)})
+		}
+	}
+	return docs
+}
+
 // Index overlapping bounded passages, retain only query-term counts and
 // verbatim evidence. BM25 ranks the matching-passage corpus rather than whole
 // messages. A field near the end of a long user message is not diluted by
 // megabytes of unrelated text, and formatting is not silently flattened.
+// Windows are sliced directly from byte offsets recorded during one range
+// pass instead of copying the whole message into a []rune (which multiplied
+// memory by four on multi-megabyte messages); the offsets are always rune
+// boundaries, including for CJK text.
 func appendContinuationParts(docs []continuationDocument, p continuationPassage, body string, terms []string) []continuationDocument {
 	if body == "" {
 		return docs
@@ -689,23 +708,30 @@ func appendContinuationParts(docs []continuationDocument, p continuationPassage,
 	if len(possible) == 0 {
 		return docs
 	}
-	runes := []rune(body)
-	for start := 0; start < len(runes); start += continuationPartRunes - continuationOverlap {
-		end := min(start+continuationPartRunes, len(runes))
-		part := string(runes[start:end])
-		if matching := continuationPossibleTerms(part, possible); len(matching) > 0 {
-			tokens := continuationTokens(part)
-			counts := continuationMatchingCounts(tokens, matching)
-			if len(counts) > 0 {
-				passage := p
-				passage.StartRune = start
-				passage.Excerpt = part
-				docs = append(docs, continuationDocument{passage: passage, counts: counts, length: len(tokens)})
+	totalRunes := utf8.RuneCountInString(body)
+	stride := continuationPartRunes - continuationOverlap
+	startRune := 0
+	endRune := min(continuationPartRunes, totalRunes)
+	startByte, nextStartByte := 0, 0
+	nextStartRune := stride
+	runeIdx := 0
+	for byteIdx := range body {
+		if nextStartRune < endRune && runeIdx == nextStartRune {
+			nextStartByte = byteIdx
+		}
+		if runeIdx == endRune {
+			docs = continuationAppendWindow(docs, p, body, startRune, startByte, byteIdx, possible)
+			if endRune >= totalRunes {
+				return docs
 			}
+			startByte, startRune = nextStartByte, nextStartRune
+			endRune = min(startRune+continuationPartRunes, totalRunes)
+			nextStartRune = startRune + stride
 		}
-		if end == len(runes) {
-			break
-		}
+		runeIdx++
+	}
+	if endRune == totalRunes {
+		docs = continuationAppendWindow(docs, p, body, startRune, startByte, len(body), possible)
 	}
 	return docs
 }

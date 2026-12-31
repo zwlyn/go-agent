@@ -282,6 +282,19 @@ been produced by these checks.
   consumed length. Tests: `TestContinuationDiskCacheCodecRoundTripAndCorruption`
   plus the existing cross-process reuse and tool-metadata round-trip tests.
 
+## Streaming passage windows without whole-message rune copies (2026-12-31)
+
+- **Bounded allocation on long messages.** `appendContinuationParts` no longer
+  converts a multi-megabyte message into `[]rune` (4x its byte size) and copies
+  every 640-rune window before matching. It records byte offsets at rune
+  boundaries during one `range` pass and slices each overlapping window
+  directly from the original string, so excerpts remain verbatim and CJK
+  boundaries stay exact. Query-term prefiltering still skips unrelated
+  messages before any window work.
+- Test: `TestContinuationAppendPartsStreamsExactRuneWindows` checks every
+  window count, start rune and excerpt bytes on a 1400-rune multibyte body;
+  existing passage/query-tail and recall matrix tests remain green.
+
 Still next (not in this change): true persistent cross-process FTS index +
 hybrid retrieval (only whole-chain verified cache reuse is covered; SQLite/
 projectiondb is not fast enough for the per-turn path without a long-lived
