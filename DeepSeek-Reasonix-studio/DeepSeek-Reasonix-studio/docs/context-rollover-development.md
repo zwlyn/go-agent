@@ -135,3 +135,7 @@ been produced by these checks.
   rollover, measuring exact constraints recovered, completed tasks,
   input token usage, TTFT, and execution correctness; add indexed
   long-chain retrieval/tool evidence and goal continuity only after that.
+
+## Recall quality benchmark (next iteration)
+- Baseline product 0f908f38410ac48df8e2ae5537c2edc27575930a (published preview; frozen benchmark unchanged).
+- Added fixed synthetic 40-segment and >4 MiB 12-segment fixtures in TestContinuationRecallQualityMatrix; probes use exact field/value pairs and log hit, injected bytes, elapsed time. Expected baseline misses are reported as test failures, not as model scores. No model API credentials are available in the local executor; dedicated live access is pending.
