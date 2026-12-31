@@ -32,6 +32,15 @@ func (a *contextWindow) recallBudget() int {
 // Both operations spend one generation budget: two would let a search refill
 // what a read was refused.
 func (a *Agent) RecallContext(ctx context.Context, req tool.RecallRequest) (tool.RecallResult, error) {
+	if strings.EqualFold(strings.TrimSpace(req.Scope), "workspace") {
+		if len(req.Positions) > 0 {
+			return tool.RecallResult{}, fmt.Errorf("recall: workspace scope searches records by query; positions address this session")
+		}
+		return a.workspaceRecordRecall(req)
+	}
+	if req.Scope != "" && !strings.EqualFold(strings.TrimSpace(req.Scope), "session") {
+		return tool.RecallResult{}, fmt.Errorf("recall: unknown scope %q (use session or workspace)", req.Scope)
+	}
 	return a.window().recallContext(ctx, req)
 }
 

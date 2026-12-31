@@ -11,6 +11,10 @@ type RecallRequest struct {
 	// returns outlive the generations that lost them.
 	Query string
 	Limit int
+	// Scope selects what a query searches: ""/"session" keeps the folded
+	// current-session search; "workspace" searches historical records of other
+	// sessions in the same workspace.
+	Scope string
 }
 
 // RecallHit is one search result: what matched, and the canonical position to

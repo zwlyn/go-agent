@@ -29,7 +29,7 @@ type constraint struct {
 	origin string // raw user message the constraint was quoted from
 }
 
-var cueRE = regexp.MustCompile(`(?i)(必须|务必|一定要|只能|只改|只允许|只许|不要|不能|不得|禁止|不允许|别改|别动|不用改|不需要改|保持[^。；;]{0,24}兼容|保持兼容|保留|must not|cannot|can't|do not|don't|never|only\b|keep [^.;]{0,30}compatible|preserve|should not|without changing|no changes to)`)
+var cueRE = regexp.MustCompile(`(?i)(必须|务必|一定要|只能|只改|只允许|只许|不要|不能|不得|禁止|不允许|别改|别动|不用改|不需要改|保持[^。；;]{0,24}兼容|保持兼容|保留|must not|cannot|can't|do not|don't|never|only\b|keep [^.;]{0,30}compatible|preserve|should not|without changing|no changes to|以后|今后|从现在起|每次|记住|始终|一律|from now on|always\b|prefer\b|by default)`)
 
 // FromMessages builds the ledger from real user turns, in order, plus any
 // inherited handoff block. Later entries replace earlier ones with the same
@@ -232,4 +232,56 @@ func appendUnique(entries []string, s string) []string {
 		entries = entries[len(entries)-MaxConstraints:]
 	}
 	return entries
+}
+
+var preferenceCueRE = regexp.MustCompile(`(?i)(以后|今后|从现在起|每次|记住|别忘了|始终|一律|from now on|always\b|remember to|prefer\b|by default)`)
+
+// Preferences returns explicit durable-preference sentences from real user
+// turns (the raw material for idle memory consolidation). They are not written
+// to the memory store here; they are quoted into rollover handoffs so a
+// successor can offer or persist them through the normal remember path.
+func Preferences(msgs []provider.Message) []string {
+	var out []string
+	seen := map[string]bool{}
+	for _, m := range msgs {
+		if m.Role != provider.RoleUser || m.LocalOnly || m.HostAuthored {
+			continue
+		}
+		prose := strings.TrimSpace(sessionstore.StripTransientUserBlocks(m.Content))
+		if prose == "" {
+			continue
+		}
+		for _, raw := range splitClauses(prose) {
+			s := strings.Join(strings.Fields(strings.TrimLeft(strings.TrimSpace(raw), "-*•· \t")), " ")
+			if len([]rune(s)) < 4 || strings.ContainsAny(s, "？?") || isQuestionLike(s) || !preferenceCueRE.MatchString(s) {
+				continue
+			}
+			if r := []rune(s); len(r) > maxConstraintRunes {
+				s = string(r[:maxConstraintRunes]) + "…"
+			}
+			if seen[s] {
+				continue
+			}
+			seen[s] = true
+			out = append(out, s)
+		}
+	}
+	if len(out) > 6 {
+		out = out[len(out)-6:]
+	}
+	return out
+}
+
+// RenderPreferenceCandidates renders the handoff section for Preferences.
+func RenderPreferenceCandidates(entries []string) string {
+	if len(entries) == 0 {
+		return ""
+	}
+	var b strings.Builder
+	b.WriteString("<memory-candidates>\nDurable user preferences observed in this conversation (candidates only; not saved as memories yet — persist them through remember if still relevant):\n")
+	for _, e := range entries {
+		b.WriteString("- " + e + "\n")
+	}
+	b.WriteString("</memory-candidates>")
+	return b.String()
 }

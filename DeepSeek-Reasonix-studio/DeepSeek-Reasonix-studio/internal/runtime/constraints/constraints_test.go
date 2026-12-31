@@ -45,3 +45,21 @@ func TestFromMessagesCarriesHandoffBlockAcrossRollover(t *testing.T) {
 		}
 	}
 }
+
+func TestPreferencesBecomeCandidatesAndLedgerEntries(t *testing.T) {
+	msgs := []provider.Message{
+		{Role: provider.RoleUser, Content: "以后都用简短中文回复"},
+		{Role: provider.RoleAssistant, Content: "好的"},
+		{Role: provider.RoleUser, Content: "这个函数是干嘛的？"},
+	}
+	prefs := Preferences(msgs)
+	if len(prefs) != 1 || !strings.Contains(prefs[0], "以后都用简短中文回复") {
+		t.Fatalf("preferences = %q", prefs)
+	}
+	if block := RenderPreferenceCandidates(prefs); !strings.Contains(block, "<memory-candidates>") || !strings.Contains(block, "not saved") {
+		t.Fatalf("candidate block = %s", block)
+	}
+	if entries := FromMessages(msgs); len(entries) != 1 || !strings.Contains(entries[0], "以后都用简短中文回复") {
+		t.Fatalf("ledger = %q, want durable preference as standing rule", entries)
+	}
+}

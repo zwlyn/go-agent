@@ -28,7 +28,7 @@ func (r recallContext) Description() string {
 	if r.searchOff {
 		return "Bring a folded part of this conversation back, addressed by the #n positions listed under \"Folded work index\" in a compaction summary. Prefer re-reading a file over recalling it — a current copy beats a folded one. Each compaction grants a fresh budget; a request past it is refused whole, not truncated."
 	}
-	return "Bring folded conversation back: read the #n positions listed under \"Folded work index\" in a compaction summary, or search the whole folded region by query when no index line names what you need. Prefer re-reading a file over recalling it — a current copy beats a folded one. One budget per compaction covers both, and a request past it is refused whole, not truncated."
+	return "Bring folded conversation back: read the #n positions listed under \"Folded work index\" in a compaction summary, or search the whole folded region by query when no index line names what you need. Set scope:\"workspace\" to search historical records from other sessions in this workspace (they are past records, not current state: re-read files and rerun checks before relying on them). Prefer re-reading a file over recalling it — a current copy beats a folded one. One budget per compaction covers both, and a request past it is refused whole, not truncated."
 }
 
 func (r recallContext) Schema() json.RawMessage {
@@ -48,6 +48,7 @@ func (r recallContext) Schema() json.RawMessage {
 "properties":{
   "positions":{"type":"array","minItems":1,"maxItems":8,"items":{"type":"integer","minimum":0},"description":"Read these #n addresses, from an index line or a search hit, without the '#'."},
   "query":{"type":"string","description":"Search for these words instead. A tool result matches on its output and is addressed by its call."},
+  "scope":{"type":"string","enum":["session","workspace"],"description":"Where query searches: session (default) searches this conversation's folded region; workspace searches historical records of other sessions in the same workspace."},
   "limit":{"type":"integer","minimum":1,"maximum":20,"description":"Search hits (default 8)."}
 }
 }`)
@@ -64,6 +65,7 @@ func (r recallContext) Execute(ctx context.Context, args json.RawMessage) (strin
 		Positions []int  `json:"positions"`
 		Query     string `json:"query"`
 		Limit     int    `json:"limit"`
+		Scope     string `json:"scope"`
 	}
 	if err := json.Unmarshal(args, &request); err != nil {
 		return "", fmt.Errorf("invalid recall args: %w", err)
@@ -72,6 +74,16 @@ func (r recallContext) Execute(ctx context.Context, args json.RawMessage) (strin
 	// searches. Both together is refused rather than resolved, because either
 	// reading has the tool doing something the caller did not ask for.
 	query := strings.TrimSpace(request.Query)
+	scope := strings.ToLower(strings.TrimSpace(request.Scope))
+	if scope != "" && scope != "session" && scope != "workspace" {
+		return "", fmt.Errorf("recall: unknown scope %q (use session or workspace)", request.Scope)
+	}
+	if scope == "workspace" && r.searchOff {
+		return "", fmt.Errorf("recall: workspace search is not available in this configuration")
+	}
+	if scope == "workspace" && len(request.Positions) > 0 {
+		return "", fmt.Errorf("recall: workspace scope searches records by query; positions address this session")
+	}
 	if r.searchOff {
 		if query != "" {
 			return "", fmt.Errorf("recall: this configuration reads addresses only")
@@ -91,10 +103,13 @@ func (r recallContext) Execute(ctx context.Context, args json.RawMessage) (strin
 		return "", fmt.Errorf("recall is unavailable outside an active agent session")
 	}
 	result, err := recaller.RecallContext(ctx, tool.RecallRequest{
-		Positions: request.Positions, Query: query, Limit: request.Limit,
+		Positions: request.Positions, Query: query, Limit: request.Limit, Scope: scope,
 	})
 	if err != nil {
 		return "", err
+	}
+	if scope == "workspace" {
+		return result.Text, nil
 	}
 	if query != "" {
 		return renderRecallSearch(result), nil

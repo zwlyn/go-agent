@@ -220,6 +220,11 @@ func rolloverHandoff(msgs []provider.Message, todos []evidence.TodoItem, parent 
 		b.WriteString(constraintBlock)
 		b.WriteString("\n")
 	}
+	if candidates := constraints.RenderPreferenceCandidates(constraints.Preferences(msgs)); candidates != "" {
+		b.WriteString("\n")
+		b.WriteString(candidates)
+		b.WriteString("\n")
+	}
 
 	users := rolloverRecentUsersFor(msgs)
 	recentUserIdx := make(map[int]bool, len(users))
