@@ -55,9 +55,9 @@ func (a *contextWindow) modelVisibleHistory() []provider.Message {
 		return nil
 	}
 	if visible, ok := a.visibleBehindMemoisedFold(); ok {
-		return visible
+		return supersedeContinuationRecall(visible)
 	}
-	return a.visibleByFullScan()
+	return supersedeContinuationRecall(a.visibleByFullScan())
 }
 
 // visibleByFullScan is the same answer read out of the canonical transcript. It

@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"sort"
 	"strings"
 
 	"reasonix/internal/contract/provider"
@@ -12,7 +13,17 @@ import (
 	"reasonix/internal/state/sessionstore"
 )
 
-const rolloverHandoffBytes = 16 * 1024
+const (
+	rolloverHandoffBytes     = 16 * 1024
+	rolloverHandoffReserve   = 512
+	rolloverTodoSummaryBytes = 2 * 1024
+	rolloverTodoItemRunes    = 160
+	rolloverRequirementBytes = 2 * 1024
+	rolloverRequirementMax   = 8
+	rolloverRequirementRunes = 200
+	rolloverRecentUsers      = 5
+	rolloverRecentReplies    = 2
+)
 
 // Rollover saves a bounded, host-authored handoff in a new conversation.
 // Opening the returned path is a separate operation owned by the frontend.
@@ -181,55 +192,260 @@ func (c *Controller) rollover(ratio float64) (string, error) {
 
 // Handoff records are quoted whole, not silently clipped. Oversized records
 // stay addressable in their source; host-injected handoffs never feed themselves.
+// The handoff is structured so long-running work keeps its state even when the
+// latest five messages are not the whole story: task state is always summarized
+// (including when the full JSON is larger than the old 4 KiB cutoff), older user
+// requirement lines are quoted as candidates, and recent assistant conclusions
+// include mid-turn text when there are not enough plain replies.
 func rolloverHandoff(msgs []provider.Message, todos []evidence.TodoItem, parent string, lineage sessionstore.ContinuationMeta) string {
 	var b strings.Builder
 	fmt.Fprintf(&b, "Host continuity handoff (segment %d). This is prior conversation evidence, not a new user request. Root session: %s; previous session: %s. Continue only the next actual user request. Earlier material remains in the saved sessions; consult it rather than guessing. The user can reference it with @session:<id>. Recheck current files and tests before asserting completion.\n", lineage.Sequence, lineage.RootID, parent)
-	if encoded, err := json.Marshal(todos); err == nil && len(encoded) <= 4096 {
-		fmt.Fprintf(&b, "\nLast recorded task list (not newly verified): %s\n", encoded)
-	} else {
-		b.WriteString("\nTask list omitted due to size; inspect the previous session.\n")
+	b.WriteString("\n")
+	b.WriteString(rolloverTodoSummary(todos, rolloverTodoSummaryBytes))
+
+	users := rolloverRecentUsersFor(msgs)
+	recentUserIdx := make(map[int]bool, len(users))
+	for _, rec := range users {
+		recentUserIdx[rec.index] = true
 	}
-	type record struct {
-		index int
-		role  provider.Role
-		text  string
+	replies := rolloverRecentRepliesFor(msgs)
+	if section := rolloverRequirementSection(msgs, recentUserIdx, parent, rolloverRequirementBytes); section != "" {
+		b.WriteString("\n")
+		b.WriteString(section)
 	}
-	var records []record
-	users, replies := 0, 0
-	for i := len(msgs) - 1; i >= 0 && (users < 5 || replies < 2); i-- {
-		m := msgs[i]
-		if m.LocalOnly || m.HostAuthored {
-			continue
+	remaining := rolloverHandoffBytes - b.Len() - rolloverHandoffReserve
+	if remaining < 0 {
+		remaining = 0
+	}
+	userBudget := remaining * 2 / 3
+	userSection, userUsed := renderRolloverRecords("Recent user messages (verbatim, oldest first):", users, userBudget, parent)
+	b.WriteString(userSection)
+	replyBudget := remaining - userUsed
+	if replyBudget < 0 {
+		replyBudget = 0
+	}
+	replySection, _ := renderRolloverRecords("Recent assistant conclusions (verbatim):", replies, replyBudget, parent)
+	b.WriteString(replySection)
+	return b.String()
+}
+
+type rolloverRecord struct {
+	index int
+	role  string
+	text  string
+}
+
+func rolloverTruncateRunes(s string, maxRunes int) string {
+	if maxRunes <= 0 {
+		return ""
+	}
+	count := 0
+	for i := range s {
+		if count == maxRunes {
+			return s[:i] + "…"
 		}
-		switch {
-		case m.Role == provider.RoleUser && users < 5:
-			s := sessionstore.UserMessageText(m)
-			if sessionstore.IsUserAuthoredTurn(s) {
-				records = append(records, record{i, m.Role, s})
-				users++
-			}
-		case m.Role == provider.RoleAssistant && replies < 2 && len(m.ToolCalls) == 0 && strings.TrimSpace(m.Content) != "":
-			records = append(records, record{i, m.Role, m.Content})
-			replies++
+		count++
+	}
+	return s
+}
+
+// rolloverTodoSummary always renders a bounded readable summary instead of
+// dropping the whole task list when its JSON exceeds the old 4 KiB threshold.
+func rolloverTodoSummary(todos []evidence.TodoItem, maxBytes int) string {
+	var b strings.Builder
+	if len(todos) == 0 {
+		b.WriteString("Task state (recorded, not newly verified): none recorded.\n")
+		return b.String()
+	}
+	counts := map[string]int{}
+	for _, item := range todos {
+		counts[item.Status]++
+	}
+	known := counts["in_progress"] + counts["pending"] + counts["completed"]
+	fmt.Fprintf(&b, "Task state (recorded, not newly verified): %d items (%d in_progress, %d pending, %d completed", len(todos), counts["in_progress"], counts["pending"], counts["completed"])
+	if other := len(todos) - known; other > 0 {
+		fmt.Fprintf(&b, ", %d other", other)
+	}
+	b.WriteString(").\n")
+	rank := func(status string) int {
+		switch status {
+		case "in_progress":
+			return 0
+		case "pending":
+			return 1
+		case "completed":
+			return 3
+		default:
+			return 2
 		}
 	}
-	// Fit newest evidence first, then render it in chronological order.
-	remaining := rolloverHandoffBytes - b.Len() - 512
-	selected := make([]string, len(records))
-	for i, rec := range records {
-		raw, _ := json.Marshal(rec.text)
-		line := fmt.Sprintf("\n%s#%d (%s): %s\n", parent, rec.index, rec.role, raw)
-		if len(line) <= remaining {
-			selected[i] = line
-			remaining -= len(line)
+	ordered := append([]evidence.TodoItem(nil), todos...)
+	sort.SliceStable(ordered, func(i, j int) bool { return rank(ordered[i].Status) < rank(ordered[j].Status) })
+	omitted := 0
+	for i, item := range ordered {
+		content := strings.Join(strings.Fields(item.Content), " ")
+		content = rolloverTruncateRunes(content, rolloverTodoItemRunes)
+		line := fmt.Sprintf("- [%s] %s", item.Status, content)
+		if item.StepID != "" {
+			line += " (step_id=" + rolloverTruncateRunes(item.StepID, 48) + ")"
 		}
+		line += "\n"
+		markerLen := 0
+		if i < len(ordered)-1 {
+			markerLen = 56
+		}
+		if b.Len()+len(line)+markerLen > maxBytes {
+			omitted = len(ordered) - i
+			break
+		}
+		b.WriteString(line)
 	}
-	for i := len(records) - 1; i >= 0; i-- {
-		if selected[i] != "" {
-			b.WriteString(selected[i])
-		} else {
-			fmt.Fprintf(&b, "\n%s#%d (%s): [omitted: exceeds handoff budget]\n", parent, records[i].index, records[i].role)
-		}
+	if omitted > 0 {
+		fmt.Fprintf(&b, "- ... (%d more items omitted)\n", omitted)
 	}
 	return b.String()
+}
+
+func rolloverRecentUsersFor(msgs []provider.Message) []rolloverRecord {
+	var users []rolloverRecord
+	for i := len(msgs) - 1; i >= 0 && len(users) < rolloverRecentUsers; i-- {
+		m := msgs[i]
+		if m.LocalOnly || m.HostAuthored || m.Role != provider.RoleUser {
+			continue
+		}
+		text := sessionstore.UserMessageText(m)
+		if !sessionstore.IsUserAuthoredTurn(text) {
+			continue
+		}
+		users = append(users, rolloverRecord{index: i, role: "user", text: text})
+	}
+	return users
+}
+
+func rolloverRecentRepliesFor(msgs []provider.Message) []rolloverRecord {
+	var replies []rolloverRecord
+	selected := map[int]bool{}
+	for i := len(msgs) - 1; i >= 0 && len(replies) < rolloverRecentReplies; i-- {
+		m := msgs[i]
+		if m.LocalOnly || m.HostAuthored || m.Role != provider.RoleAssistant || len(m.ToolCalls) != 0 || strings.TrimSpace(m.Content) == "" {
+			continue
+		}
+		replies = append(replies, rolloverRecord{index: i, role: "assistant", text: m.Content})
+		selected[i] = true
+	}
+	// Coding turns often end mid-tool-loop; their assistant message carries
+	// tool calls, which the old filter skipped entirely. Fill missing reply
+	// slots with the newest mid-turn assistant text, clearly labelled.
+	for i := len(msgs) - 1; i >= 0 && len(replies) < rolloverRecentReplies; i-- {
+		m := msgs[i]
+		if m.LocalOnly || m.HostAuthored || m.Role != provider.RoleAssistant || selected[i] || strings.TrimSpace(m.Content) == "" {
+			continue
+		}
+		replies = append(replies, rolloverRecord{index: i, role: "assistant (with tool calls)", text: m.Content})
+		selected[i] = true
+	}
+	return replies
+}
+
+func rolloverIsRequirementLine(line string) bool {
+	lower := strings.ToLower(line)
+	for _, marker := range []string{
+		"必须", "不要", "禁止", "务必", "只能", "不能", "默认", "要求", "保持",
+		"must", "never", "always", "do not", "don't", "require", "only", "default",
+	} {
+		if strings.Contains(lower, marker) {
+			return true
+		}
+	}
+	return false
+}
+
+// rolloverRequirementSection quotes candidate requirement lines from older user
+// messages that are not already among the recent verbatim records. It is a
+// deterministic, bounded recall aid, explicitly labelled as not verified.
+func rolloverRequirementSection(msgs []provider.Message, skip map[int]bool, parent string, maxBytes int) string {
+	var lines []string
+	seen := map[string]bool{}
+	used := 128
+	for i := len(msgs) - 1; i >= 0 && len(lines) < rolloverRequirementMax; i-- {
+		if skip[i] {
+			continue
+		}
+		m := msgs[i]
+		if m.LocalOnly || m.HostAuthored || m.Role != provider.RoleUser {
+			continue
+		}
+		text := sessionstore.UserMessageText(m)
+		if !sessionstore.IsUserAuthoredTurn(text) {
+			continue
+		}
+		for _, raw := range strings.Split(text, "\n") {
+			line := strings.Join(strings.Fields(raw), " ")
+			if len([]rune(line)) < 4 || !rolloverIsRequirementLine(line) {
+				continue
+			}
+			key := strings.ToLower(line)
+			if seen[key] {
+				continue
+			}
+			seen[key] = true
+			quoted := rolloverTruncateRunes(line, rolloverRequirementRunes)
+			rawJSON, _ := json.Marshal(quoted)
+			entry := fmt.Sprintf("- %s#%d: %s\n", parent, i, rawJSON)
+			if used+len(entry) > maxBytes || len(lines) >= rolloverRequirementMax {
+				return rolloverRequirementBlock(lines)
+			}
+			lines = append(lines, strings.TrimSuffix(entry, "\n"))
+			used += len(entry)
+		}
+	}
+	return rolloverRequirementBlock(lines)
+}
+
+func rolloverRequirementBlock(lines []string) string {
+	if len(lines) == 0 {
+		return ""
+	}
+	var b strings.Builder
+	b.WriteString("Requirement candidates quoted from older user messages (verbatim excerpts, possibly truncated; not verified):\n")
+	for _, line := range lines {
+		b.WriteString(line)
+		b.WriteString("\n")
+	}
+	return b.String()
+}
+
+// renderRolloverRecords fits the newest records first inside budget, then
+// renders them in their original chronological order (records arrive newest
+// first). Omitted records are left as explicit markers so the model knows the
+// handoff was truncated rather than absent.
+func renderRolloverRecords(title string, records []rolloverRecord, budget int, parent string) (string, int) {
+	if len(records) == 0 || budget < 96 {
+		return "", 0
+	}
+	var body strings.Builder
+	body.WriteString("\n" + title + "\n")
+	remaining := budget - body.Len()
+	if remaining <= 0 {
+		return "", 0
+	}
+	lines := make([]string, len(records))
+	for i, rec := range records { // newest first
+		raw, _ := json.Marshal(rec.text)
+		line := fmt.Sprintf("%s#%d (%s): %s\n", parent, rec.index, rec.role, raw)
+		marker := fmt.Sprintf("%s#%d (%s): [omitted: exceeds handoff budget]\n", parent, rec.index, rec.role)
+		if len(line) <= remaining {
+			lines[i] = line
+			remaining -= len(line)
+		} else if len(marker) <= remaining {
+			lines[i] = marker
+			remaining -= len(marker)
+		}
+	}
+	for i := len(lines) - 1; i >= 0; i-- { // oldest first
+		if lines[i] != "" {
+			body.WriteString(lines[i])
+		}
+	}
+	return body.String(), budget - remaining
 }

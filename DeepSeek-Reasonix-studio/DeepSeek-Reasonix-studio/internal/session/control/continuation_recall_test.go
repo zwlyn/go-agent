@@ -41,12 +41,20 @@ func TestContinuationRecallAcrossSegments(t *testing.T) {
 	if !strings.Contains(got, "必须匹配已签订协议") || !strings.Contains(got, sessionstore.BranchID(rootPath)) {
 		t.Fatalf("original evidence not retrieved: %q", got)
 	}
+	audit := c.LastContinuationRecall()
+	if !audit.Injected || audit.InjectedBytes == 0 || audit.InjectedAnchors == 0 ||
+		audit.ScannedSessions == 0 || audit.QueryTerms == 0 || !audit.Complete || audit.Reason != "" {
+		t.Fatalf("recall audit did not record the injected decision: %+v", audit)
+	}
 	if strings.Contains(got, "Host continuity handoff") || len(c.continuationRecall("库存交接已签订协议")) > continuationRecallBytes {
 		t.Fatalf("synthetic or excessive evidence: %q", got)
 	}
 	c.modelRef = "cloud-test"
 	if got := c.continuationRecall("库存交接"); got != "" {
 		t.Fatalf("history automatically transferred after model change: %q", got)
+	}
+	if audit := c.LastContinuationRecall(); audit.Injected || audit.Reason != "model changed" {
+		t.Fatalf("model-change skip not audited: %+v", audit)
 	}
 }
 
@@ -122,5 +130,57 @@ func TestContinuationRecallKeepsRootOpeningAnchorsWithoutKeywordMatch(t *testing
 	}
 	if len(got) > continuationRecallBytes {
 		t.Fatalf("anchored recall exceeded the injection budget: %d", len(got))
+	}
+}
+
+// Root anchors are capped at half the injection budget so long opening
+// messages cannot starve a query-matched passage.
+func TestContinuationRecallAnchorBudgetLeavesMatchedRoom(t *testing.T) {
+	anchors := make([]continuationPassage, 0, 3)
+	for i := 0; i < 3; i++ {
+		anchors = append(anchors, continuationPassage{
+			Session: "root", Segment: 1, Index: i, Role: provider.RoleUser,
+			Excerpt: strings.Repeat("锚", 640),
+		})
+	}
+	excerpt := "TARGET_FACT_42 " + strings.Repeat("证", 600)
+	docs := []continuationDocument{{
+		passage: continuationPassage{
+			Session: "root", Segment: 1, Index: 9, StartRune: 0,
+			Role: provider.RoleUser, Excerpt: excerpt,
+		},
+		counts: map[string]int{"target_fact_42": 1},
+		length: 10,
+	}}
+	got := renderContinuationRecall([]string{"target_fact_42"}, docs, anchors, true)
+	if !strings.Contains(got, "TARGET_FACT_42") {
+		t.Fatalf("anchors starved query-matched evidence: %.300s", got)
+	}
+	if len(got) > continuationRecallBytes {
+		t.Fatalf("recall exceeded injection budget: %d", len(got))
+	}
+}
+
+// Adjacent 640-rune windows overlap by design; the same range must not be
+// injected twice when both windows match the query.
+func TestContinuationRecallMergesOverlappingPassages(t *testing.T) {
+	body := strings.Repeat("a", 544) + "NEEDLE " + strings.Repeat("b", 90)
+	passage := continuationPassage{Session: "s", Segment: 1, Index: 3, Role: provider.RoleUser}
+	first := passage
+	first.StartRune = 0
+	first.Excerpt = body[:640]
+	second := passage
+	second.StartRune = 544
+	second.Excerpt = body[544:]
+	docs := []continuationDocument{
+		{passage: first, counts: map[string]int{"needle": 1}, length: 10},
+		{passage: second, counts: map[string]int{"needle": 1}, length: 10},
+	}
+	got := renderContinuationRecall([]string{"needle"}, docs, nil, true)
+	if strings.Count(got, `"session":"s"`) != 1 {
+		t.Fatalf("overlapping passages injected more than once: %.400s", got)
+	}
+	if !strings.Contains(got, "NEEDLE") {
+		t.Fatalf("matched passage missing: %.400s", got)
 	}
 }

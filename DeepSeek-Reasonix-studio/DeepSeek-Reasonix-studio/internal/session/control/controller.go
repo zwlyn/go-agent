@@ -107,6 +107,11 @@ type Controller struct {
 	closeOnce            sync.Once // makes close idempotent under racing teardown paths
 	onSessionRecovered   func(SessionRecoveryInfo) error
 	onSessionPathChanged func(path string)
+	// Latest continuation-recall decision (bounded scalar diagnostics only).
+	// Its own lock keeps recall callable outside c.mu's run-state critical
+	// sections.
+	continuationRecallMu   sync.Mutex
+	lastContinuationRecall ContinuationRecallAudit
 
 	runtimeGeneration  uint64 // PublishGate gen; 0 disables
 	lastResumeDecision extension.ResumeDecision

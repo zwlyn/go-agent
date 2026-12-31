@@ -151,3 +151,42 @@ been produced by these checks.
 - Change: `continuationRecall` now carries up to 3 earliest user-authored root messages as anchors regardless of query wording (lineage digest/model/workspace/fingerprint checks unchanged; anchors stay inside the 8 KiB budget and matched passages fill the remainder). New test `TestContinuationRecallKeepsRootOpeningAnchorsWithoutKeywordMatch`.
 - After the change (same fixtures): DeepSeek paraphrase turn 0.98 s / 0 tools / 12.7K prompt; Qwen 4.9 s / 3 tools (down from 9.4 s / 8). Keyword turns unchanged; deterministic probe injects `ALPHA-481` and `BETA-207` for the keyword-free question.
 - Limits: this validates wiring, recall anchors and latency, not model comprehension or long-run quality; neither arm showed answer degradation at two compactions, and multi-compaction (>2) live quality, Windows UI/EXE smoke remain unverified. No benchmark frozen files or packaging were changed.
+
+## Reliability hardening (2026-12-31)
+
+- **No per-turn recall accumulation.** `continuation-context` is now a
+  superseded standing-state tag (`SupersededUserBlockTags`) and
+  `modelVisibleHistory` keeps only the newest copy on every projection (called
+  before request assembly, context accounting and fold planning). Previously
+  every real turn appended up to 8 KiB (with identical root anchors repeated)
+  and the copies stayed model-visible until the first fold, which typical
+  rollover at 60% never reaches. Regression tests:
+  `TestSupersedeDropsOlderContinuationRecallBlocks`,
+  `TestEffectContinuationRecallDoesNotAccumulateWithinSegment`.
+- **Structured handoff.** `rolloverHandoff` still quotes recent evidence
+  verbatim (≤16 KiB) but now always emits a bounded task-state summary
+  (counts by status + up to 2 KiB of item lines, active items first) instead of
+  dropping the whole todo list when its JSON exceeds 4 KiB. It also quotes up
+  to 8 requirement-like lines from older user messages that are no longer in
+  the recent five (explicitly labelled verbatim candidates, not verified), and
+  falls back to labelled mid-turn assistant text when no plain assistant reply
+  is available. Tests: `TestRolloverHandoffSummarizesLargeTaskList`,
+  `TestRolloverHandoffKeepsOlderRequirementsAndMidTurnAssistantText`,
+  existing handoff/rollover suite.
+- **Bounded, deduplicated recall.** Root anchors now have a dedicated 4 KiB
+  ceiling inside the 8 KiB injection budget (oversized anchors trimmed on rune
+  boundaries), matched passages always retain the remainder; overlapping
+  640-rune windows are merged by rune range; at most 3 matched passages per
+  message; deterministic tie-break by newer segment, message index, then start
+  rune. Tests: `TestContinuationRecallAnchorBudgetLeavesMatchedRoom`,
+  `TestContinuationRecallMergesOverlappingPassages`.
+- **Recall audit.** `Controller.LastContinuationRecall()` returns bounded
+  scalar diagnostics for the latest decision (`Injected`, `InjectedBytes`,
+  `InjectedAnchors`, `InjectedPassages`, `MatchedPassages`, `QueryTerms`,
+  `ScannedSessions`, `ScannedBytes`, `ScanBudgetLimited`, `Complete`, `Reason`,
+  `ElapsedMS`) without prompt text, so missing evidence can be explained.
+
+Still next (not in this change): persistent incremental FTS index + hybrid
+retrieval, memory-ledger integration for durable constraints, goal/CLI/headless
+rollover, indexing verified tool receipts, live-model multi-compaction
+benchmark, Windows desktop smoke.

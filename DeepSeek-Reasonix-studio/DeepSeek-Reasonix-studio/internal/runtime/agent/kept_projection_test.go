@@ -115,3 +115,33 @@ func TestSupersedeSeesTheCopiesTheTailAlreadyCarries(t *testing.T) {
 		t.Fatalf("a block only an assistant message repeats displaced the user turn's copy:\n%q", alone[0].Content)
 	}
 }
+
+// Continuation recall is regenerated for each real user turn. Older copies are
+// standing-state duplicates and must be superseded, otherwise every turn adds
+// up to 8 KiB (with the same root anchors repeated) to model-visible history.
+func TestSupersedeDropsOlderContinuationRecallBlocks(t *testing.T) {
+	block := func(s string) string {
+		return "<continuation-context>\n" + s + "\n</continuation-context>"
+	}
+	kept := []provider.Message{
+		{Role: provider.RoleUser, Content: block(`{"excerpt":"old recall A"}`) + "\n\nquestion one"},
+		{Role: provider.RoleUser, Content: block(`{"excerpt":"old recall B"}`) + "\n\nquestion two"},
+		{Role: provider.RoleUser, Content: block(`{"excerpt":"newest recall C"}`) + "\n\nquestion three"},
+	}
+	got := supersedeStandingState(kept, nil)
+	joined := ""
+	for _, m := range got {
+		joined += m.Content + "\n"
+	}
+	if strings.Contains(joined, "old recall A") || strings.Contains(joined, "old recall B") {
+		t.Fatalf("older continuation recall survived:\n%s", joined)
+	}
+	if strings.Count(joined, "newest recall C") != 1 {
+		t.Fatalf("newest continuation recall missing or duplicated:\n%s", joined)
+	}
+	for i, want := range []string{"question one", "question two", "question three"} {
+		if !strings.Contains(got[i].Content, want) {
+			t.Fatalf("message %d lost user text: %q", i, got[i].Content)
+		}
+	}
+}

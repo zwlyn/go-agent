@@ -1,6 +1,7 @@
 package control
 
 import (
+	"encoding/json"
 	"strings"
 	"testing"
 
@@ -121,5 +122,56 @@ func TestRolloverRestoresStructuredTodoState(t *testing.T) {
 	todos := c.Todos()
 	if len(todos) != 2 || todos[0].StepID != "completed-id" || todos[0].Status != "completed" || todos[1].StepID != "pending-id" || todos[1].Status != "in_progress" {
 		t.Fatalf("canonical task state did not survive rollover: %+v", todos)
+	}
+}
+
+func TestRolloverHandoffSummarizesLargeTaskList(t *testing.T) {
+	todos := []evidence.TodoItem{
+		{StepID: "s0", Content: "正在处理关键迁移步骤 KEEP-THIS", Status: "in_progress"},
+	}
+	for i := 0; i < 35; i++ {
+		todos = append(todos, evidence.TodoItem{
+			StepID:  "s" + strings.Repeat("x", 4),
+			Content: strings.Repeat("很长的历史步骤说明", 12) + strings.Repeat("x", 40),
+			Status:  "completed",
+		})
+	}
+	// The legacy JSON quote would exceed 4 KiB and drop the whole list.
+	if raw, _ := json.Marshal(todos); len(raw) <= 4096 {
+		t.Fatalf("fixture should exceed the old 4 KiB cutoff: %d", len(raw))
+	}
+	body := rolloverHandoff(nil, todos, "parent", sessionstore.ContinuationMeta{RootID: "root", Sequence: 2})
+	if !strings.Contains(body, "Task state") || !strings.Contains(body, "36 items") || !strings.Contains(body, "KEEP-THIS") {
+		t.Fatalf("large task list lost its summary:\n%.1200s", body)
+	}
+	if !strings.Contains(body, "more items omitted") {
+		t.Fatalf("bounded todo summary did not disclose omitted items:\n%.1200s", body)
+	}
+	if len(body) > rolloverHandoffBytes {
+		t.Fatalf("handoff exceeded byte budget: %d", len(body))
+	}
+}
+
+func TestRolloverHandoffKeepsOlderRequirementsAndMidTurnAssistantText(t *testing.T) {
+	msgs := []provider.Message{
+		{Role: provider.RoleUser, Content: "老背景：部署约定\n硬性要求：必须保留配置 ALPHA-111\n其他说明"},
+		{Role: provider.RoleAssistant, Content: "收到。"},
+	}
+	for i := 1; i <= 5; i++ {
+		msgs = append(msgs, provider.Message{Role: provider.RoleUser, Content: "后续普通指令 " + string(rune('0'+i))})
+	}
+	msgs = append(msgs, provider.Message{
+		Role: provider.RoleAssistant, Content: "已修改 foo.go 并通过测试 GAMMA-222",
+		ToolCalls: []provider.ToolCall{{ID: "call-1", Name: "edit"}},
+	})
+	body := rolloverHandoff(msgs, nil, "parent", sessionstore.ContinuationMeta{RootID: "root", Sequence: 2})
+	if !strings.Contains(body, "ALPHA-111") || !strings.Contains(body, "Requirement candidates") {
+		t.Fatalf("older requirement line not surfaced:\n%.1500s", body)
+	}
+	if !strings.Contains(body, "GAMMA-222") || !strings.Contains(body, "with tool calls") {
+		t.Fatalf("mid-turn assistant text not carried:\n%.1500s", body)
+	}
+	if len(body) > rolloverHandoffBytes {
+		t.Fatalf("handoff exceeded byte budget: %d", len(body))
 	}
 }

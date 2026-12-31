@@ -78,3 +78,43 @@ func testEffectRolloverWindows(t *testing.T, rollovers int) {
 		t.Fatal("recursive handoffs reached the model")
 	}
 }
+
+// Within one continuation segment every real turn re-retrieves history. Only
+// the newest recall block may reach the model: older copies are standing state
+// and must not accumulate turn after turn (the pre-fix projection kept one per
+// turn, up to 8 KiB each with repeated anchors).
+func TestEffectContinuationRecallDoesNotAccumulateWithinSegment(t *testing.T) {
+	h := newProjectionHarness(t, "context-rollover-recall-no-accum", "", "\ncontext_window = 131072\n")
+	h.ctrl.EnsureSessionPath()
+	const rootConstraint = "库存协议要求 ALPHA-481：必须匹配已签订协议"
+	h.turn(rootConstraint)
+	path, err := h.ctrl.Rollover()
+	if err != nil {
+		t.Fatalf("rollover: %v", err)
+	}
+	child, err := sessionstore.LoadSession(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := h.ctrl.Resume(child, path); err != nil {
+		t.Fatal(err)
+	}
+	var last provider.Request
+	for i := 1; i <= 4; i++ {
+		last = h.turn(fmt.Sprintf("第 %d 轮：继续确认 ALPHA-481 库存协议", i))
+	}
+	var body strings.Builder
+	for _, m := range last.Messages {
+		if m.Role != provider.RoleSystem {
+			body.WriteString(m.Content)
+			body.WriteString("\n")
+		}
+	}
+	text := body.String()
+	if n := strings.Count(text, "<continuation-context>"); n != 1 {
+		t.Fatalf("continuation recall accumulated across turns: %d copies in model history", n)
+	}
+	if !strings.Contains(text, rootConstraint) {
+		t.Fatal("the surviving continuation recall lost the root constraint")
+	}
+}
