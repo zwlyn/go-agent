@@ -114,3 +114,24 @@ been produced by these checks.
   Restore that provider contract byte-for-byte from the parent and move the
   new marker to continuation_todos.go. Local TypeScript and 13 focused
   frontend tests passed on the same product edits. Repeat Go CI.
+
+## Final development checkpoint (2026-12-31)
+- Tested product commit: 0f908f38410ac48df8e2ae5537c2edc27575930a.
+- CI [run 52915268916](https://github.com/zwlyn/go-agent/actions/runs/52915268916),
+  job 163822133481: success. Targeted Go tests in config, settings, control,
+  sessionstore, serve and boot all passed, including
+  TestEffectRolloverTenWindows and TestRolloverRestoresStructuredTodoState.
+  The recorded provider request after ten rollovers contains the root user
+  constraint; the current prompt occurs once and only a single handoff
+  reaches the provider. This validates wiring, not model comprehension.
+- Studio pnpm install/build (TypeScript and Vite) and two focused Vitest
+  suites passed in CI. Local `tsc --noEmit` passed; local regression on
+  RolloverOffer, usesubmit, branch-pane, reply.branch and Composer passed
+  94/94 tests (five suites; benign jsdom canvas warnings).
+- `git diff --check` passed. No full-repository regression/lint, real
+  Qwen/DeepSeek comparison, packaged EXE or Windows desktop smoke test.
+- PR #8 remains draft; do not merge until live-model and desktop checks.
+  Next: compare identical tasks on 128K Qwen and DeepSeek before/after
+  rollover, measuring exact constraints recovered, completed tasks,
+  input token usage, TTFT, and execution correctness; add indexed
+  long-chain retrieval/tool evidence and goal continuity only after that.
