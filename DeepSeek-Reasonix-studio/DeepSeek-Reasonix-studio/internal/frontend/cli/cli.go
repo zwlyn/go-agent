@@ -29,6 +29,7 @@ import (
 	"reasonix/internal/contract/ablation"
 	"reasonix/internal/contract/config"
 	"reasonix/internal/contract/event"
+	"reasonix/internal/frontend/clisession"
 	"reasonix/internal/frontend/termrender"
 	"reasonix/internal/platform/notify"
 	"reasonix/internal/platform/telemetry"
@@ -290,6 +291,45 @@ func modelForResumePath(modelName, resumePath string, cfg *config.Config) string
 	return boot.ModelForResume(modelName, resumePath, cfg)
 }
 
+// rolloverHeadlessResume applies the same automatic continuity policy on a
+// resumed headless session before the next prompt starts. A failed or
+// unnecessary rollover leaves the original session active; a successful one
+// moves the turn (and result session id) onto the child with its lease.
+func rolloverHeadlessResume(ctrl *control.Controller, leases *control.SessionLeaseKeeper, cfg *config.Config, resumePath string) string {
+	if resumePath == "" || cfg == nil || ctrl == nil {
+		return resumePath
+	}
+	mode, ratio := cfg.RolloverPolicy(ctrl.ModelRef())
+	if mode != "auto" {
+		return resumePath
+	}
+	next, err := ctrl.RolloverIfDue(ratio)
+	if err != nil || next == "" {
+		return resumePath
+	}
+	nextSession, err := sessionstore.LoadSession(next)
+	if err != nil {
+		return resumePath
+	}
+	oldPath := ctrl.SessionPath()
+	if oldPath == "" {
+		oldPath = resumePath
+	}
+	if err := ctrl.Resume(nextSession, next); err != nil {
+		return resumePath
+	}
+	if err := clisession.RebindAuthority(leases, ctrl); err != nil {
+		// Keep the controller, lease, and returned path consistent on failure.
+		if oldSession, lerr := sessionstore.LoadSession(oldPath); lerr == nil {
+			if rerr := ctrl.Resume(oldSession, oldPath); rerr == nil {
+				_ = clisession.RebindAuthority(leases, ctrl)
+			}
+		}
+		return resumePath
+	}
+	return next
+}
+
 func loadResumableSession(path string) (*sessionstore.Session, error) {
 	if sessionstore.IsCleanupPending(path) {
 		return nil, fmt.Errorf("session is pending cleanup")
@@ -523,6 +563,7 @@ func runAgent(args []string, version string) int {
 		fmt.Fprintln(os.Stderr, i18n.M.ErrorPrefix, control.SessionInUseMessage(err)+"; "+control.SessionLeaseCloseHint)
 		return 1
 	}
+	resumePath = rolloverHeadlessResume(ctrl, leases, cfg, resumePath)
 
 	chain.begin(ctrl, version, prompt)
 	runErr := ctrl.Run(ctx, prompt)

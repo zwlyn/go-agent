@@ -41,6 +41,12 @@ func (m *model) queueSlash(display string) (tea.Cmd, bool) {
 	case "/takeover":
 		running := m.tr.Running
 		run = func() tea.Msg { return m.takeover(fields[1:], running) }
+	case "/rollover":
+		if len(fields) != 1 {
+			return nil, false
+		}
+		running := m.tr.Running
+		run = func() tea.Msg { return m.rolloverSession(running) }
 	case "/resume":
 		if len(fields) != 2 {
 			return nil, false
@@ -122,6 +128,26 @@ func (m *model) resumeByIndex(idx int, running bool) tea.Msg {
 		return slashDoneMsg{level: "info", text: i18n.M.ResumeAlreadyActive}
 	}
 	return resumedMsg{err: m.client.Resume(m.ctx, s.Path)}
+}
+
+// rolloverSession creates a continuation of the current conversation and
+// switches this terminal to it, matching the desktop behavior instead of only
+// printing a session id the terminal cannot open by name.
+func (m *model) rolloverSession(running bool) tea.Msg {
+	if running {
+		return slashDoneMsg{level: "warn", text: i18n.M.ResumeBusy}
+	}
+	path, err := m.client.Rollover(m.ctx)
+	if err != nil {
+		return slashDoneMsg{level: "error", text: "rollover: " + err.Error()}
+	}
+	if path == "" {
+		return slashDoneMsg{level: "info", text: "rollover: nothing to continue"}
+	}
+	if err := m.client.Resume(m.ctx, path); err != nil {
+		return slashDoneMsg{level: "error", text: "rollover: " + err.Error()}
+	}
+	return resumedMsg{}
 }
 
 // savedSession is the session listed at the 1-based idx, or the notice that

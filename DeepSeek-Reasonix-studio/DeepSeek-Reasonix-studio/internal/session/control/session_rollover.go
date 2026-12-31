@@ -81,8 +81,8 @@ func (c *Controller) rollover(ratio float64) (string, error) {
 		}
 	}
 	source := c.SessionPath()
-	if c.CompositionBinding() != nil || c.Goal() != "" {
-		return "", fmt.Errorf("%w: rollover requires an ordinary conversation without a bound goal", ErrBranchUnavailable)
+	if c.CompositionBinding() != nil {
+		return "", fmt.Errorf("%w: rollover requires an ordinary conversation without a composition binding", ErrBranchUnavailable)
 	}
 	if c.PendingPrompt() || c.hasUnfinishedSessionJobs(source) {
 		return "", ErrTurnRunning
@@ -155,6 +155,10 @@ func (c *Controller) rollover(ratio float64) (string, error) {
 		}
 	}
 	name := fmt.Sprintf("%s 会话%d", lineage.RootTitle, lineage.Sequence)
+	sourceSegment := 1
+	if src.Continuation != nil {
+		sourceSegment = src.Continuation.Sequence
+	}
 	todos := c.Todos()
 	child := sessionstore.NewSession("")
 	child.Add(provider.Message{
@@ -186,6 +190,16 @@ func (c *Controller) rollover(ratio float64) (string, error) {
 	}
 	if err := saveConversationBranch(path, child, meta, func() error { return nil }); err != nil {
 		return "", err
+	}
+	if goalData := c.goals.snapshotStateData(todos); len(goalData) > 0 {
+		if err := writeGoalStateData(goalStatePath(path), goalData); err != nil {
+			return "", err
+		}
+	}
+	if constraints := mergeRolloverContinuationLedger(source, sessionstore.BranchID(source), sourceSegment, msgs); len(constraints) > 0 {
+		if err := writeContinuationLedger(path, constraints); err != nil {
+			return "", err
+		}
 	}
 	return path, nil
 }

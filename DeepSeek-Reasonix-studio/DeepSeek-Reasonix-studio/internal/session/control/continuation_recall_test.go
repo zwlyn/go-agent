@@ -2,12 +2,14 @@ package control
 
 import (
 	"fmt"
+	"os"
 	"path/filepath"
 	"strings"
 	"testing"
 
 	"reasonix/internal/contract/provider"
 	"reasonix/internal/state/sessionstore"
+	"reasonix/internal/state/store"
 )
 
 func TestContinuationRecallAcrossSegments(t *testing.T) {
@@ -408,5 +410,115 @@ func TestContinuationAppendPartsStreamsExactRuneWindows(t *testing.T) {
 			t.Fatalf("window %d mismatch: start=%d wantStart=%d excerptBytes=%d wantBytes=%d",
 				i, doc.passage.StartRune, start, len(doc.passage.Excerpt), len(want))
 		}
+	}
+}
+
+// The persistent inverted index must survive a fresh process and narrow the
+// lookup to posting candidates while preserving identical recall output.
+func TestContinuationRecallPersistentInvertedIndexReuse(t *testing.T) {
+	c, _, _ := runTwoTurns(t)
+	c.modelRef = "matrix-model"
+	paths := seedContinuationMatrix(t, c, 4, strings.Repeat("unrelated filler paragraph. ", 4000), true)
+
+	first := c.continuationRecall("SCOPE_002")
+	a1 := c.LastContinuationRecall()
+	if strings.Contains(first, "VALUE_002_Z9") == false || a1.CacheHit || a1.IndexHit {
+		t.Fatalf("first recall should scan without cache/index: audit=%+v", a1)
+	}
+	second := c.continuationRecall("SCOPE_002")
+	a2 := c.LastContinuationRecall()
+	if second != first || !a2.CacheHit || !a2.IndexHit {
+		t.Fatalf("second recall should use persistent inverted index: audit=%+v", a2)
+	}
+	matches, _ := filepath.Glob(filepath.Join(continuationIndexDir(), "*.idx"))
+	if len(matches) == 0 {
+		t.Fatal("persistent inverted index file was not written")
+	}
+	// Fresh process: drop both in-memory copies; disk lineage + disk index must
+	// produce the same verified recall.
+	c.storeContinuationLineage(nil)
+	if c.continuationIndex != nil {
+		t.Fatal("index memory was not cleared with lineage")
+	}
+	third := c.continuationRecall("SCOPE_002")
+	a3 := c.LastContinuationRecall()
+	if third != first || !a3.CacheHit || !a3.IndexHit {
+		t.Fatalf("fresh-process recall should reuse disk index: audit=%+v", a3)
+	}
+	// A broken index must fail closed to the scan path, never to stale data.
+	raw, err := os.ReadFile(matches[0])
+	if err != nil {
+		t.Fatal(err)
+	}
+	raw[len(raw)/2] ^= 0xff
+	if err := os.WriteFile(matches[0], raw, 0o600); err != nil {
+		t.Fatal(err)
+	}
+	c.storeContinuationLineage(nil)
+	c.storeContinuationIndex(nil)
+	fallback := c.continuationRecall("SCOPE_002")
+	a4 := c.LastContinuationRecall()
+	if fallback != first || !a4.CacheHit || !a4.IndexHit {
+		t.Fatalf("corrupt index should rebuild from verified cache: audit=%+v", a4)
+	}
+	// Ancestor edits invalidate cache and index together.
+	changed, err := sessionstore.LoadSession(paths[0])
+	if err != nil {
+		t.Fatal(err)
+	}
+	changed.Add(provider.Message{Role: provider.RoleUser, Content: "Root revision changed after rollover."})
+	if err := changed.Save(paths[0]); err != nil {
+		t.Fatal(err)
+	}
+	stale := c.continuationRecall("SCOPE_001")
+	a5 := c.LastContinuationRecall()
+	if a5.CacheHit || a5.IndexHit || !strings.Contains(stale, "not available") || strings.Contains(stale, "VALUE_001_Z9") {
+		t.Fatalf("changed ancestor served from stale index: %s audit=%+v", stale, a5)
+	}
+}
+
+func TestContinuationRecallPersistentConstraintLedger(t *testing.T) {
+	c, _, _ := runTwoTurns(t)
+	c.modelRef = "local-qwen-test"
+	// Scattered requirement beyond the root anchor head (message 5) plus a
+	// segment-2 requirement that must survive into segment 3.
+	for i := 0; i < 4; i++ {
+		c.executor.Session().Add(provider.Message{Role: provider.RoleUser, Content: fmt.Sprintf("普通记录 %d", i)})
+		c.executor.Session().Add(provider.Message{Role: provider.RoleAssistant, Content: "收到"})
+	}
+	c.executor.Session().Add(provider.Message{Role: provider.RoleUser, Content: "长期约束：数据库迁移禁止删除审计字段 AUDIT_KEEP_7712。"})
+	segment2, err := c.Rollover()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := os.Stat(store.SessionContinuationLedger(segment2)); err != nil {
+		t.Fatalf("ledger sidecar not written: %v", err)
+	}
+	child, err := sessionstore.LoadSession(segment2)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := c.Resume(child, segment2); err != nil {
+		t.Fatal(err)
+	}
+	got := c.continuationRecall("下一条普通任务怎么安排")
+	if !strings.Contains(got, "AUDIT_KEEP_7712") || c.LastContinuationRecall().InjectedConstraints == 0 {
+		t.Fatalf("durable constraint not injected without keyword match: %s audit=%+v", got, c.LastContinuationRecall())
+	}
+	c.executor.Session().Add(provider.Message{Role: provider.RoleUser, Content: "补充要求：必须始终保留幂等键 IDEMPOTENT_8821。"})
+	segment3, err := c.Rollover()
+	if err != nil {
+		t.Fatal(err)
+	}
+	grandchild, err := sessionstore.LoadSession(segment3)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := c.Resume(grandchild, segment3); err != nil {
+		t.Fatal(err)
+	}
+	got = c.continuationRecall("接下来做什么")
+	if !strings.Contains(got, "AUDIT_KEEP_7712") || !strings.Contains(got, "IDEMPOTENT_8821") {
+		t.Fatalf("ledger did not accumulate across segments: %s", got)
 	}
 }
