@@ -379,7 +379,7 @@ func (h *Hub) openBound(ctx context.Context, req OpenRequest, inherited *agentco
 	}
 	built, err := build(req.Model, settings == nil)
 	branchModelFallback := false
-	if err != nil && settings != nil && errors.Is(err, provider.ErrUnknownModel) {
+	if err != nil && settings != nil && settings.Continuation == nil && errors.Is(err, provider.ErrUnknownModel) {
 		built, err = build("", true)
 		branchModelFallback = err == nil
 	}

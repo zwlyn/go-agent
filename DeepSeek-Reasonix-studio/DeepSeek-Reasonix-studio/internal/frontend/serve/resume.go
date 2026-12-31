@@ -102,6 +102,9 @@ func (s *Server) resumeInto(path string) (int, error) {
 	// cannot land on different sessions. Validate first to avoid slow holders.
 	s.bindMu.Lock()
 	defer s.bindMu.Unlock()
+	if settings != nil && settings.Continuation != nil && currentModelRef(s.ctl()) != settings.Model && !s.branchModelAvailable(settings.Model) {
+		return http.StatusConflict, refusal(http.StatusConflict, "settings.unknown_model", errors.New("the continuation model is unavailable; choose it before opening this history"), nil)
+	}
 	// Snapshot the current session before switching away — while this process
 	// still holds its lease.
 	if err := s.ctl().Snapshot(); err != nil {

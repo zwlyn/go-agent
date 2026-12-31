@@ -38,6 +38,7 @@ var TransientUserBlockTags = []string{
 	"scheduled-run",
 	"mcp-prompt-failure",
 	"refused-calls",
+	"continuation-context",
 }
 
 // SupersededUserBlockTags names the transient blocks carrying standing state

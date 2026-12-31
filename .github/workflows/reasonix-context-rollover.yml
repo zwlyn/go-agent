@@ -20,7 +20,7 @@ jobs:
           cache: false
       - name: Targeted rollover and existing session regression
         run: |
-          go test ./internal/session/control ./internal/state/sessionstore ./internal/frontend/serve -run 'Rollover|BranchAt|ForkSessionTail|ListSessions|ContextReport' -count=1
+          go test ./internal/session/control ./internal/state/sessionstore ./internal/frontend/serve -run 'Rollover|ContinuationRecall|BranchAt|ForkSessionTail|ListSessions|ContextReport' -count=1
       - uses: pnpm/action-setup@v4
         with:
           version: 10
@@ -30,4 +30,7 @@ jobs:
           node-version: '24'
       - name: Studio typecheck and bundle
         working-directory: DeepSeek-Reasonix-studio/DeepSeek-Reasonix-studio/desktop/frontend-next
-        run: pnpm install --frozen-lockfile && pnpm build
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm build
+          pnpm exec vitest run src/ui/RolloverOffer.interaction.test.tsx --maxWorkers=2

@@ -1,6 +1,8 @@
 import type { Messages } from "./types";
 
 export const APP: Messages = {
+  "app.rollover_offer": { zh: "上下文接近续接线，原始历史将保留", en: "Context near rollover threshold; original history is retained" },
+  "app.rollover_continue": { zh: "续接新会话", en: "Continue in new session" },
   "app.a_bash_you_built_yourself": { zh: "自行编译的 bash、MSYS2，或安装在其他位置的 pwsh 均可填写于此。保存前会实际执行一条命令进行验证，无法运行则不会写入配置。", en: "A bash you built yourself, MSYS2, a pwsh installed elsewhere — all go here. Before saving, one command is really run through it; if that fails, nothing is written to the config." },
   "app.action": { zh: "操作", en: "Action" },
   "app.add_folder": { zh: "添加文件夹", en: "Add folder" },

@@ -134,6 +134,9 @@ func (c *Controller) composeWithGoal(
 	var tail string
 	if includeHookContext {
 		tail = c.recallTail(source, len(notes) > 0)
+		if recalled := c.continuationRecall(source); recalled != "" {
+			blocks = append(blocks, turnBlock{continuationRecallTag, recalled})
+		}
 	}
 	return projectTurn(blocks, text, tail)
 }

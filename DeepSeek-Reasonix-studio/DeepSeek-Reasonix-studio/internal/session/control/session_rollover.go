@@ -19,6 +19,9 @@ func (c *Controller) Rollover() (string, error) {
 	if c.executor == nil || c.sessionDir == "" || c.SessionPath() == "" {
 		return "", fmt.Errorf("%w: no persisted conversation", ErrBranchUnavailable)
 	}
+	if err := c.ensureWriteAuthorityReady(); err != nil {
+		return "", err
+	}
 	if err := c.beginRotation(); err != nil {
 		if errors.Is(err, errTurnRunningRotation) || errors.Is(err, errRotationInProgress) {
 			return "", ErrTurnRunning
@@ -73,6 +76,22 @@ func (c *Controller) Rollover() (string, error) {
 		return "", fmt.Errorf("%w: incomplete source transcript", ErrBranchUnavailable)
 	}
 	lineage.ParentDigest = state.DigestHex
+	infos, err := sessionstore.ListNativeSessions(c.SessionDir())
+	if err != nil {
+		return "", err
+	}
+	for _, info := range infos {
+		if info.ParentID != sessionstore.BranchID(source) {
+			continue
+		}
+		meta, ok, err := sessionstore.LoadBranchMeta(info.Path)
+		if err != nil {
+			return "", err
+		}
+		if ok && meta.Continuation != nil && *meta.Continuation == lineage && meta.Model == c.ModelRef() {
+			return info.Path, nil
+		}
+	}
 	name := fmt.Sprintf("%s 会话%d", lineage.RootTitle, lineage.Sequence)
 	child := sessionstore.NewSession("")
 	child.Add(provider.Message{

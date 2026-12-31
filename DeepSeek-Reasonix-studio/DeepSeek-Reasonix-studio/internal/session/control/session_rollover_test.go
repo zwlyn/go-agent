@@ -16,6 +16,10 @@ func TestRolloverPreservesSourceAndStartsBoundedChild(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
+	again, err := c.Rollover()
+	if err != nil || again != path {
+		t.Fatalf("same source revision created another child: %q %v", again, err)
+	}
 	if c.SessionPath() != source || path == source {
 		t.Fatal("rollover changed the active session before the frontend opens the child")
 	}
