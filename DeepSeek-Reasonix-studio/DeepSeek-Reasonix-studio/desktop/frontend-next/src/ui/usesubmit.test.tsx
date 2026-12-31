@@ -86,3 +86,18 @@ describe("useSubmit", () => {
     expect(dispatch).toHaveBeenCalledWith(expect.objectContaining({ kind: "__queued", queued: "followup" }));
   });
 });
+
+it("opens a rollover without sending the command as a user turn", async () => {
+  const port = { rollover: vi.fn(async () => "/s/continued.jsonl"), submit: vi.fn(), steer: vi.fn() };
+  const onOpenSession = vi.fn();
+  const dispatch = vi.fn();
+  const { result } = renderHook(() => useSubmit({
+    port: port as unknown as AgentPort, running: false, dispatch, trajDispatch: vi.fn(),
+    refreshStatus: vi.fn(), fail: vi.fn(), onOpenSession,
+  }));
+  expect(await result.current("/rollover")).toBe(true);
+  expect(port.rollover).toHaveBeenCalledTimes(1);
+  expect(onOpenSession).toHaveBeenCalledWith("/s/continued.jsonl");
+  expect(port.submit).not.toHaveBeenCalled();
+  expect(dispatch).not.toHaveBeenCalled();
+});

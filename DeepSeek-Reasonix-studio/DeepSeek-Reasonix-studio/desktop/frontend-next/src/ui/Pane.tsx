@@ -419,7 +419,7 @@ function PaneView({ port, hub, rt, title, active, visible, sideHost, side, onFoc
 
   const { slots, moveSurface, atComposer, inRail } = useSurfaceSlots(port, s.views, notify);
 
-  const submit = useSubmit({ port, running, dispatch, trajDispatch, refreshStatus, fail, onOpenSession });
+  const submit = useSubmit({ port, running, dispatch, trajDispatch, refreshStatus, fail, onOpenSession: rt.host ? undefined : onOpenSession });
   const rolloverFocus = useRef({ active, running, visible });
   rolloverFocus.current = { active, running, visible };
 
@@ -652,7 +652,7 @@ function PaneView({ port, hub, rt, title, active, visible, sideHost, side, onFoc
           {connect && <ConnectNote offer={connect} />}
           {!connect && <PostureNote port={port} status={status} onChanged={refreshStatus} />}
           {!connect && !rt.readOnly && <MemorySuggestRow port={port} running={running} onError={notify} />}
-          {!connect && !rt.readOnly && onOpenSession && <RolloverOffer context={ctx} active={active && visible} running={running} blocked={blocked || !!status?.goal || !!status?.agentComposition} onContinue={async (automatic) => {
+          {!connect && !rt.host && !rt.readOnly && onOpenSession && <RolloverOffer context={ctx} active={active && visible} running={running} blocked={blocked || !!status?.goal || !!status?.agentComposition} onContinue={async (automatic) => {
             if (!automatic) return submit("/rollover");
             try {
               const path = await port.rollover(true);

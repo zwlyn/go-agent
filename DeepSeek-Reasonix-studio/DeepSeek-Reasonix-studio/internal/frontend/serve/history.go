@@ -96,7 +96,7 @@ func historyMessageWindow(msgs []provider.Message, attachments func(string) []ev
 	}
 	out := make([]historyMessage, 0, len(msgs))
 	for i, m := range msgs {
-		if m.LocalOnly && m.Name == surfacespec.ActionMessageName {
+		if provider.IsContinuationTodoSnapshot(m) || (m.LocalOnly && m.Name == surfacespec.ActionMessageName) {
 			continue
 		}
 		// A steer is the person speaking into a running turn, so it stays a

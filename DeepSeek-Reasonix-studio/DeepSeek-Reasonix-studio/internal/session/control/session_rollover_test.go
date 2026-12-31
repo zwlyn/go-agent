@@ -5,6 +5,7 @@ import (
 	"testing"
 
 	"reasonix/internal/contract/provider"
+	"reasonix/internal/safety/evidence"
 	"reasonix/internal/state/sessionstore"
 )
 
@@ -91,5 +92,34 @@ func TestRolloverThreshold(t *testing.T) {
 	}
 	if got := RolloverThreshold(0, 0, 0.60); got != 0 {
 		t.Fatalf("unknown window cannot trigger: %d", got)
+	}
+}
+
+func TestRolloverRestoresStructuredTodoState(t *testing.T) {
+	c, ag, _ := runTwoTurns(t)
+	ag.SeedTodoState([]evidence.TodoItem{
+		{StepID: "completed-id", Content: "first", Status: "completed"},
+		{StepID: "pending-id", Content: "second", Status: "in_progress"},
+	})
+	path, err := c.Rollover()
+	if err != nil {
+		t.Fatal(err)
+	}
+	child, err := sessionstore.LoadSession(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(child.Messages) != 2 || !provider.IsContinuationTodoSnapshot(child.Messages[1]) {
+		t.Fatalf("expected a separate typed task record, got %+v", child.Messages)
+	}
+	if len(provider.ModelMessages(child.Messages)) != 1 {
+		t.Fatal("local task record must not be replayed as a tool result")
+	}
+	if err := c.Resume(child, path); err != nil {
+		t.Fatal(err)
+	}
+	todos := c.Todos()
+	if len(todos) != 2 || todos[0].StepID != "completed-id" || todos[0].Status != "completed" || todos[1].StepID != "pending-id" || todos[1].Status != "in_progress" {
+		t.Fatalf("canonical task state did not survive rollover: %+v", todos)
 	}
 }

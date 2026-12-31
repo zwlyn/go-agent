@@ -64,7 +64,7 @@ func (idx *historyReadIndex) extend(messages []provider.Message, version uint64)
 	}
 	for i := len(idx.prefix); i < len(messages); i++ {
 		m := messages[i]
-		visible := !m.LocalOnly || m.Name != surfacespec.ActionMessageName
+		visible := !provider.IsContinuationTodoSnapshot(m) && (!m.LocalOnly || m.Name != surfacespec.ActionMessageName)
 		idx.work = append(idx.work, 0)
 		idx.closedAt = append(idx.closedAt, 0)
 		switch m.Role {

@@ -943,6 +943,14 @@ func (a *Agent) rebuildTodoState(msgs []provider.Message) {
 	var todos []evidence.TodoItem
 	baseIdx := -1
 	for i, msg := range msgs {
+		if provider.IsContinuationTodoSnapshot(msg) {
+			var restored []evidence.TodoItem
+			if err := json.Unmarshal([]byte(msg.Content), &restored); err == nil {
+				todos = evidence.NormalizeSerialTodos(restored)
+				baseIdx = i
+			}
+			continue
+		}
 		for _, tc := range msg.ToolCalls {
 			if tc.Name != "todo_write" || !successful[tc.ID] {
 				continue

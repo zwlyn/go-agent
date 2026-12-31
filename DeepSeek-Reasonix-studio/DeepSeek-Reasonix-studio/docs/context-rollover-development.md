@@ -63,7 +63,7 @@ benchmark has been executed. Slice 1 was manual only. Do not merge until final C
 compact_ratio = 0.75
 rollover_mode = "auto"
 rollover_ratio = 0.60
-rollover_model_ratios = { "deepseek/deepseek-chat" = 0.80 }
+rollover_model_ratios = { "deepseek/deepseek-chat" = 0.70 }
 ```
 
 Use the actual configured model reference for a per-model override. The
@@ -97,3 +97,15 @@ been produced by these checks.
   with setting.undeclared for the new rollover keys. Declare these keys as
   Guarded/Immediate, meaning only user config edits opt in; the server reads
   them on each policy check. Do not claim a pass until the corrected CI succeeds.
+
+## Slice 5 verification and corrections
+- Run 52914252306: governance correction cleared initialization and the
+  targeted packages passed apart from the real boot effect test; the first
+  segment's original constraint did not reach the provider after ten windows.
+- Bind the active persisted source's workspace metadata if missing, under the
+  metadata lock; refuse if already bound to a different workspace.
+- Persist the canonical task list as a separate typed local-only record. The
+  new session reconstructs step IDs and status from it; it is hidden from
+  the provider and conversation history. The handoff still quotes task state.
+- Include local remote-pane restrictions and a slash-command interaction test.
+- These corrections are pending CI. No live model performance claim.

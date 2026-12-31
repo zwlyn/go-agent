@@ -96,8 +96,18 @@ func (c *Controller) rollover(ratio float64) (string, error) {
 	if turns == 0 {
 		return "", fmt.Errorf("%w: no authored turns to continue", ErrBranchUnavailable)
 	}
-	src, _, err := sessionstore.LoadBranchMeta(source)
-	if err != nil {
+	// Older/CLI snapshots can lack a workspace sidecar. The active source
+	// just saved under this controller is the only such session we may bind;
+	// never relabel a source already assigned to a different workspace.
+	var src sessionstore.BranchMeta
+	if err := sessionstore.UpdateBranchMeta(source, false, func(meta *sessionstore.BranchMeta) error {
+		if meta.WorkspaceRoot != "" && meta.WorkspaceRoot != c.WorkspaceRoot() {
+			return fmt.Errorf("%w: source belongs to another workspace", ErrBranchUnavailable)
+		}
+		meta.WorkspaceRoot = c.WorkspaceRoot()
+		src = *meta
+		return nil
+	}); err != nil {
 		return "", err
 	}
 	lineage := sessionstore.ContinuationMeta{
@@ -134,11 +144,25 @@ func (c *Controller) rollover(ratio float64) (string, error) {
 		}
 	}
 	name := fmt.Sprintf("%s 会话%d", lineage.RootTitle, lineage.Sequence)
+	todos := c.Todos()
 	child := sessionstore.NewSession("")
 	child.Add(provider.Message{
 		Role: provider.RoleUser, HostAuthored: true,
-		Content: rolloverHandoff(msgs, c.Todos(), sessionstore.BranchID(source), lineage),
+		Content: rolloverHandoff(msgs, todos, sessionstore.BranchID(source), lineage),
 	})
+	if len(todos) > 0 {
+		data, err := json.Marshal(todos)
+		if err != nil {
+			return "", err
+		}
+		if len(data) > 64*1024 {
+			return "", fmt.Errorf("%w: task state exceeds rollover budget", ErrBranchUnavailable)
+		}
+		child.Add(provider.Message{
+			Role: provider.RoleTool, LocalOnly: true, ToolCallID: provider.LocalOnlyToolID,
+			Name: provider.ContinuationTodoSnapshotName, Content: string(data),
+		})
+	}
 	path := sessionstore.NewSessionPath(c.sessionDir, c.label)
 	meta := sessionstore.BranchMeta{
 		ParentID: sessionstore.BranchID(source), Continuation: &lineage,

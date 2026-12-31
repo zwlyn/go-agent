@@ -50,7 +50,14 @@ func TestEffectRolloverTenWindows(t *testing.T) {
 	}
 	body := text.String()
 	if !strings.Contains(body, "<continuation-context>") || !strings.Contains(body, rootID) || !strings.Contains(body, rootConstraint) {
-		t.Fatalf("original constraint missing at model boundary: %.3000s", body)
+		projection := projectionOf(t, req, finalRequest)
+		start := strings.Index(projection, "<continuation-context>")
+		if start >= 0 {
+			projection = projection[start:]
+		} else {
+			projection = "no continuation block in actual turn"
+		}
+		t.Fatalf("original constraint missing at model boundary: %.3000s", projection)
 	}
 	if strings.Count(body, finalRequest) != 1 {
 		t.Fatal("the current user request was duplicated or lost")
