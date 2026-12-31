@@ -16,7 +16,7 @@ import (
 )
 
 const (
-	continuationDiskCacheVersion = 1
+	continuationDiskCacheVersion = 2
 	// Chain cache files are disposable accelerators. Keep the directory bounded
 	// so old rollover tips never accumulate without limit.
 	continuationDiskCacheMaxBytes   = 16 * 1024 * 1024

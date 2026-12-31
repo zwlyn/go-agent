@@ -241,9 +241,34 @@ been produced by these checks.
   are rejected before recall. The recall quality matrix, long-chain integrity,
   cross-segment and anchor/passage tests pass.
 
+## Verified tool receipts and identifier sub-tokens (2026-12-31)
+
+- **Tool receipts are recallable evidence.** `continuationAuthoredBody` now
+  includes provider-visible `RoleTool` results (the bounded `Content`, never a
+  hidden `RawContent`) and assistant text that accompanies tool calls. Tool
+  passages carry `role:"tool"` and an optional bounded `tool` name in the
+  injected JSON, so the model can distinguish a command/test receipt from a
+  user requirement. Host-owned `LocalOnly` tool records, todo snapshots and
+  action envelopes stay excluded. The persistent cache schema version is
+  bumped to 2 so old gob files without tool metadata are rebuilt, and the
+  cache round-trip is covered by a fresh-process-ish test.
+- **Identifier sub-token matching without query fan-out.** Indexed passages
+  add lowercase sub-tokens for underscore and camelCase identifiers
+  (`rolloverHandoffBytes` → `rollover`, `handoff`, `bytes`; `max_retry_count` →
+  `max`, `retry`, `count`), while full tokens remain. Query terms are left
+  unexpanded on purpose: expanding `SCOPE_001` into `scope` made every
+  `SCOPE_002` passage match and inflated the 40-segment injection from
+  ~471–661 B to ~2.8 KiB; keeping the full query token preserves exact hits
+  and still lets prose such as "handoff limit" find camelCase code symbols.
+  Tests: `TestContinuationRecallIndexesVerifiedToolReceipts`,
+  `TestContinuationRecallMatchesIdentifierSubtokens`, plus the existing
+  matrix/anchor/passage suites.
+- Verification: `go vet ./internal/session/control`, targeted recall matrix
+  and boot rollover/continuation tests pass.
+
 Still next (not in this change): true persistent cross-process FTS index +
 hybrid retrieval (only whole-chain verified cache reuse is covered; SQLite/
 projectiondb is not fast enough for the per-turn path without a long-lived
 connection or lighter store), memory-ledger integration for durable
-constraints, goal/CLI/headless rollover, indexing verified tool receipts,
-live-model multi-compaction benchmark, Windows desktop smoke.
+constraints, goal/CLI/headless rollover, live-model multi-compaction benchmark,
+Windows desktop smoke.

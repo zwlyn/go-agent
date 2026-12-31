@@ -284,3 +284,106 @@ func TestContinuationRecallAnchorsLongRootRequirements(t *testing.T) {
 		t.Fatalf("expected head and requirement anchors, got %+v", audit)
 	}
 }
+
+func TestContinuationRecallIndexesVerifiedToolReceipts(t *testing.T) {
+	c, _, _ := runTwoTurns(t)
+	c.modelRef = "local-qwen-test"
+	c.executor.Session().Add(provider.Message{
+		Role: provider.RoleAssistant, Content: "Planned verification step ALPHA_STEP_5512.",
+		ToolCalls: []provider.ToolCall{{ID: "call_regression", Name: "bash"}},
+	})
+	c.executor.Session().Add(provider.Message{
+		Role: provider.RoleTool, ToolCallID: "call_regression", Name: "bash",
+		Content: "go test ./... PASS receipt REGRESSION_RECEIPT_4821",
+	})
+	c.executor.Session().Add(provider.Message{
+		Role: provider.RoleTool, LocalOnly: true, ToolCallID: provider.LocalOnlyToolID,
+		Name: provider.LocalOnlyToolName, Content: "HIDDEN_LOCAL_ONLY_7731",
+	})
+	segment2, err := c.Rollover()
+	if err != nil {
+		t.Fatal(err)
+	}
+	child, err := sessionstore.LoadSession(segment2)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := c.Resume(child, segment2); err != nil {
+		t.Fatal(err)
+	}
+
+	got := c.continuationRecall("REGRESSION_RECEIPT_4821")
+	if !strings.Contains(got, "REGRESSION_RECEIPT_4821") || !strings.Contains(got, `"role":"tool"`) ||
+		!strings.Contains(got, `"tool":"bash"`) {
+		t.Fatalf("tool receipt was not recalled with its role/tool: %s", got)
+	}
+	if got := c.continuationRecall("ALPHA_STEP_5512"); !strings.Contains(got, "Planned verification step ALPHA_STEP_5512") {
+		t.Fatalf("assistant text accompanying tool calls was not recalled: %s", got)
+	}
+	if got := c.continuationRecall("HIDDEN_LOCAL_ONLY_7731"); strings.Contains(got, "HIDDEN_LOCAL_ONLY_7731") {
+		t.Fatalf("local-only tool record leaked into recall: %s", got)
+	}
+
+	// The cached lineage (gob round-trip) must keep the tool metadata too.
+	c.storeContinuationLineage(nil)
+	again := c.continuationRecall("REGRESSION_RECEIPT_4821")
+	if !strings.Contains(again, `"tool":"bash"`) || !strings.Contains(again, "REGRESSION_RECEIPT_4821") {
+		t.Fatalf("tool receipt lost after disk cache reuse: %s", again)
+	}
+}
+
+func TestContinuationRecallMatchesIdentifierSubtokens(t *testing.T) {
+	terms := continuationTerms("rollover_handoff_bytes maxRetryCount")
+	termSet := map[string]bool{}
+	for _, term := range terms {
+		termSet[term] = true
+	}
+	for _, want := range []string{"rollover_handoff_bytes", "maxretrycount"} {
+		if !termSet[want] {
+			t.Fatalf("full identifier %q missing from query terms %v", want, terms)
+		}
+	}
+	if termSet["rollover"] || termSet["handoff"] {
+		t.Fatalf("query terms must not fan out into generic identifier sub-tokens: %v", terms)
+	}
+	scopeTerms := continuationTerms("SCOPE_001")
+	if len(scopeTerms) != 1 || scopeTerms[0] != "scope_001" {
+		t.Fatalf("exact compound query expanded unexpectedly: %v", scopeTerms)
+	}
+	tokens := continuationTokens("hello rolloverHandoffBytes foo_bar")
+	counts := map[string]int{}
+	for _, tok := range tokens {
+		counts[tok]++
+	}
+	if counts["hello"] != 1 || counts["rollover"] != 1 || counts["handoff"] != 1 ||
+		counts["bytes"] != 1 || counts["foo"] != 1 || counts["bar"] != 1 {
+		t.Fatalf("unexpected identifier token counts: %v", counts)
+	}
+	if counts["rolloverhandoffbytes"] != 1 || counts["foo_bar"] != 1 {
+		t.Fatalf("full identifier tokens must stay searchable: %v", counts)
+	}
+
+	c, _, _ := runTwoTurns(t)
+	c.modelRef = "local-qwen-test"
+	c.executor.Session().Add(provider.Message{
+		Role:    provider.RoleUser,
+		Content: "配置项：rolloverHandoffBytes 上限保持 ROLLOVER_LIMIT_4410，maxRetryCount 固定为 7。",
+	})
+	segment2, err := c.Rollover()
+	if err != nil {
+		t.Fatal(err)
+	}
+	child, err := sessionstore.LoadSession(segment2)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := c.Resume(child, segment2); err != nil {
+		t.Fatal(err)
+	}
+	if got := c.continuationRecall("handoff limit"); !strings.Contains(got, "ROLLOVER_LIMIT_4410") {
+		t.Fatalf("camelCase identifier was not matched by sub-token query: %s", got)
+	}
+	if got := c.continuationRecall("rolloverHandoffBytes"); !strings.Contains(got, "ROLLOVER_LIMIT_4410") {
+		t.Fatalf("exact camelCase identifier query did not match: %s", got)
+	}
+}

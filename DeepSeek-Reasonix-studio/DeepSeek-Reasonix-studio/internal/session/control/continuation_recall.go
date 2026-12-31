@@ -74,6 +74,7 @@ type continuationPassage struct {
 	Index     int           `json:"message_index"`
 	StartRune int           `json:"start_rune,omitempty"`
 	Role      provider.Role `json:"role"`
+	Tool      string        `json:"tool,omitempty"`
 	Excerpt   string        `json:"excerpt"`
 }
 
@@ -107,6 +108,7 @@ type continuationFileSig struct {
 
 type continuationCachedMessage struct {
 	Role  provider.Role
+	Name  string
 	Index int
 	Body  string
 }
@@ -150,6 +152,11 @@ func continuationFileSignature(path string) (continuationFileSig, bool) {
 	return continuationFileSig{Size: fi.Size(), ModNano: fi.ModTime().UnixNano()}, true
 }
 
+// continuationAuthoredBody selects the bounded, provider-visible text that
+// recall may quote from an ancestor. User turns retain only what the user
+// authored; assistant turns include explanatory text even when they also carry
+// tool calls; tool results are verified receipts from prior calls, while
+// host-owned local-only records (todo snapshots, action envelopes) stay hidden.
 func continuationAuthoredBody(m provider.Message) (string, bool) {
 	if m.HostAuthored || m.LocalOnly {
 		return "", false
@@ -162,7 +169,10 @@ func continuationAuthoredBody(m provider.Message) (string, bool) {
 			return "", false
 		}
 	case provider.RoleAssistant:
-		if len(m.ToolCalls) != 0 {
+		body = m.Content
+	case provider.RoleTool:
+		if m.ToolCallID == provider.LocalOnlyToolID || m.Name == provider.LocalOnlyToolName ||
+			provider.IsContinuationTodoSnapshot(m) {
 			return "", false
 		}
 		body = m.Content
@@ -173,6 +183,20 @@ func continuationAuthoredBody(m provider.Message) (string, bool) {
 		return "", false
 	}
 	return body, true
+}
+
+func continuationToolName(m provider.Message) string {
+	if m.Role != provider.RoleTool {
+		return ""
+	}
+	if m.ToolCallID == provider.LocalOnlyToolID || m.Name == provider.LocalOnlyToolName {
+		return ""
+	}
+	name := strings.TrimSpace(m.Name)
+	if utf8.RuneCountInString(name) > 80 {
+		name = string([]rune(name)[:80])
+	}
+	return name
 }
 
 func continuationLineageKey(c *Controller, current sessionstore.BranchMeta) string {
@@ -251,8 +275,8 @@ func (s *continuationScan) addRootAnchors(p continuationPassage, body string) {
 	}
 }
 
-func (s *continuationScan) add(segmentID string, segment, index int, role provider.Role, body string) bool {
-	passage := continuationPassage{Session: segmentID, Segment: segment, Index: index, Role: role}
+func (s *continuationScan) add(segmentID string, segment, index int, role provider.Role, tool, body string) bool {
+	passage := continuationPassage{Session: segmentID, Segment: segment, Index: index, Role: role, Tool: tool}
 	if segmentID == s.root && role == provider.RoleUser && s.rootMessages < continuationRootAnchors {
 		s.rootMessages++
 		s.addRootAnchors(passage, body)
@@ -265,6 +289,103 @@ func (s *continuationScan) add(segmentID string, segment, index int, role provid
 	s.scanBytes += len(body)
 	s.docs = appendContinuationParts(s.docs, passage, body, s.terms)
 	return s.scanBytes >= continuationScanBytes
+}
+
+// continuationIdentifierParts returns lowercase sub-tokens for compound ASCII
+// identifiers: underscore-separated words and camelCase boundaries. Code
+// histories often store `rolloverHandoffBytes` or `rollover_handoff_bytes`,
+// while a follow-up asks about "handoff budget"; plain retrieval.Tokens keeps
+// the whole compound as one token and misses that overlap.
+func continuationIdentifierParts(s string) []string {
+	var out []string
+	for i := 0; i < len(s); {
+		if !continuationIdentifierByte(s[i]) {
+			i++
+			continue
+		}
+		j := i
+		for j < len(s) && continuationIdentifierByte(s[j]) {
+			j++
+		}
+		word := s[i:j]
+		i = j
+		full := strings.ToLower(word)
+		var parts []string
+		for _, chunk := range strings.Split(word, "_") {
+			if chunk == "" {
+				continue
+			}
+			start := 0
+			for k := 1; k < len(chunk); k++ {
+				prev, cur := chunk[k-1], chunk[k]
+				lowerPrev := prev >= 'a' && prev <= 'z' || prev >= '0' && prev <= '9'
+				upperCur := cur >= 'A' && cur <= 'Z'
+				acronymEnd := prev >= 'A' && prev <= 'Z' && upperCur &&
+					k+1 < len(chunk) && chunk[k+1] >= 'a' && chunk[k+1] <= 'z'
+				if lowerPrev && upperCur || acronymEnd {
+					parts = append(parts, strings.ToLower(chunk[start:k]))
+					start = k
+				}
+			}
+			parts = append(parts, strings.ToLower(chunk[start:]))
+		}
+		if len(parts) <= 1 && (len(parts) == 0 || parts[0] == full) && !strings.Contains(word, "_") {
+			continue
+		}
+		for _, part := range parts {
+			if part != "" && part != full && utf8.RuneCountInString(part) >= 2 {
+				out = append(out, part)
+			}
+		}
+	}
+	return out
+}
+
+func continuationIdentifierByte(b byte) bool {
+	return b >= 'a' && b <= 'z' || b >= 'A' && b <= 'Z' || b >= '0' && b <= '9' || b == '_'
+}
+
+// continuationTokens tokenizes indexed passage text. It keeps the shared
+// lexical tokenizer (lowercase Latin words, CJK bigrams) and adds identifier
+// sub-tokens so a query like "handoff" can match `rolloverHandoffBytes`. Query
+// terms are NOT expanded this way: expanding `SCOPE_001` to `scope` would make
+// every `SCOPE_002` passage look relevant and crowd out the exact hit.
+func continuationTokens(s string) []string {
+	raw := retrieval.Tokens(s)
+	out := make([]string, 0, len(raw)+8)
+	rawSet := make(map[string]struct{}, len(raw))
+	for _, tok := range raw {
+		out = append(out, tok)
+		rawSet[tok] = struct{}{}
+	}
+	for _, part := range continuationIdentifierParts(s) {
+		if _, exists := rawSet[part]; exists {
+			continue
+		}
+		out = append(out, part)
+	}
+	return out
+}
+
+func continuationMatchingCounts(tokens, matching []string) map[string]int {
+	if len(tokens) == 0 || len(matching) == 0 {
+		return nil
+	}
+	set := make(map[string]struct{}, len(matching))
+	for _, term := range matching {
+		set[term] = struct{}{}
+	}
+	var counts map[string]int
+	for _, tok := range tokens {
+		if _, ok := set[tok]; !ok {
+			continue
+		}
+		if counts == nil {
+			counts = make(map[string]int, len(matching))
+		}
+		counts[tok]++
+	}
+	return counts
 }
 
 // continuationTerms keeps the explicit question at the end of long pasted
@@ -346,7 +467,7 @@ func (c *Controller) continuationRecall(query string) (out string) {
 		for _, seg := range cache.Segments {
 			hitBudget := false
 			for _, m := range seg.Messages {
-				if scan.add(seg.ID, seg.Segment, m.Index, m.Role, m.Body) {
+				if scan.add(seg.ID, seg.Segment, m.Index, m.Role, m.Name, m.Body) {
 					hitBudget = true
 					break
 				}
@@ -451,6 +572,7 @@ func (c *Controller) continuationRecall(query string) (out string) {
 				if !authored {
 					continue
 				}
+				toolName := continuationToolName(m)
 				if cacheable {
 					cacheBytes += len(body)
 					if cacheBytes > continuationCacheBytes {
@@ -458,11 +580,11 @@ func (c *Controller) continuationRecall(query string) (out string) {
 						cacheSegments = nil
 					} else {
 						cachedSegment.Messages = append(cachedSegment.Messages, continuationCachedMessage{
-							Role: m.Role, Index: i, Body: body,
+							Role: m.Role, Name: toolName, Index: i, Body: body,
 						})
 					}
 				}
-				if scan.add(id, segment, i, m.Role, body) {
+				if scan.add(id, segment, i, m.Role, toolName, body) {
 					budgetLimited = true
 					if !complete {
 						incompleteReason = "scan budget exceeded"
@@ -492,14 +614,6 @@ func (c *Controller) continuationRecall(query string) (out string) {
 			}
 			c.storeContinuationLineage(lineage)
 			storeContinuationDiskLineage(lineage)
-		} else {
-			c.storeContinuationLineage(nil)
-		}
-		if cacheable && len(cacheSegments) > 0 {
-			c.storeContinuationLineage(&continuationLineageCache{
-				Key: cacheKey, Root: root, Segments: cacheSegments,
-				Complete: complete, BudgetLimited: budgetLimited, IncompleteReason: incompleteReason,
-			})
 		} else {
 			c.storeContinuationLineage(nil)
 		}
@@ -580,16 +694,8 @@ func appendContinuationParts(docs []continuationDocument, p continuationPassage,
 		end := min(start+continuationPartRunes, len(runes))
 		part := string(runes[start:end])
 		if matching := continuationPossibleTerms(part, possible); len(matching) > 0 {
-			tokens := retrieval.Tokens(part)
-			counts := make(map[string]int, len(matching))
-			for _, tok := range tokens {
-				for _, term := range matching {
-					if tok == term {
-						counts[tok]++
-						break
-					}
-				}
-			}
+			tokens := continuationTokens(part)
+			counts := continuationMatchingCounts(tokens, matching)
 			if len(counts) > 0 {
 				passage := p
 				passage.StartRune = start
