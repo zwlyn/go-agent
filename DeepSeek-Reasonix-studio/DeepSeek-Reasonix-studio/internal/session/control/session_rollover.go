@@ -188,6 +188,9 @@ func (c *Controller) rollover(ratio float64) (string, error) {
 	if err := saveConversationBranch(path, child, meta, func() error { return nil }); err != nil {
 		return "", err
 	}
+	// Offer explicit durable preferences as held memory suggestions (ask mode
+	// only; never writes memory on its own).
+	c.proposeRolloverMemoryCandidates(msgs)
 	// Carry an existing Goal (running, paused, blocked, or finished) into the
 	// continuation. The sidecar is keyed by session path; without the copy the
 	// successor would silently lose the goal contract, budgets and progress on

@@ -10,6 +10,7 @@ import (
 	"testing"
 
 	"reasonix/internal/base/testenv"
+	"reasonix/internal/contract/provider"
 	"reasonix/internal/state/memory"
 )
 
@@ -118,5 +119,47 @@ func TestYoloSavesInsteadOfAsking(t *testing.T) {
 	}
 	if len(c.MemorySuggestions()) != 0 {
 		t.Fatal("under YOLO nothing is held")
+	}
+}
+
+func TestRolloverHoldsDurablePreferencesAsSuggestions(t *testing.T) {
+	c, store := suggestSession(t, "ask")
+	msgs := []provider.Message{
+		{Role: provider.RoleUser, Content: "以后每次回答都用中文，必须给出可执行步骤。"},
+		{Role: provider.RoleAssistant, Content: "好的。"},
+	}
+	if n := c.proposeRolloverMemoryCandidates(msgs); n != 1 {
+		t.Fatalf("held = %d, want 1", n)
+	}
+	if all, _ := store.ListAll(); len(all) != 0 {
+		t.Fatalf("rollover wrote %d facts before the user decided", len(all))
+	}
+	held := c.MemorySuggestions()
+	if len(held) != 1 || !strings.Contains(held[0].Memory.Body, "以后每次回答都用中文") {
+		t.Fatalf("suggestions = %+v", held)
+	}
+	if held[0].Memory.Type != memory.TypeUser {
+		t.Fatalf("type = %q, want user", held[0].Memory.Type)
+	}
+	// Re-running over the same conversation does not duplicate the suggestion.
+	if n := c.proposeRolloverMemoryCandidates(msgs); n != 0 {
+		t.Fatalf("second pass held = %d, want 0", n)
+	}
+	if _, err := c.AcceptMemorySuggestion(held[0].ID, nil); err != nil {
+		t.Fatal(err)
+	}
+	if all, _ := store.ListAll(); len(all) != 1 {
+		t.Fatalf("accepted facts = %d, want 1", len(all))
+	}
+}
+
+func TestRolloverPreferencesRespectAutoMode(t *testing.T) {
+	c, store := suggestSession(t, "auto")
+	msgs := []provider.Message{{Role: provider.RoleUser, Content: "以后每次回答都用中文。"}}
+	if n := c.proposeRolloverMemoryCandidates(msgs); n != 0 {
+		t.Fatalf("auto mode held = %d, want 0", n)
+	}
+	if all, _ := store.ListAll(); len(all) != 0 {
+		t.Fatalf("auto mode wrote %d facts", len(all))
 	}
 }

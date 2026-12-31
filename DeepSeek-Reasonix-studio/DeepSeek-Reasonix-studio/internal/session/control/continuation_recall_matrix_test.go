@@ -76,11 +76,11 @@ func seedContinuationMatrix(t *testing.T, c *Controller, segments int, filler st
 
 func TestContinuationRecallQualityMatrix(t *testing.T) {
 	for _, tc := range []struct {
-		name string
+		name     string
 		segments int
-		filler string
+		filler   string
 		embedded bool
-		probes []int
+		probes   []int
 	}{
 		{name: "40-segments", segments: 40, probes: []int{1, 6, 17, 32, 40}},
 		{name: "wide-history", segments: 12, filler: strings.Repeat("unrelated filler paragraph. ", 18000), probes: []int{1, 2, 6, 12}},
