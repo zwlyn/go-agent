@@ -11,11 +11,11 @@ jobs:
     runs-on: windows-latest
     timeout-minutes: 45
     env:
-      SOURCE_SHA: 0f908f38410ac48df8e2ae5537c2edc27575930a
+      SOURCE_SHA: 0a46fb646e8c6e3936118140fc57e39af77a95ce
       SOURCE_DIR: DeepSeek-Reasonix-studio/DeepSeek-Reasonix-studio
       CSC_IDENTITY_AUTO_DISCOVERY: "false"
       REASONIX_GOARCH: amd64
-      REASONIX_VERSION: 0.0.2-rollover.1
+      REASONIX_VERSION: 0.0.2-rollover.2
     steps:
       - name: Enable long paths
         shell: bash
@@ -23,7 +23,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-          ref: 0f908f38410ac48df8e2ae5537c2edc27575930a
+          ref: 0a46fb646e8c6e3936118140fc57e39af77a95ce
       - name: Verify pinned tested source and reconstruct product root
         shell: bash
         run: |
@@ -36,7 +36,7 @@ jobs:
           test "$(git rev-parse 'HEAD^{tree}')" = "$tree"
           test -z "$(git status --porcelain)"
           mkdir -p "$RUNNER_TEMP/reasonix-release"
-          git archive --format=zip --prefix=ReasonixStudio-source/ -o "$RUNNER_TEMP/reasonix-release/ReasonixStudio-source-0f908f38.zip" HEAD
+          git archive --format=zip --prefix=ReasonixStudio-source/ -o "$RUNNER_TEMP/reasonix-release/ReasonixStudio-source-0a46fb64.zip" HEAD
           printf 'source_commit=%s\nsource_tree=%s\nversion=%s\nworkflow_commit=%s\nrun_id=%s\nplatform=windows-amd64\n' "$SOURCE_SHA" "$tree" "$REASONIX_VERSION" "$GITHUB_SHA" "$GITHUB_RUN_ID" > "$RUNNER_TEMP/reasonix-release/BUILD-INFO.txt"
       - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e
         with:
@@ -96,6 +96,6 @@ jobs:
           set -euo pipefail
           cd release
           sha256sum -c SHA256SUMS.txt
-          tag="reasonix-rollover-0f908f38-windows-${GITHUB_RUN_ID}"
-          gh release create "$tag" --target 0f908f38410ac48df8e2ae5537c2edc27575930a --prerelease --title "Reasonix Studio 0.0.2-rollover.1 (Windows x64 preview)" --notes "Experimental session rollover build. Source 0f908f38410ac48df8e2ae5537c2edc27575930a; targeted Go CI and Studio frontend tests passed. Native Windows installation smoke passed. Includes manual /rollover, default suggest mode, opt-in automatic rollover, original-history recall and task state preservation. To enable auto: [agent] rollover_mode = \"auto\", rollover_ratio = 0.60, compact_ratio = 0.75. Unsigned installer; no real-model quality benchmark or upstream release/signing claim. Stable main and frozen benchmark unchanged." ReasonixStudio-windows-amd64-installer.exe ReasonixStudio-source-0f908f38.zip BUILD-INFO.txt SHA256SUMS.txt
+          tag="reasonix-rollover-0a46fb64-windows-${GITHUB_RUN_ID}"
+          gh release create "$tag" --target 0a46fb646e8c6e3936118140fc57e39af77a95ce --prerelease --title "Reasonix Studio 0.0.2-rollover.2 (Windows x64 preview)" --notes "Experimental session rollover build. Source 0a46fb646e8c6e3936118140fc57e39af77a95ce; targeted Go CI and Studio frontend tests passed. Native Windows installation smoke passed. Includes manual /rollover, default suggest mode, opt-in automatic rollover, original-history recall and task state preservation, plus root opening-message anchors so paraphrased follow-ups keep the original constraints without keyword overlap. Live DeepSeek and local Qwen4 comparison is recorded in docs/context-rollover-development.md. To enable auto: [agent] rollover_mode = \"auto\", rollover_ratio = 0.60, compact_ratio = 0.75. Unsigned installer; no upstream release or signing claim. Stable main and frozen benchmark unchanged."auto\", rollover_ratio = 0.60, compact_ratio = 0.75. Unsigned installer; no real-model quality benchmark or upstream release/signing claim. Stable main and frozen benchmark unchanged." ReasonixStudio-windows-amd64-installer.exe ReasonixStudio-source-0a46fb64.zip BUILD-INFO.txt SHA256SUMS.txt
           echo "Release: https://github.com/$GH_REPO/releases/tag/$tag" >> "$GITHUB_STEP_SUMMARY"
