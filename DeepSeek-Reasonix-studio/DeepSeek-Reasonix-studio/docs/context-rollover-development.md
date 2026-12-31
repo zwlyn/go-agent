@@ -207,7 +207,10 @@ been produced by these checks.
   specifications whose hard constraints sit past the opening excerpt while
   keeping anchors inside the existing 4 KiB anchor ceiling. Test:
   `TestContinuationRecallAnchorsLongRootRequirements`.
-- Full targeted Go tests and CI are still pending for this second change.
+- Verification: full `go test ./internal/session/control` (184.7 s) and the
+  targeted boot rollover/continuation suite passed locally, `go vet` was
+  clean, and [CI run 52973965516](https://github.com/zwlyn/go-agent/actions/runs/52973965516)
+  succeeded.
 
 Still next (not in this change): persistent cross-process FTS index + hybrid
 retrieval (the in-process verified cache is now covered), memory-ledger
