@@ -626,6 +626,7 @@ func (c *client) buildRequest(req provider.Request) chatRequest {
 	// run would break the API's tool-call pairing validation).
 	var pending toolMedia
 	openCodeGo := provider.IsOpenCodeGoEndpoint(c.chatURL)
+	replayAllReasoning := c.deepseek && len(req.Tools) > 0 && c.RequiresToolCallReasoning()
 	flushToolImages := func() { msgs = pending.flush(msgs, c.visionDetail) }
 	for _, m := range src {
 		if m.Role != provider.RoleTool {
@@ -641,7 +642,7 @@ func (c *client) buildRequest(req provider.Request) chatRequest {
 			name := m.Name
 			cm.Name = &name
 		}
-		cm.ReasoningContent = c.toolCallReasoning(m)
+		cm.ReasoningContent = c.toolCallReasoning(m, replayAllReasoning)
 		for _, tc := range m.ToolCalls {
 			wire := chatToolCall{ID: tc.ID, Type: "function"}
 			wire.Function.Name = tc.Name
@@ -1124,9 +1125,9 @@ type chatMessage struct {
 	// DeepSeek assistant tail. omitempty keeps every ordinary request byte-stable.
 	Prefix bool `json:"prefix,omitempty"`
 	// A pointer so the field can serialize as an empty string: DeepSeek thinking
-	// mode requires the reasoning_content key to be PRESENT on assistant
-	// tool_calls turns (an empty value passes; a missing key 400s), while every
-	// other message must keep omitting it.
+	// mode requires the reasoning_content key to be PRESENT on assistant turns
+	// of tool-carrying requests (an empty value passes; a missing key 400s),
+	// while requests without tools and other backends keep omitting it.
 	ReasoningContent *string        `json:"reasoning_content,omitempty"`
 	ToolCalls        []chatToolCall `json:"tool_calls,omitempty"`
 	ToolCallID       string         `json:"tool_call_id,omitempty"`

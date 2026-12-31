@@ -27,13 +27,16 @@ func speaksDeepSeekContract(root string, extra map[string]any) bool {
 		lowerExtra(extra, "reasoning_protocol") == reasoningProtocolDeepSeek
 }
 
-// replayThinking returns the thinking block to put back before m's tool_use,
-// or nil when this endpoint's contract has no place for it.
-func (c *client) replayThinking(m provider.Message) *contentBlock {
+// replayThinking returns the thinking block to put back before m's tool_use
+// (or before its visible text on every assistant turn when replayAll is set),
+// or nil when this endpoint's contract has no place for it. replayAll is true
+// when the current request carries tools and DeepSeek thinking is enabled: the
+// documented contract requires reasoning on all historical assistant turns.
+func (c *client) replayThinking(m provider.Message, replayAll bool) *contentBlock {
 	switch {
 	case provider.IsMiniMaxEndpoint(c.baseURL) && m.ReasoningContent != "":
 		return &contentBlock{Type: "thinking", Thinking: m.ReasoningContent, Signature: m.ReasoningSignature}
-	case c.deepseek && len(m.ToolCalls) > 0 && (m.ReasoningContent != "" || c.deepSeekThinkingEnabled()):
+	case c.deepseek && (len(m.ToolCalls) > 0 || replayAll) && (m.ReasoningContent != "" || c.deepSeekThinkingEnabled()):
 		// DeepSeek wants a tool-call turn's reasoning in every later request,
 		// even once this one declares no tools or thinking has been turned off.
 		// In thinking mode it refuses the turn with no block and accepts an empty one.

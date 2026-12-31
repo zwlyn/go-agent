@@ -719,7 +719,7 @@ func TestBuildRequestDeepSeekReplaysOnlyToolCallReasoningFromHistory(t *testing.
 		})
 	}
 
-	t.Run("reasoning without a tool call stays omitted", func(t *testing.T) {
+	t.Run("reasoning without a tool call replays when tools are declared", func(t *testing.T) {
 		c := &client{model: "deepseek-v4-flash", deepseek: true, thinking: "enabled", effort: "high"}
 		r := c.buildRequest(context.Background(), provider.Request{
 			Messages: []provider.Message{
@@ -727,6 +727,21 @@ func TestBuildRequestDeepSeekReplaysOnlyToolCallReasoningFromHistory(t *testing.
 				{Role: provider.RoleAssistant, Content: "hi", ReasoningContent: "private scratchpad"},
 			},
 			Tools: []provider.ToolSchema{{Name: "get_weather"}},
+		})
+		if len(r.Messages) != 2 || len(r.Messages[1].Content) != 2 ||
+			r.Messages[1].Content[0].Type != "thinking" || r.Messages[1].Content[0].Thinking != "private scratchpad" ||
+			r.Messages[1].Content[1].Type != "text" || r.Messages[1].Content[1].Text != "hi" {
+			t.Fatalf("non-tool assistant blocks = %+v, want thinking then visible text", r.Messages)
+		}
+	})
+
+	t.Run("reasoning without a tool call stays omitted when no tools are declared", func(t *testing.T) {
+		c := &client{model: "deepseek-v4-flash", deepseek: true, thinking: "enabled", effort: "high"}
+		r := c.buildRequest(context.Background(), provider.Request{
+			Messages: []provider.Message{
+				{Role: provider.RoleUser, Content: "hello"},
+				{Role: provider.RoleAssistant, Content: "hi", ReasoningContent: "private scratchpad"},
+			},
 		})
 		if len(r.Messages) != 2 || len(r.Messages[1].Content) != 1 || r.Messages[1].Content[0].Type != "text" {
 			t.Fatalf("non-tool assistant blocks = %+v, want visible text only", r.Messages)

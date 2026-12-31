@@ -618,7 +618,10 @@ func TestRunPreservesOriginalRequiredToolCallReasoningAcrossHook(t *testing.T) {
 	}
 }
 
-func TestRunStoresTransformedNonToolReasoningForToolCallOnlyProvider(t *testing.T) {
+// DeepSeek thinking requests carry tools, so reasoning_content must survive on
+// final-answer turns too; the hook's translated copy is display-only and must
+// never replace the provider-issued original that later turns replay.
+func TestRunPreservesOriginalNonToolReasoningForReplayProvider(t *testing.T) {
 	mp := testutil.NewMock("deepseek-proxy", testutil.Turn{
 		Reasoning: "original reasoning",
 		Text:      "done",
@@ -629,7 +632,7 @@ func TestRunStoresTransformedNonToolReasoningForToolCallOnlyProvider(t *testing.
 	if err := a.Run(context.Background(), "go"); err != nil {
 		t.Fatalf("Run: %v", err)
 	}
-	if got := assistantReasoning(a.sess.conversation.Messages); got != "translated display" {
-		t.Fatalf("stored non-tool reasoning = %q, want transformed display text", got)
+	if got := assistantReasoning(a.sess.conversation.Messages); got != "original reasoning" {
+		t.Fatalf("stored non-tool reasoning = %q, want original provider reasoning", got)
 	}
 }

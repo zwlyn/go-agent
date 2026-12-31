@@ -341,6 +341,7 @@ func (c *client) buildRequest(_ context.Context, req provider.Request) anthReque
 		msgs = append(msgs, anthMessage{Role: role, Content: blocks})
 	}
 
+	replayAllReasoning := c.deepseek && len(req.Tools) > 0 && c.deepSeekThinkingEnabled()
 	for _, m := range provider.SanitizeToolPairing(provider.WithoutVideosAll(req.Messages, provider.VideoNotSentNote)) {
 		switch m.Role {
 		case provider.RoleSystem:
@@ -372,7 +373,7 @@ func (c *client) buildRequest(_ context.Context, req provider.Request) anthReque
 			appendBlocks("user", block)
 		case provider.RoleAssistant:
 			var blocks []contentBlock
-			if block := c.replayThinking(m); block != nil {
+			if block := c.replayThinking(m, replayAllReasoning); block != nil {
 				blocks = append(blocks, *block)
 			}
 			if m.Content != "" {

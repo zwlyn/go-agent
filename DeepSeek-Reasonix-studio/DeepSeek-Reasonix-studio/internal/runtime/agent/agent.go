@@ -1142,7 +1142,7 @@ func (a *Agent) streamWithFrozen(ctx context.Context, turn int, sink event.Sink,
 		}
 		stored = display
 		providerBound := signature != "" || reasoningID != "" || reasoningStatus != ""
-		if providerBound || provider.RequiresReasoningRoundTrip(a.svc.prov) || (len(calls) > 0 && provider.RequiresToolCallReasoning(a.svc.prov)) {
+		if providerBound || provider.RequiresReasoningRoundTrip(a.svc.prov) || provider.RequiresToolCallReasoning(a.svc.prov) {
 			stored = original
 		}
 		return stored, display
