@@ -380,3 +380,14 @@ func TestResumeByIndexContinuesTheNthSavedSession(t *testing.T) {
 		t.Fatal("a bare /resume must open the picker")
 	}
 }
+
+func TestRolloverSwitchesTerminalToChildSession(t *testing.T) {
+	m, k := queueModel(t, map[string]any{
+		"POST /session/rollover": map[string]string{"path": "/s/child.jsonl"},
+	})
+	queueSend(m, "/rollover")
+	seen := k.seen()
+	if !strings.Contains(seen, "POST /session/rollover") || !strings.Contains(seen, `POST /resume {"path":"/s/child.jsonl"}`) {
+		t.Fatalf("rollover did not create and switch to child:\n%s", seen)
+	}
+}

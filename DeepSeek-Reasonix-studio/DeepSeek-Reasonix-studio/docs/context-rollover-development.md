@@ -295,9 +295,55 @@ been produced by these checks.
   window count, start rune and excerpt bytes on a 1400-rune multibyte body;
   existing passage/query-tail and recall matrix tests remain green.
 
-Still next (not in this change): true persistent cross-process FTS index +
-hybrid retrieval (only whole-chain verified cache reuse is covered; SQLite/
-projectiondb is not fast enough for the per-turn path without a long-lived
-connection or lighter store), memory-ledger integration for durable
-constraints, goal/CLI/headless rollover, live-model multi-compaction benchmark,
-Windows desktop smoke.
+## Persistent inverted index, constraint ledger, and goal/CLI coverage (2027-01-01)
+
+- **Persistent message-level inverted index (cross-process).** In addition to
+  the verified whole-chain cache, continuation recall now persists a compact
+  compact postings index (`RXFI`, schema 1) under
+  `<CacheDir>/continuation-recall/index/<sha>.idx` (0700/0600, atomic replace,
+  FNV-1a checksum, 16 MiB file cap, 32-file/96 MiB pruning). The index maps
+  every indexed token (including identifier sub-tokens) to `(segment, message)`
+  postings built from the verified chain cache. On a cache hit, the next recall
+  uses postings to select candidate messages and rebuilds verbatim 640-rune
+  windows from the cache for passage BM25, instead of lexically rescanning
+  every ancestor message. Corrupt, oversized, or mismatched indexes (key or
+  segment/message counts) fail closed and rebuild from the verified cache; a
+  changed ancestor invalidates cache and index together. First scan still
+  builds the verified cache; index build is deferred to the next recall and
+  reported as `ContinuationRecallAudit.IndexHit`. On the fixed matrix, after
+  index build repeat probes stayed at ~0 ms; disk index reuse is covered by
+  `TestContinuationRecallPersistentInvertedIndexReuse`.
+- **Durable memory-ledger for constraints.** `Rollover` merges requirement-like
+  user-authored lines (`rolloverIsRequirementLine`) from the source segment
+  into a bounded session sidecar `<id>.constraints.json` (64 constraints /
+  8 KiB max file, 2 KiB injection ceiling), copying the source ledger into the
+  child. Host handoffs, tool records, and local-only records are excluded;
+  duplicate lines are collapsed case-insensitively and each entry keeps its
+  source segment/message pointer. Continuation recall loads the current
+  session's ledger and injects it even when the new question shares no keyword
+  with the old wording, under its own budget so anchors and matched passages
+  still fit. Ledger files are included in `SessionSidecarFiles` cleanup and
+  session rename movement; `TestContinuationRecallPersistentConstraintLedger`
+  covers accumulation across two rollovers.
+- **Goal, CLI, and headless coverage.** Goal sessions are no longer refused by
+  `Rollover`: the current goal sidecar snapshot is written to the child
+  (`TestRolloverCarriesActiveGoalToChild`); resuming the child restores the
+  Goal. TUI `/rollover` now calls the session rollover route and immediately
+  resumes the returned child (`TestRolloverSwitchesTerminalToChildSession`).
+  Headless `reasonix run --resume` applies `rollover_mode = "auto"` before the
+  new prompt, switching controller, lease, and output session id to the child
+  only when rollover and rebinding succeed, otherwise keeping the original
+  session active.
+- **Live-model multi-segment benchmark.** `benchmarks/rollover-live` drives
+  real generated turns through `Controller.Rollover` + `Resume` and then asks
+  the model to recover each planted mapping; `-offline` uses a deterministic
+  provider that can answer only from facts present in the request messages, so
+  the harness itself is tested without credentials
+  (`TestOfflineRolloverBenchmarkHarness`). Live mode needs `DEEPSEEK_API_KEY`
+  and emits a JSON report (`hits/total`, per-probe expected/answer). The
+  existing synthetic matrix remains the fast deterministic regression guard;
+  the live harness needs a provider key, which was not available in this
+  environment.
+
+Still next: Windows desktop smoke and a live benchmark run with a configured
+provider key.

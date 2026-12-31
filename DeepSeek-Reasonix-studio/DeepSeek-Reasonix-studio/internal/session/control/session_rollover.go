@@ -156,6 +156,10 @@ func (c *Controller) rollover(ratio float64) (string, error) {
 		}
 	}
 	name := fmt.Sprintf("%s 会话%d", lineage.RootTitle, lineage.Sequence)
+	sourceSegment := 1
+	if src.Continuation != nil {
+		sourceSegment = src.Continuation.Sequence
+	}
 	todos := c.Todos()
 	child := sessionstore.NewSession("")
 	child.Add(provider.Message{
@@ -191,12 +195,13 @@ func (c *Controller) rollover(ratio float64) (string, error) {
 	// Offer explicit durable preferences as held memory suggestions (ask mode
 	// only; never writes memory on its own).
 	c.proposeRolloverMemoryCandidates(msgs)
-	// Carry an existing Goal (running, paused, blocked, or finished) into the
-	// continuation. The sidecar is keyed by session path; without the copy the
-	// successor would silently lose the goal contract, budgets and progress on
-	// its first turn. The source keeps its own copy untouched.
-	if goalData, ok := c.goals.stateForPath(goalStatePath(path), todos); ok {
-		if err := c.goals.writeStateErr(goalStatePath(path), goalData); err != nil {
+	if goalData := c.goals.snapshotStateData(todos); len(goalData) > 0 {
+		if err := writeGoalStateData(goalStatePath(path), goalData); err != nil {
+			return "", err
+		}
+	}
+	if constraints := mergeRolloverContinuationLedger(source, sessionstore.BranchID(source), sourceSegment, msgs); len(constraints) > 0 {
+		if err := writeContinuationLedger(path, constraints); err != nil {
 			return "", err
 		}
 	}

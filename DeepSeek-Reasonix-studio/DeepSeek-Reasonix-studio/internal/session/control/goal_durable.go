@@ -81,6 +81,18 @@ func (g *goalMachine) restore(snapshot goalMachineSnapshot) {
 	g.mu.Unlock()
 }
 
+// snapshotStateData builds the current goal sidecar bytes without writing to
+// the source session path. Rollover uses it to seed the child's own sidecar.
+func (g *goalMachine) snapshotStateData(todos []evidence.TodoItem) []byte {
+	g.mu.Lock()
+	defer g.mu.Unlock()
+	_, data, ok := g.buildStateLocked(todos)
+	if !ok {
+		return nil
+	}
+	return data
+}
+
 func (g *goalMachine) writeStateErr(path string, data []byte) error {
 	if path == "" || data == nil {
 		return nil

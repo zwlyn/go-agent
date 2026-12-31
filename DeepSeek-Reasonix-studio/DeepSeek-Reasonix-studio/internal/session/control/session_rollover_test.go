@@ -10,6 +10,7 @@ import (
 	"reasonix/internal/contract/provider"
 	"reasonix/internal/safety/evidence"
 	"reasonix/internal/state/sessionstore"
+	"reasonix/internal/state/store"
 )
 
 func TestRolloverPreservesSourceAndStartsBoundedChild(t *testing.T) {
@@ -209,6 +210,31 @@ func TestRolloverCarriesGoalStateToContinuation(t *testing.T) {
 	}
 	if c.Goal() != "finish the migration" || c.GoalStatus() != GoalStatusRunning {
 		t.Fatalf("resumed goal = %q (%s), want finish the migration (%s)", c.Goal(), c.GoalStatus(), GoalStatusRunning)
+	}
+}
+
+func TestRolloverCarriesActiveGoalToChild(t *testing.T) {
+	c, _, _ := runTwoTurns(t)
+	if err := c.SetGoalDurable("ship the release safely"); err != nil {
+		t.Fatal(err)
+	}
+	path, err := c.Rollover()
+	if err != nil {
+		t.Fatalf("goal session rollover refused: %v", err)
+	}
+	raw, err := os.ReadFile(store.SessionGoalState(path))
+	if err != nil || !strings.Contains(string(raw), "ship the release safely") {
+		t.Fatalf("child goal sidecar missing: %s err=%v", raw, err)
+	}
+	child, err := sessionstore.LoadSession(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := c.Resume(child, path); err != nil {
+		t.Fatal(err)
+	}
+	if c.Goal() != "ship the release safely" {
+		t.Fatalf("goal did not survive into child: %q", c.Goal())
 	}
 }
 
