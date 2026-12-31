@@ -150,6 +150,31 @@ func continuationFileSignature(path string) (continuationFileSig, bool) {
 	return continuationFileSig{Size: fi.Size(), ModNano: fi.ModTime().UnixNano()}, true
 }
 
+func continuationAuthoredBody(m provider.Message) (string, bool) {
+	if m.HostAuthored || m.LocalOnly {
+		return "", false
+	}
+	var body string
+	switch m.Role {
+	case provider.RoleUser:
+		body = sessionstore.UserMessageText(m)
+		if !sessionstore.IsUserAuthoredTurn(body) {
+			return "", false
+		}
+	case provider.RoleAssistant:
+		if len(m.ToolCalls) != 0 {
+			return "", false
+		}
+		body = m.Content
+	default:
+		return "", false
+	}
+	if strings.TrimSpace(body) == "" {
+		return "", false
+	}
+	return body, true
+}
+
 func continuationLineageKey(c *Controller, current sessionstore.BranchMeta) string {
 	cont := current.Continuation
 	if cont == nil {
@@ -172,30 +197,17 @@ func (c *Controller) cachedContinuationLineage(key string) *continuationLineageC
 	c.continuationRecallMu.Lock()
 	cache := c.continuationLineage
 	c.continuationRecallMu.Unlock()
-	if cache == nil || cache.Key != key {
-		if cache != nil {
-			c.storeContinuationLineage(nil)
+	if cache != nil {
+		if cache.Key == key && continuationLineageValid(cache) {
+			return cache
 		}
-		return nil
+		c.storeContinuationLineage(nil)
 	}
-	for _, seg := range cache.Segments {
-		sig, ok := continuationFileSignature(seg.Path)
-		if !ok || sig != seg.TranscriptSig {
-			c.storeContinuationLineage(nil)
-			return nil
-		}
-		metaPath := sessionstore.BranchMetaPath(seg.Path)
-		if metaPath == "" {
-			c.storeContinuationLineage(nil)
-			return nil
-		}
-		sig, ok = continuationFileSignature(metaPath)
-		if !ok || sig != seg.MetaSig {
-			c.storeContinuationLineage(nil)
-			return nil
-		}
+	if disk := loadContinuationDiskLineage(key); disk != nil {
+		c.storeContinuationLineage(disk)
+		return disk
 	}
-	return cache
+	return nil
 }
 
 func (c *Controller) storeContinuationLineage(cache *continuationLineageCache) {
@@ -381,7 +393,8 @@ func (c *Controller) continuationRecall(query string) (out string) {
 			seen[id] = true
 			metaPath := sessionstore.BranchMetaPath(path)
 			metaBefore, metaBeforeOK := continuationFileSignature(metaPath)
-			transcriptBefore, transcriptBeforeOK := continuationFileSignature(path)
+			sessionPath := sessionstore.CanonicalSessionPath(path)
+			transcriptBefore, transcriptBeforeOK := continuationFileSignature(sessionPath)
 			parent, ok, err := sessionstore.LoadBranchMeta(path)
 			if err != nil || !ok {
 				incompleteReason = "ancestor metadata unreadable"
@@ -417,41 +430,25 @@ func (c *Controller) continuationRecall(query string) (out string) {
 				break
 			}
 			metaAfter, metaAfterOK := continuationFileSignature(metaPath)
-			transcriptAfter, transcriptAfterOK := continuationFileSignature(path)
+			transcriptAfter, transcriptAfterOK := continuationFileSignature(sessionPath)
 			sigStable := metaBeforeOK && transcriptBeforeOK && metaAfterOK && transcriptAfterOK &&
 				metaBefore == metaAfter && transcriptBefore == transcriptAfter
 			if !sigStable {
 				cacheable = false
+				cacheSegments = nil
 			}
 			var cachedSegment continuationCachedSegment
 			if cacheable {
 				cachedSegment = continuationCachedSegment{
-					ID: id, Path: path, Segment: segment,
+					ID: id, Path: sessionPath, Segment: segment,
 					TranscriptSig: transcriptAfter, MetaSig: metaAfter,
 				}
 			}
 			audit.ScannedSessions++
 			hitBudget := false
 			for i, m := range msgs {
-				if m.HostAuthored || m.LocalOnly {
-					continue
-				}
-				var body string
-				switch m.Role {
-				case provider.RoleUser:
-					body = sessionstore.UserMessageText(m)
-					if !sessionstore.IsUserAuthoredTurn(body) {
-						continue
-					}
-				case provider.RoleAssistant:
-					if len(m.ToolCalls) != 0 {
-						continue
-					}
-					body = m.Content
-				default:
-					continue
-				}
-				if strings.TrimSpace(body) == "" {
+				body, authored := continuationAuthoredBody(m)
+				if !authored {
 					continue
 				}
 				if cacheable {
@@ -487,6 +484,16 @@ func (c *Controller) continuationRecall(query string) (out string) {
 				break
 			}
 			current = parent
+		}
+		if cacheable && len(cacheSegments) > 0 {
+			lineage := &continuationLineageCache{
+				Key: cacheKey, Root: root, Segments: cacheSegments,
+				Complete: complete, BudgetLimited: budgetLimited, IncompleteReason: incompleteReason,
+			}
+			c.storeContinuationLineage(lineage)
+			storeContinuationDiskLineage(lineage)
+		} else {
+			c.storeContinuationLineage(nil)
 		}
 		if cacheable && len(cacheSegments) > 0 {
 			c.storeContinuationLineage(&continuationLineageCache{

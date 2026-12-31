@@ -212,8 +212,38 @@ been produced by these checks.
   clean, and [CI run 52973965516](https://github.com/zwlyn/go-agent/actions/runs/52973965516)
   succeeded.
 
-Still next (not in this change): persistent cross-process FTS index + hybrid
-retrieval (the in-process verified cache is now covered), memory-ledger
-integration for durable constraints, goal/CLI/headless rollover, indexing
-verified tool receipts, live-model multi-compaction benchmark, Windows desktop
-smoke.
+## Persistent verified chain cache (2026-12-31)
+
+- **Cross-process verified lineage cache.** The verified ancestor-chain cache
+  is now persisted as one gob file per chain under the OS cache directory
+  (`<CacheDir>/continuation-recall/chains/<sha256>.gob`, directory 0700, file
+  0600, atomically replaced). The cache key is unchanged: it binds root/parent
+  digest, segment sequence, model, workspace, provider fingerprint and the
+  current segment. A fresh Controller (or a new process) validates the stored
+  key and every ancestor transcript/`.meta` size + mtime before reuse; any
+  mismatch or decode failure falls back to the full digest-verifying walk.
+  Files over 16 MiB are not persisted, and pruning keeps at most 32 files / 96
+  MiB by mtime. Cache data is filtered transcript text only (same sensitivity as
+  session transcripts, never prompts/credentials) and is bounded by the same
+  16 MiB chain cap as the in-process cache.
+- **Why not SQLite FTS here.** A projectiondb/FTS5 index was prototyped and
+  removed: `projectiondb.Open` costs ~100–150 ms per call (integrity check),
+  modernc SQLite measured ~4.8 ms per query (~480 ms for 100), and building
+  FTS rows for a 6 MB chain took ~4.4 s. Whole-chain gob reuse avoids all hot
+  path database opens/queries: on the fixed matrix, repeat probes stayed at
+  0 ms / 6–19 ms, and the first probe after cache loss was 68–183 ms (one
+  ~50 ms gob write added to the walk). Cache invalidation still falls back to
+  the authoritative digest walk, and `ContinuationRecallAudit.CacheHit` marks
+  disk as well as in-process reuse.
+- Tests: `TestContinuationRecallReusesVerifiedLineageCache` now drops the
+  in-process copy and asserts the persistent cache file is written and reused,
+  then edits an ancestor transcript and verifies both memory and disk caches
+  are rejected before recall. The recall quality matrix, long-chain integrity,
+  cross-segment and anchor/passage tests pass.
+
+Still next (not in this change): true persistent cross-process FTS index +
+hybrid retrieval (only whole-chain verified cache reuse is covered; SQLite/
+projectiondb is not fast enough for the per-turn path without a long-lived
+connection or lighter store), memory-ledger integration for durable
+constraints, goal/CLI/headless rollover, indexing verified tool receipts,
+live-model multi-compaction benchmark, Windows desktop smoke.

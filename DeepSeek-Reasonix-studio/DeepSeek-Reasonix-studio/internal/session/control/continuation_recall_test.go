@@ -2,6 +2,7 @@ package control
 
 import (
 	"fmt"
+	"path/filepath"
 	"strings"
 	"testing"
 
@@ -195,14 +196,21 @@ func TestContinuationRecallReusesVerifiedLineageCache(t *testing.T) {
 	if strings.Contains(first, "VALUE_001_Z9") == false || audit.CacheHit {
 		t.Fatalf("first recall should scan and hit evidence: %s audit=%+v", first, audit)
 	}
+	// Simulate a fresh process: drop the in-memory copy and prove the verified
+	// chain cache on disk can be reused after stat validation.
+	c.storeContinuationLineage(nil)
+	matches, _ := filepath.Glob(filepath.Join(continuationDiskCacheDir(), "*.gob"))
+	if len(matches) == 0 {
+		t.Fatal("persistent lineage cache file was not written")
+	}
 	second := c.continuationRecall("SCOPE_001")
 	audit = c.LastContinuationRecall()
 	if second != first || !audit.CacheHit {
 		t.Fatalf("second recall should reuse the verified lineage cache: audit=%+v", audit)
 	}
 
-	// Ancestor files stay authoritative: any change must invalidate the cache
-	// and re-run digest verification before recall can use evidence.
+	// Ancestor files stay authoritative: any change must invalidate both cache
+	// copies and re-run digest verification before recall can use evidence.
 	changed, err := sessionstore.LoadSession(paths[0])
 	if err != nil {
 		t.Fatal(err)
