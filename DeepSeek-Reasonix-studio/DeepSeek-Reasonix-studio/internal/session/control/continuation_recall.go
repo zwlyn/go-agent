@@ -2,8 +2,10 @@ package control
 
 import (
 	"encoding/json"
+	"os"
 	"path/filepath"
 	"sort"
+	"strconv"
 	"strings"
 	"time"
 	"unicode/utf8"
@@ -38,6 +40,12 @@ const (
 	// merges overlapping ranges instead of injecting the same text twice.
 	continuationPerMessagePassages = 3
 	continuationClosingReserve     = 64
+	// Reuse verified ancestor transcripts across turns of one segment: the
+	// ancestry files are normally immutable after rollover, and every cached
+	// file is revalidated by size+mtime before reuse. Sessions larger than this
+	// cache ceiling fall back to a direct scan rather than holding a second copy.
+	continuationCacheBytes         = 16 * 1024 * 1024
+	continuationRootRequirementMax = 2
 )
 
 // ContinuationRecallAudit is the diagnostic record of one continuation-recall
@@ -55,6 +63,7 @@ type ContinuationRecallAudit struct {
 	ScannedBytes      int
 	ScanBudgetLimited bool
 	Complete          bool
+	CacheHit          bool
 	Reason            string
 	ElapsedMS         int64
 }
@@ -89,6 +98,161 @@ type continuationRange struct {
 type continuationRenderStats struct {
 	Anchors  int
 	Passages int
+}
+
+type continuationFileSig struct {
+	Size    int64
+	ModNano int64
+}
+
+type continuationCachedMessage struct {
+	Role  provider.Role
+	Index int
+	Body  string
+}
+
+type continuationCachedSegment struct {
+	ID            string
+	Path          string
+	Segment       int
+	TranscriptSig continuationFileSig
+	MetaSig       continuationFileSig
+	Messages      []continuationCachedMessage
+}
+
+type continuationLineageCache struct {
+	Key              string
+	Root             string
+	Segments         []continuationCachedSegment
+	Complete         bool
+	BudgetLimited    bool
+	IncompleteReason string
+}
+
+type continuationScan struct {
+	root          string
+	terms         []string
+	docs          []continuationDocument
+	anchors       []continuationPassage
+	rootMessages  int
+	scanBytes     int
+	budgetLimited bool
+}
+
+func continuationFileSignature(path string) (continuationFileSig, bool) {
+	if path == "" {
+		return continuationFileSig{}, false
+	}
+	fi, err := os.Stat(path)
+	if err != nil || fi.IsDir() {
+		return continuationFileSig{}, false
+	}
+	return continuationFileSig{Size: fi.Size(), ModNano: fi.ModTime().UnixNano()}, true
+}
+
+func continuationLineageKey(c *Controller, current sessionstore.BranchMeta) string {
+	cont := current.Continuation
+	if cont == nil {
+		return ""
+	}
+	return strings.Join([]string{
+		sessionstore.CanonicalSessionPath(c.SessionDir()),
+		current.ParentID,
+		cont.RootID,
+		cont.ParentDigest,
+		cont.ParentProviderFingerprint,
+		strconv.Itoa(cont.Sequence),
+		c.ModelRef(),
+		c.WorkspaceRoot(),
+		c.RuntimeSelection().ProviderFingerprint,
+	}, "\x00")
+}
+
+func (c *Controller) cachedContinuationLineage(key string) *continuationLineageCache {
+	c.continuationRecallMu.Lock()
+	cache := c.continuationLineage
+	c.continuationRecallMu.Unlock()
+	if cache == nil || cache.Key != key {
+		if cache != nil {
+			c.storeContinuationLineage(nil)
+		}
+		return nil
+	}
+	for _, seg := range cache.Segments {
+		sig, ok := continuationFileSignature(seg.Path)
+		if !ok || sig != seg.TranscriptSig {
+			c.storeContinuationLineage(nil)
+			return nil
+		}
+		metaPath := sessionstore.BranchMetaPath(seg.Path)
+		if metaPath == "" {
+			c.storeContinuationLineage(nil)
+			return nil
+		}
+		sig, ok = continuationFileSignature(metaPath)
+		if !ok || sig != seg.MetaSig {
+			c.storeContinuationLineage(nil)
+			return nil
+		}
+	}
+	return cache
+}
+
+func (c *Controller) storeContinuationLineage(cache *continuationLineageCache) {
+	c.continuationRecallMu.Lock()
+	c.continuationLineage = cache
+	c.continuationRecallMu.Unlock()
+}
+
+func (s *continuationScan) addRootAnchors(p continuationPassage, body string) {
+	head := p
+	head.Excerpt = continuationFirstPart(body)
+	s.anchors = append(s.anchors, head)
+	// The first 640 runes cover the opening request. Hard requirements later in
+	// the same opening message would otherwise be dropped until a query happens
+	// to share words with them; quote up to two directive lines beyond the head.
+	extra := 0
+	offset := 0
+	for start := 0; start < len(body) && extra < continuationRootRequirementMax; {
+		lineEnd := len(body)
+		if nl := strings.IndexByte(body[start:], '\n'); nl >= 0 {
+			lineEnd = start + nl
+		}
+		line := body[start:lineEnd]
+		lineRunes := utf8.RuneCountInString(line)
+		if offset >= continuationPartRunes {
+			trimmed := strings.TrimSpace(line)
+			if trimmed != "" && rolloverIsRequirementLine(trimmed) {
+				leading := utf8.RuneCountInString(line[:len(line)-len(strings.TrimLeft(line, " \t\r"))])
+				anchor := p
+				anchor.StartRune = offset + leading
+				anchor.Excerpt = trimmed
+				s.anchors = append(s.anchors, anchor)
+				extra++
+			}
+		}
+		if lineEnd >= len(body) {
+			break
+		}
+		offset += lineRunes + 1 // newline
+		start = lineEnd + 1
+	}
+}
+
+func (s *continuationScan) add(segmentID string, segment, index int, role provider.Role, body string) bool {
+	passage := continuationPassage{Session: segmentID, Segment: segment, Index: index, Role: role}
+	if segmentID == s.root && role == provider.RoleUser && s.rootMessages < continuationRootAnchors {
+		s.rootMessages++
+		s.addRootAnchors(passage, body)
+	}
+	remaining := continuationScanBytes - s.scanBytes
+	if len(body) > remaining {
+		s.budgetLimited = true
+		body = continuationPrefixBytes(body, remaining)
+	}
+	s.scanBytes += len(body)
+	s.docs = appendContinuationParts(s.docs, passage, body, s.terms)
+	return s.scanBytes >= continuationScanBytes
 }
 
 // continuationTerms keeps the explicit question at the end of long pasted
@@ -160,129 +324,183 @@ func (c *Controller) continuationRecall(query string) (out string) {
 		return ""
 	}
 	root := current.Continuation.RootID
-	infos, err := sessionstore.ListNativeSessions(c.SessionDir())
-	if err != nil {
-		audit.Reason = "cannot list sessions"
-		return ""
-	}
-	paths := make(map[string]string, len(infos))
-	dir := sessionstore.CanonicalSessionPath(c.SessionDir())
-	for _, info := range infos {
-		if filepath.Dir(sessionstore.CanonicalSessionPath(info.Path)) == dir {
-			paths[sessionstore.BranchID(info.Path)] = info.Path
-		}
-	}
-	var docs []continuationDocument
-	var rootAnchors []continuationPassage
-	complete := false
-	scanBytes, budgetLimited := 0, false
+	cacheKey := continuationLineageKey(c, current)
+	scan := continuationScan{root: root, terms: terms}
+	complete, budgetLimited := false, false
 	incompleteReason := ""
-	seen := map[string]bool{sessionstore.BranchID(c.SessionPath()): true}
-	fingerprint := c.RuntimeSelection().ProviderFingerprint
-	// Every step still verifies the actual persisted source digest, identity,
-	// workspace, provider, and decreasing sequence. Cycling metadata cannot
-	// create an infinite walk. There is no arbitrary segment cutoff.
-	for current.Continuation != nil {
-		if current.Continuation.ParentProviderFingerprint != fingerprint {
-			incompleteReason = "provider fingerprint changed"
-			break
-		}
-		id := current.ParentID
-		path := paths[id]
-		if path == "" || seen[id] {
-			incompleteReason = "ancestor missing or repeated"
-			break
-		}
-		seen[id] = true
-		parent, ok, err := sessionstore.LoadBranchMeta(path)
-		if err != nil || !ok {
-			incompleteReason = "ancestor metadata unreadable"
-			break
-		}
-		if parent.Model != c.ModelRef() {
-			incompleteReason = "ancestor model changed"
-			break
-		}
-		if parent.WorkspaceRoot != c.WorkspaceRoot() {
-			incompleteReason = "ancestor workspace changed"
-			break
-		}
-		msgs, state, intact, err := sessionstore.LoadSessionDisplayMessages(path)
-		if err != nil || !intact {
-			incompleteReason = "ancestor transcript unreadable"
-			break
-		}
-		if current.Continuation.ParentDigest == "" || current.Continuation.ParentDigest != state.DigestHex {
-			incompleteReason = "ancestor revision changed"
-			break
-		}
-		segment := current.Continuation.Sequence - 1
-		if id == root {
-			if segment != 1 {
-				incompleteReason = "root sequence mismatch"
-				break
-			}
-			complete = true
-		} else if parent.Continuation == nil || parent.Continuation.RootID != root ||
-			parent.Continuation.Sequence != segment {
-			incompleteReason = "lineage mismatch"
-			break
-		}
-		audit.ScannedSessions++
-		for i, m := range msgs {
-			if m.HostAuthored || m.LocalOnly {
-				continue
-			}
-			var body string
-			switch m.Role {
-			case provider.RoleUser:
-				body = sessionstore.UserMessageText(m)
-				if !sessionstore.IsUserAuthoredTurn(body) {
-					continue
+	if cache := c.cachedContinuationLineage(cacheKey); cache != nil {
+		audit.CacheHit = true
+		audit.ScannedSessions = len(cache.Segments)
+		for _, seg := range cache.Segments {
+			hitBudget := false
+			for _, m := range seg.Messages {
+				if scan.add(seg.ID, seg.Segment, m.Index, m.Role, m.Body) {
+					hitBudget = true
+					break
 				}
-			case provider.RoleAssistant:
-				if len(m.ToolCalls) != 0 {
-					continue
-				}
-				body = m.Content
-			default:
-				continue
 			}
-			if strings.TrimSpace(body) == "" {
-				continue
-			}
-			passage := continuationPassage{Session: id, Segment: segment, Index: i, Role: m.Role}
-			if id == root && m.Role == provider.RoleUser && len(rootAnchors) < continuationRootAnchors {
-				anchor := passage
-				anchor.Excerpt = continuationFirstPart(body)
-				rootAnchors = append(rootAnchors, anchor)
-			}
-			remaining := continuationScanBytes - scanBytes
-			if len(body) > remaining {
-				budgetLimited = true
-				// Score the portion that fits rather than dropping the entire
-				// message. Output is always cut on a valid UTF-8 boundary.
-				body = continuationPrefixBytes(body, remaining)
-			}
-			scanBytes += len(body)
-			docs = appendContinuationParts(docs, passage, body, terms)
-			if scanBytes >= continuationScanBytes {
-				budgetLimited = true
-				if !complete {
-					incompleteReason = "scan budget exceeded"
-				}
+			if hitBudget || seg.ID == cache.Root || scan.scanBytes >= continuationScanBytes {
 				break
 			}
 		}
-		if complete || scanBytes >= continuationScanBytes {
-			break
+		complete = cache.Complete
+		budgetLimited = cache.BudgetLimited || scan.budgetLimited
+		incompleteReason = cache.IncompleteReason
+	} else {
+		infos, err := sessionstore.ListNativeSessions(c.SessionDir())
+		if err != nil {
+			audit.Reason = "cannot list sessions"
+			return ""
 		}
-		current = parent
+		paths := make(map[string]string, len(infos))
+		dir := sessionstore.CanonicalSessionPath(c.SessionDir())
+		for _, info := range infos {
+			if filepath.Dir(sessionstore.CanonicalSessionPath(info.Path)) == dir {
+				paths[sessionstore.BranchID(info.Path)] = info.Path
+			}
+		}
+		seen := map[string]bool{sessionstore.BranchID(c.SessionPath()): true}
+		fingerprint := c.RuntimeSelection().ProviderFingerprint
+		cacheable := true
+		cacheBytes := 0
+		var cacheSegments []continuationCachedSegment
+		// Every step still verifies the actual persisted source digest, identity,
+		// workspace, provider, and decreasing sequence. Cycling metadata cannot
+		// create an infinite walk. There is no arbitrary segment cutoff.
+		for current.Continuation != nil {
+			if current.Continuation.ParentProviderFingerprint != fingerprint {
+				incompleteReason = "provider fingerprint changed"
+				break
+			}
+			id := current.ParentID
+			path := paths[id]
+			if path == "" || seen[id] {
+				incompleteReason = "ancestor missing or repeated"
+				break
+			}
+			seen[id] = true
+			metaPath := sessionstore.BranchMetaPath(path)
+			metaBefore, metaBeforeOK := continuationFileSignature(metaPath)
+			transcriptBefore, transcriptBeforeOK := continuationFileSignature(path)
+			parent, ok, err := sessionstore.LoadBranchMeta(path)
+			if err != nil || !ok {
+				incompleteReason = "ancestor metadata unreadable"
+				break
+			}
+			if parent.Model != c.ModelRef() {
+				incompleteReason = "ancestor model changed"
+				break
+			}
+			if parent.WorkspaceRoot != c.WorkspaceRoot() {
+				incompleteReason = "ancestor workspace changed"
+				break
+			}
+			msgs, state, intact, err := sessionstore.LoadSessionDisplayMessages(path)
+			if err != nil || !intact {
+				incompleteReason = "ancestor transcript unreadable"
+				break
+			}
+			if current.Continuation.ParentDigest == "" || current.Continuation.ParentDigest != state.DigestHex {
+				incompleteReason = "ancestor revision changed"
+				break
+			}
+			segment := current.Continuation.Sequence - 1
+			if id == root {
+				if segment != 1 {
+					incompleteReason = "root sequence mismatch"
+					break
+				}
+				complete = true
+			} else if parent.Continuation == nil || parent.Continuation.RootID != root ||
+				parent.Continuation.Sequence != segment {
+				incompleteReason = "lineage mismatch"
+				break
+			}
+			metaAfter, metaAfterOK := continuationFileSignature(metaPath)
+			transcriptAfter, transcriptAfterOK := continuationFileSignature(path)
+			sigStable := metaBeforeOK && transcriptBeforeOK && metaAfterOK && transcriptAfterOK &&
+				metaBefore == metaAfter && transcriptBefore == transcriptAfter
+			if !sigStable {
+				cacheable = false
+			}
+			var cachedSegment continuationCachedSegment
+			if cacheable {
+				cachedSegment = continuationCachedSegment{
+					ID: id, Path: path, Segment: segment,
+					TranscriptSig: transcriptAfter, MetaSig: metaAfter,
+				}
+			}
+			audit.ScannedSessions++
+			hitBudget := false
+			for i, m := range msgs {
+				if m.HostAuthored || m.LocalOnly {
+					continue
+				}
+				var body string
+				switch m.Role {
+				case provider.RoleUser:
+					body = sessionstore.UserMessageText(m)
+					if !sessionstore.IsUserAuthoredTurn(body) {
+						continue
+					}
+				case provider.RoleAssistant:
+					if len(m.ToolCalls) != 0 {
+						continue
+					}
+					body = m.Content
+				default:
+					continue
+				}
+				if strings.TrimSpace(body) == "" {
+					continue
+				}
+				if cacheable {
+					cacheBytes += len(body)
+					if cacheBytes > continuationCacheBytes {
+						cacheable = false
+						cacheSegments = nil
+					} else {
+						cachedSegment.Messages = append(cachedSegment.Messages, continuationCachedMessage{
+							Role: m.Role, Index: i, Body: body,
+						})
+					}
+				}
+				if scan.add(id, segment, i, m.Role, body) {
+					budgetLimited = true
+					if !complete {
+						incompleteReason = "scan budget exceeded"
+					}
+					hitBudget = true
+					break
+				}
+			}
+			if cacheable && sigStable {
+				cacheSegments = append(cacheSegments, cachedSegment)
+			}
+			if hitBudget || complete || scan.scanBytes >= continuationScanBytes {
+				if scan.scanBytes >= continuationScanBytes {
+					budgetLimited = true
+					if !complete {
+						incompleteReason = "scan budget exceeded"
+					}
+				}
+				break
+			}
+			current = parent
+		}
+		if cacheable && len(cacheSegments) > 0 {
+			c.storeContinuationLineage(&continuationLineageCache{
+				Key: cacheKey, Root: root, Segments: cacheSegments,
+				Complete: complete, BudgetLimited: budgetLimited, IncompleteReason: incompleteReason,
+			})
+		} else {
+			c.storeContinuationLineage(nil)
+		}
 	}
-	audit.ScannedBytes = scanBytes
+	audit.ScannedBytes = scan.scanBytes
 	audit.ScanBudgetLimited = budgetLimited
 	audit.Complete = complete && !budgetLimited
-	audit.MatchedPassages = len(docs)
+	audit.MatchedPassages = len(scan.docs)
 	if audit.Complete {
 		incompleteReason = ""
 	} else if incompleteReason == "" {
@@ -291,7 +509,7 @@ func (c *Controller) continuationRecall(query string) (out string) {
 	if !audit.Complete {
 		audit.Reason = incompleteReason
 	}
-	text, stats := renderContinuationRecallDetailed(terms, docs, rootAnchors, audit.Complete)
+	text, stats := renderContinuationRecallDetailed(terms, scan.docs, scan.anchors, audit.Complete)
 	audit.InjectedAnchors = stats.Anchors
 	audit.InjectedPassages = stats.Passages
 	if audit.Complete && text == "" {

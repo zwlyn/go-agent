@@ -184,3 +184,95 @@ func TestContinuationRecallMergesOverlappingPassages(t *testing.T) {
 		t.Fatalf("matched passage missing: %.400s", got)
 	}
 }
+
+func TestContinuationRecallReusesVerifiedLineageCache(t *testing.T) {
+	c, _, _ := runTwoTurns(t)
+	c.modelRef = "matrix-model"
+	paths := seedContinuationMatrix(t, c, 2, "", false)
+
+	first := c.continuationRecall("SCOPE_001")
+	audit := c.LastContinuationRecall()
+	if strings.Contains(first, "VALUE_001_Z9") == false || audit.CacheHit {
+		t.Fatalf("first recall should scan and hit evidence: %s audit=%+v", first, audit)
+	}
+	second := c.continuationRecall("SCOPE_001")
+	audit = c.LastContinuationRecall()
+	if second != first || !audit.CacheHit {
+		t.Fatalf("second recall should reuse the verified lineage cache: audit=%+v", audit)
+	}
+
+	// Ancestor files stay authoritative: any change must invalidate the cache
+	// and re-run digest verification before recall can use evidence.
+	changed, err := sessionstore.LoadSession(paths[0])
+	if err != nil {
+		t.Fatal(err)
+	}
+	changed.Add(provider.Message{Role: provider.RoleUser, Content: "Root revision changed after rollover."})
+	if err := changed.Save(paths[0]); err != nil {
+		t.Fatal(err)
+	}
+	third := c.continuationRecall("SCOPE_001")
+	audit = c.LastContinuationRecall()
+	if audit.CacheHit || !strings.Contains(third, "not available") || strings.Contains(third, "VALUE_001_Z9") {
+		t.Fatalf("changed ancestor was served from stale cache: %s audit=%+v", third, audit)
+	}
+}
+
+func TestContinuationRecallAnchorsLongRootRequirements(t *testing.T) {
+	c, _, _ := runTwoTurns(t)
+	c.modelRef = "local-qwen-test"
+	fp := c.RuntimeSelection().ProviderFingerprint
+	filler := strings.Repeat("这是一段背景说明，用来把真正的硬性约束推到很靠后的位置。", 24)
+	root := sessionstore.NewSession("long root")
+	root.Add(provider.Message{Role: provider.RoleUser, Content: "项目开头的背景说明：\n" + filler + "\n硬性约束 LATE-882：发布之前必须跑完完整回归测试。\n后面还有普通描述。"})
+	rootPath := sessionstore.NewSessionPath(c.SessionDir(), "long-root")
+	if err := root.Save(rootPath); err != nil {
+		t.Fatal(err)
+	}
+	rootID := sessionstore.BranchID(rootPath)
+	if err := sessionstore.UpdateBranchMeta(rootPath, false, func(m *sessionstore.BranchMeta) error {
+		m.Name = "Long root"
+		m.Model = c.ModelRef()
+		m.WorkspaceRoot = c.WorkspaceRoot()
+		return nil
+	}); err != nil {
+		t.Fatal(err)
+	}
+	_, state, intact, err := sessionstore.LoadSessionDisplayMessages(rootPath)
+	if err != nil || !intact {
+		t.Fatalf("root identity: %v intact=%v", err, intact)
+	}
+	child := sessionstore.NewSession("")
+	child.Add(provider.Message{Role: provider.RoleUser, HostAuthored: true, Content: "Host continuity handoff (segment 2)."})
+	childPath := sessionstore.NewSessionPath(c.SessionDir(), "long-root-child")
+	if err := child.Save(childPath); err != nil {
+		t.Fatal(err)
+	}
+	if err := sessionstore.UpdateBranchMeta(childPath, false, func(m *sessionstore.BranchMeta) error {
+		m.Name = "Long root child"
+		m.Model = c.ModelRef()
+		m.WorkspaceRoot = c.WorkspaceRoot()
+		m.ParentID = rootID
+		m.Continuation = &sessionstore.ContinuationMeta{
+			RootID: rootID, RootTitle: "Long root", Sequence: 2,
+			ParentDigest: state.DigestHex, ParentProviderFingerprint: fp,
+		}
+		return nil
+	}); err != nil {
+		t.Fatal(err)
+	}
+	loaded, err := sessionstore.LoadSession(childPath)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := c.Resume(loaded, childPath); err != nil {
+		t.Fatal(err)
+	}
+	got := c.continuationRecall("接下来怎么收尾？")
+	if !strings.Contains(got, "LATE-882") || !strings.Contains(got, "必须跑完完整回归测试") {
+		t.Fatalf("long opening requirement beyond 640 runes was not anchored: %s", got)
+	}
+	if audit := c.LastContinuationRecall(); audit.InjectedAnchors < 2 {
+		t.Fatalf("expected head and requirement anchors, got %+v", audit)
+	}
+}

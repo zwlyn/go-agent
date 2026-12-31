@@ -112,6 +112,7 @@ type Controller struct {
 	// sections.
 	continuationRecallMu   sync.Mutex
 	lastContinuationRecall ContinuationRecallAudit
+	continuationLineage    *continuationLineageCache
 
 	runtimeGeneration  uint64 // PublishGate gen; 0 disables
 	lastResumeDecision extension.ResumeDecision

@@ -186,7 +186,31 @@ been produced by these checks.
   `ScannedSessions`, `ScannedBytes`, `ScanBudgetLimited`, `Complete`, `Reason`,
   `ElapsedMS`) without prompt text, so missing evidence can be explained.
 
-Still next (not in this change): persistent incremental FTS index + hybrid
-retrieval, memory-ledger integration for durable constraints, goal/CLI/headless
-rollover, indexing verified tool receipts, live-model multi-compaction
-benchmark, Windows desktop smoke.
+## Verified lineage reuse and long-opening anchors (2026-12-31)
+
+- **In-process verified lineage cache.** After the first digest-verifying walk
+  of a continuation chain, the Controller keeps the filtered ancestor
+  transcripts (capped at 16 MiB total) keyed by root/parent digest, segment
+  sequence, model, workspace and provider fingerprint. Every later recall
+  revalidates each cached transcript and `.meta` file by size + mtime before
+  reuse; any mutation invalidates the cache and falls back to the full
+  digest-verifying walk. `ContinuationRecallAudit.CacheHit` records the path.
+  On the fixed >4 MiB 12-segment matrix, repeat probes dropped from
+  110–170 ms to 7–16 ms (first probe 118–134 ms); the 40-segment matrix dropped
+  from 3–4 ms to 0 ms. No stale evidence is served after an ancestor edit.
+  Tests: `TestContinuationRecallReusesVerifiedLineageCache` and the existing
+  long-chain integrity test.
+- **Long opening requirements.** Root anchors now include up to two
+  requirement-like lines (`rolloverIsRequirementLine`) located after the first
+  640 runes of each of the three earliest root user messages, indexed by rune
+  range so matched passages do not repeat them. This covers long initial
+  specifications whose hard constraints sit past the opening excerpt while
+  keeping anchors inside the existing 4 KiB anchor ceiling. Test:
+  `TestContinuationRecallAnchorsLongRootRequirements`.
+- Full targeted Go tests and CI are still pending for this second change.
+
+Still next (not in this change): persistent cross-process FTS index + hybrid
+retrieval (the in-process verified cache is now covered), memory-ledger
+integration for durable constraints, goal/CLI/headless rollover, indexing
+verified tool receipts, live-model multi-compaction benchmark, Windows desktop
+smoke.
