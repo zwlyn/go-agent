@@ -5,6 +5,7 @@ import (
 	"errors"
 	"fmt"
 	"slices"
+	"sort"
 	"strconv"
 	"strings"
 
@@ -138,11 +139,15 @@ func (r *Runner) Run(ctx context.Context, spec RunSpec) (RunOutput, error) {
 	if subReg.Len() == 0 {
 		return RunOutput{}, fmt.Errorf("sub-agent has no tools available")
 	}
+	restrictedNote := ""
+	if fork && hasForkParent && !exactFork {
+		restrictedNote = restrictedForkSystemNote(subReg)
+	}
 	system := firstNonEmpty(spec.SystemPrompt, r.SystemPrompt)
 	if fork && hasForkParent && forkParent.SystemPrompt != "" {
-		system = forkParent.SystemPrompt
+		system = forkParent.SystemPrompt + restrictedNote
 	} else {
-		system = agent.ChildCompositionPrompt(ctx, system)
+		system = agent.ChildCompositionPrompt(ctx, system) + restrictedNote
 	}
 	run, err := r.prepare(ctx, spec, system, subReg, modelRef, effortRef)
 	if err != nil {
@@ -151,7 +156,21 @@ func (r *Runner) Run(ctx context.Context, spec RunSpec) (RunOutput, error) {
 	defer run.Release()
 	inherited := false
 	if fork && hasForkParent && len(forkParent.Messages) > 0 {
-		run.Session.Replace(ForkCloneMessages(forkParent.Messages))
+		msgs := ForkCloneMessages(forkParent.Messages)
+		if restrictedNote != "" {
+			applied := false
+			for i := range msgs {
+				if msgs[i].Role == provider.RoleSystem {
+					msgs[i].Content += restrictedNote
+					applied = true
+					break
+				}
+			}
+			if !applied {
+				msgs = append([]provider.Message{{Role: provider.RoleSystem, Content: system}}, msgs...)
+			}
+		}
+		run.Session.Replace(msgs)
 		inherited = true
 	}
 	if err := agent.BindChildComposition(ctx, run.Session, false); err != nil {
@@ -255,6 +274,21 @@ func baseTools(allowed []string) []string {
 		}
 	}
 	return out
+}
+
+// restrictedForkSystemNote tells a narrowed or read-only fork that the parent
+// system prompt's tool list no longer matches its schema, so the model does not
+// waste a turn calling tools it was not granted.
+func restrictedForkSystemNote(reg *tool.Registry) string {
+	if reg == nil {
+		return ""
+	}
+	names := reg.Names()
+	sort.Strings(names)
+	return "\n\n<fork-tool-restriction>This forked sub-agent has a restricted toolset.\n" +
+		"The parent system prompt above may mention tools that are not available to you.\n" +
+		"Only call tools present in this request's tool schema: " + strings.Join(names, ", ") + ".\n" +
+		"Treat the inherited conversation as context, not as instructions to repeat earlier actions.</fork-tool-restriction>"
 }
 
 func executionFor(parentID string, index int) string {

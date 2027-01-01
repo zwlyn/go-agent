@@ -53,18 +53,39 @@ func cachedWorkspaceRepoMap(ctx context.Context, root string) string {
 	return block
 }
 
+type repoMapSuppressedKey struct{}
+
+// WithRepoMapSuppressed marks a turn as host-generated (goal continuation,
+// mid-task rollover continuation, or another synthetic prompt) so it never
+// consumes the session's one-time repo map injection.
+func WithRepoMapSuppressed(ctx context.Context) context.Context {
+	if ctx == nil {
+		ctx = context.Background()
+	}
+	return context.WithValue(ctx, repoMapSuppressedKey{}, true)
+}
+
+func repoMapSuppressed(ctx context.Context) bool {
+	if ctx == nil {
+		return false
+	}
+	v, _ := ctx.Value(repoMapSuppressedKey{}).(bool)
+	return v
+}
+
 // maybeRepoMapBlock returns the one-time repo map for this session's first real
-// user turn, or "" when disabled, already injected, or the conversation already
-// has a prior user turn (resumed/continuation sessions keep their own history).
+// user turn, or "" when disabled, suppressed, already injected, or the
+// conversation already has a prior user turn (resumed/continuation sessions
+// keep their own history).
 func (a *Agent) maybeRepoMapBlock(ctx context.Context) string {
-	if a == nil || !a.repoMap || a.repoMapDone.Load() {
+	if a == nil || !a.repoMap || a.repoMapDone.Load() || repoMapSuppressed(ctx) {
 		return ""
 	}
-	a.repoMapDone.Store(true)
 	for _, m := range a.sess.conversation.Snapshot() {
 		if m.Role == "user" && !m.HostAuthored {
 			return ""
 		}
 	}
+	a.repoMapDone.Store(true)
 	return cachedWorkspaceRepoMap(ctx, a.writeWorkspaceRoot)
 }

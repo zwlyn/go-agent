@@ -93,6 +93,9 @@ func TestForkInheritsExactSystemToolsHistoryAndPlaceholderResult(t *testing.T) {
 	if req.Messages[0].Content != "PARENT-SYSTEM" {
 		t.Fatalf("system = %q, want parent system", req.Messages[0].Content)
 	}
+	if strings.Contains(req.Messages[0].Content, "fork-tool-restriction") {
+		t.Fatalf("exact fork system unexpectedly carries restriction note")
+	}
 	if req.Messages[1].Content != "PARENT-PRIOR-REQUEST" {
 		t.Fatalf("prior user = %q", req.Messages[1].Content)
 	}
@@ -176,6 +179,10 @@ func TestForkToolsNarrowingDoesNotGrantParentRegistry(t *testing.T) {
 	}
 	if strings.Join(names, ",") != "read_file" {
 		t.Fatalf("narrowed fork tools = %v, want only read_file", names)
+	}
+	sys := capProv.reqs[0].Messages[0]
+	if sys.Role != provider.RoleSystem || !strings.Contains(sys.Content, "fork-tool-restriction") || !strings.Contains(sys.Content, "read_file") {
+		t.Fatalf("narrowed fork system missing restriction note: %+v", sys)
 	}
 }
 

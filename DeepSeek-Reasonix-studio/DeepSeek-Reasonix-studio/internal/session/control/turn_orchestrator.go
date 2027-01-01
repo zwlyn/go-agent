@@ -67,6 +67,7 @@ func (o *turnOrchestrator) runComposedSyntheticTurn(ctx context.Context, text st
 	c := o.c
 	ctx = c.continueAnnouncedTurn(ctx)
 	ctx = agent.WithRawUserInput(ctx, text)
+	ctx = agent.WithRepoMapSuppressed(ctx)
 	ctx = c.withPlannerTurnMetadata(ctx, text, true)
 	return c.runWithRunner(ctx, c.ComposeSynthetic(text))
 }
@@ -194,6 +195,9 @@ func (o *turnOrchestrator) runOrchestratedTurn(ctx context.Context, turn orchest
 	ctx = jobs.WithSession(ctx, parentSession)
 	ctx, images := c.bindOrchestratedTurnImages(ctx, turn)
 	ctx = agent.WithRawUserInput(ctx, turn.raw)
+	if turn.synthetic || turn.goalContinuation != nil {
+		ctx = agent.WithRepoMapSuppressed(ctx)
+	}
 	continuation := turn.goalContinuation
 	var input string
 	if continuation != nil {

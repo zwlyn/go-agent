@@ -87,3 +87,51 @@ func TestRepoMapDisabledByDefaultAndCacheReusesRoot(t *testing.T) {
 		t.Fatalf("empty workspace map = %q err=%v, want empty", got, err)
 	}
 }
+
+func TestRepoMapNotConsumedByHostAuthoredTurnOrSuppressedTurn(t *testing.T) {
+	root := writeRepoMapFixture(t)
+
+	// A previous host-authored message must not block the first real user turn.
+	prov := &scriptedProvider{name: "p", turns: [][]provider.Chunk{
+		{{Type: provider.ChunkText, Text: "ok"}, {Type: provider.ChunkDone}},
+	}}
+	sess := sessionstore.NewSession("sys")
+	sess.Add(provider.Message{Role: provider.RoleUser, Content: "host context", HostAuthored: true})
+	a := New(prov, tool.NewRegistry(), sess, Options{RepoMap: true, WriteWorkspaceRoot: root}, event.Discard)
+	if err := a.Run(context.Background(), "real first user turn"); err != nil {
+		t.Fatal(err)
+	}
+	injected := false
+	for _, m := range sess.Snapshot() {
+		if m.Role == provider.RoleUser && strings.Contains(m.Content, "<repo_map>") {
+			injected = true
+		}
+	}
+	if !injected {
+		t.Fatal("repo map skipped after a host-authored prior message")
+	}
+
+	// A suppressed (synthetic) turn must not latch the one-time injection.
+	prov2 := &scriptedProvider{name: "p", turns: [][]provider.Chunk{
+		{{Type: provider.ChunkText, Text: "synthetic"}, {Type: provider.ChunkDone}},
+		{{Type: provider.ChunkText, Text: "real"}, {Type: provider.ChunkDone}},
+	}}
+	sess2 := sessionstore.NewSession("sys")
+	a2 := New(prov2, tool.NewRegistry(), sess2, Options{RepoMap: true, WriteWorkspaceRoot: root}, event.Discard)
+	synthCtx := WithHostTurnBoundary(WithRepoMapSuppressed(context.Background()), HostTurnBoundary{HostAuthored: true})
+	if err := a2.Run(synthCtx, "continuation prompt"); err != nil {
+		t.Fatal(err)
+	}
+	if err := a2.Run(context.Background(), "real first user turn"); err != nil {
+		t.Fatal(err)
+	}
+	injected = false
+	for _, m := range sess2.Snapshot() {
+		if m.Role == provider.RoleUser && strings.Contains(m.Content, "<repo_map>") {
+			injected = true
+		}
+	}
+	if !injected {
+		t.Fatal("repo map was consumed by a suppressed turn")
+	}
+}

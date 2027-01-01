@@ -893,7 +893,11 @@ func (a *Agent) Run(ctx context.Context, input string) (runErr error) {
 	if !errors.Is(err, ErrMidTurnRollover) {
 		a.emitCompletionSummary(err)
 	}
-	report(state.answeredMs, err)
+	reportErr := err
+	if errors.Is(err, ErrMidTurnRollover) {
+		reportErr = nil
+	}
+	report(state.answeredMs, reportErr)
 	return err
 }
 
