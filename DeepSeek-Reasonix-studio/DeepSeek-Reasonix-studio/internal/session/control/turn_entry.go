@@ -79,19 +79,25 @@ func (c *Controller) RunTurnWithRaw(ctx context.Context, input, raw, invokedSkil
 		}
 		return c.runTurnLoop(runCtx, orchestratedTurn{input: input, raw: raw})
 	}
+	rollovers := 0
 	for {
 		err := c.runSynchronousTurn(ctx, nil, body)
 		if !errors.Is(err, agent.ErrMidTurnRollover) {
 			return err
 		}
-		ok, rerr := c.rotateForMidTurnRollover()
-		if rerr != nil {
-			c.sink.Emit(event.Event{Kind: event.Notice, Level: event.LevelWarn, Code: event.NoticeCodeContextRollover,
-				Text: "automatic mid-task rollover failed: " + rerr.Error()})
+		var ok bool
+		var rerr error
+		if rollovers < maxMidTurnRolloverChain {
+			ok, rerr = c.rotateForMidTurnRollover()
+			if rerr != nil {
+				c.sink.Emit(event.Event{Kind: event.Notice, Level: event.LevelWarn, Code: event.NoticeCodeContextRollover,
+					Text: "automatic mid-task rollover failed: " + rerr.Error()})
+			}
 		}
 		if !ok || rerr != nil {
 			body = c.runMidTurnContinuationInPlace
 		} else {
+			rollovers++
 			body = c.runMidTurnContinuation
 		}
 	}
@@ -269,7 +275,13 @@ func (c *Controller) runReady(ctx context.Context, input string) (err error) {
 		if block, _ := c.hooks.PromptSubmit(ctx, input, turn); block {
 			return nil
 		}
-		defer func() { c.hooks.StopResult(context.Background(), lastAssistantText(c.History()), turn, err) }()
+		defer func() {
+			hookErr := err
+			if errors.Is(err, agent.ErrMidTurnRollover) {
+				hookErr = nil
+			}
+			c.hooks.StopResult(context.Background(), lastAssistantText(c.History()), turn, hookErr)
+		}()
 	}
 	ctx, marker = c.beginTurn(ctx, startMessages, true)
 	ctx = c.announceAuthoredTurn(ctx, rawInput, startMessages)

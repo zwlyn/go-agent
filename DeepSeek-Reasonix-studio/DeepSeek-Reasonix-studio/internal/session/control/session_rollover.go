@@ -40,6 +40,8 @@ func (c *Controller) Rollover() (string, error) {
 // state, todos and constraints, so the model resumes rather than restarting.
 const midTurnRolloverContinuePrompt = "The host rotated this session at a safe tool boundary because the context reached its rollover threshold. Continue the interrupted task from the Host continuity handoff above. Re-check current file state before editing and keep going; do not ask the user to restate the task."
 
+const maxMidTurnRolloverChain = 3
+
 const midTurnRolloverContinueInPlacePrompt = "The host paused this turn at a safe tool boundary because the context reached its rollover threshold, but session rotation was unavailable. Continue the interrupted task from the conversation above. Re-check current file state before editing and keep going; do not ask the user to restate the task."
 
 // rotateForMidTurnRollover creates the continuation session and adopts it when
@@ -99,20 +101,59 @@ func (c *Controller) runMidTurnContinuationInPlace(ctx context.Context) error {
 // resumeAfterMidTurnRollover is the async path's post-turn hook: once the
 // interrupted turn's gate is released it rotates, adopts the child and starts
 // the continuation turn automatically.
-func (c *Controller) resumeAfterMidTurnRollover() {
+func (c *Controller) noteMidTurnRolloverStep() int {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	c.midTurnRolloverChain++
+	return c.midTurnRolloverChain
+}
+
+func (c *Controller) resetMidTurnRolloverChain() {
+	c.mu.Lock()
+	c.midTurnRolloverChain = 0
+	c.mu.Unlock()
+}
+
+// resumeAfterMidTurnRollover is the async path's post-turn hook: once the
+// interrupted turn's gate is released it rotates, adopts the child and starts
+// the continuation turn automatically. sourcePath/sourceLen identify the
+// interrupted session; if a person submitted new input or switched to another
+// conversation meanwhile, the continuation is abandoned instead of intruding.
+// forceInPlace is set when the consecutive-rotation cap was reached.
+func (c *Controller) resumeAfterMidTurnRollover(forceInPlace bool, sourcePath string, sourceLen int) {
 	for i := 0; i < 250 && c.turnActive(); i++ {
 		time.Sleep(20 * time.Millisecond)
 	}
 	if c.turnActive() {
 		return
 	}
+	if c.SessionPath() == sourcePath && c.executor != nil && c.executor.Session() != nil && c.executor.Session().Len() != sourceLen {
+		c.sink.Emit(event.Event{Kind: event.Notice, Level: event.LevelInfo, Code: event.NoticeCodeContextRollover,
+			Text: "mid-task continuation skipped because new input arrived in the session"})
+		return
+	}
+	if c.SessionPath() != sourcePath && c.SessionPath() != "" {
+		// Another surface may have rotated the interrupted session first; only
+		// continue when the current path is its continuation child. Any other
+		// session means a person switched conversations.
+		meta, okMeta, metaErr := sessionstore.LoadBranchMeta(c.SessionPath())
+		if metaErr != nil || !okMeta || meta.ParentID != sessionstore.BranchID(sourcePath) {
+			c.sink.Emit(event.Event{Kind: event.Notice, Level: event.LevelInfo, Code: event.NoticeCodeContextRollover,
+				Text: "mid-task continuation skipped because another conversation became active"})
+			return
+		}
+		forceInPlace = false // already rotated by the other surface
+	}
 	before := c.SessionPath()
-	ok, err := c.rotateForMidTurnRollover()
+	ok, err := false, error(nil)
+	if !forceInPlace {
+		ok, err = c.rotateForMidTurnRollover()
+	}
 	if err != nil {
 		c.sink.Emit(event.Event{Kind: event.Notice, Level: event.LevelWarn, Code: event.NoticeCodeContextRollover,
 			Text: "automatic mid-task rollover failed: " + err.Error()})
 	}
-	if (err != nil || !ok) && c.SessionPath() == before {
+	if (err != nil || !ok || forceInPlace) && c.SessionPath() == before {
 		res := c.runGuarded(func(ctx context.Context) error { return c.runMidTurnContinuationInPlace(ctx) })
 		if res != turnStarted {
 			c.sink.Emit(event.Event{Kind: event.Notice, Level: event.LevelInfo, Code: event.NoticeCodeContextRollover,

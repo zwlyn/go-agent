@@ -57,22 +57,29 @@ func (c *Controller) submitCommandOrTurn(trimmed, input, display string, scopedR
 // job's interruption notice before the caller's first Run.
 func (c *Controller) Run(ctx context.Context, input string) error {
 	body := func(runCtx context.Context) error { return c.runReady(runCtx, input) }
+	rollovers := 0
 	for {
 		if err := c.waitTurnIdle(ctx); err != nil {
 			return err
 		}
 		err := c.runSynchronousTurn(ctx, nil, body)
 		if errors.Is(err, agent.ErrMidTurnRollover) {
-			ok, rerr := c.rotateForMidTurnRollover()
-			if rerr != nil {
-				c.sink.Emit(event.Event{Kind: event.Notice, Level: event.LevelWarn, Code: event.NoticeCodeContextRollover,
-					Text: "automatic mid-task rollover failed: " + rerr.Error()})
+			var ok bool
+			var rerr error
+			if rollovers < maxMidTurnRolloverChain {
+				ok, rerr = c.rotateForMidTurnRollover()
+				if rerr != nil {
+					c.sink.Emit(event.Event{Kind: event.Notice, Level: event.LevelWarn, Code: event.NoticeCodeContextRollover,
+						Text: "automatic mid-task rollover failed: " + rerr.Error()})
+				}
 			}
 			if !ok || rerr != nil {
-				// Rotation unavailable: continue the interrupted task in place
-				// with the mid-turn check suppressed for this continuation.
+				// Rotation unavailable (or the consecutive-rollover cap was
+				// reached): continue the interrupted task in place with the
+				// mid-turn check suppressed for this continuation.
 				body = c.runMidTurnContinuationInPlace
 			} else {
+				rollovers++
 				body = c.runMidTurnContinuation
 			}
 			continue

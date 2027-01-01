@@ -890,7 +890,9 @@ func (a *Agent) Run(ctx context.Context, input string) (runErr error) {
 	state.runLimitHostOwned = runLimitHostOwned
 	state.workDurationMs = workDurationMs
 	err := a.runToolLoop(ctx, state)
-	a.emitCompletionSummary(err)
+	if !errors.Is(err, ErrMidTurnRollover) {
+		a.emitCompletionSummary(err)
+	}
 	report(state.answeredMs, err)
 	return err
 }

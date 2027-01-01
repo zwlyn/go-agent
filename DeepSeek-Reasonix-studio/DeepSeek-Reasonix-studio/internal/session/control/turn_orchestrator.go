@@ -242,7 +242,13 @@ func (o *turnOrchestrator) runOrchestratedTurn(ctx context.Context, turn orchest
 		if block, _ := c.hooks.PromptSubmit(ctx, input, turn); block {
 			return nil // the hook's notify callback already surfaced the reason
 		}
-		defer func() { c.hooks.StopResult(context.Background(), lastAssistantText(c.History()), turn, err) }()
+		defer func() {
+			hookErr := err
+			if errors.Is(err, agent.ErrMidTurnRollover) {
+				hookErr = nil
+			}
+			c.hooks.StopResult(context.Background(), lastAssistantText(c.History()), turn, hookErr)
+		}()
 	}
 	ctx, marker = c.openTurnBoundary(ctx, turn, startMessages)
 	if continuation != nil {

@@ -117,6 +117,9 @@ type Controller struct {
 
 	runtimeGeneration    uint64 // PublishGate gen; 0 disables
 	midTurnRolloverRatio float64
+	// midTurnRolloverChain counts consecutive automatic mid-turn rotations so a
+	// pathological handoff cannot rotate forever; protected by c.mu.
+	midTurnRolloverChain int
 	lastResumeDecision   extension.ResumeDecision
 	// extensions is the frozen extension dispatcher for this controller
 	// generation, or nil when no v2 runtime packages are installed (the
