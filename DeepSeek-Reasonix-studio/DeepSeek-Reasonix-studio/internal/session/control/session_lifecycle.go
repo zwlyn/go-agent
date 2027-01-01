@@ -9,6 +9,7 @@ import (
 	"strings"
 
 	"reasonix/internal/contract/event"
+	"reasonix/internal/contract/provider"
 	"reasonix/internal/ext/extension"
 	"reasonix/internal/ext/extension/dispatch"
 	"reasonix/internal/platform/browser"
@@ -349,6 +350,16 @@ func (c *Controller) resume(s *sessionstore.Session, path string, announceColdRe
 	// so they stay outside the locked section (snapshotMu is not reentrant).
 	prevPath := c.SessionPath()
 	c.snapshotMu.Lock()
+	// Rollover handoff sessions intentionally persist only the host-authored
+	// handoff message (no copied system prompt). Re-seed the current
+	// controller's system prompt on resume so a continuation turn still
+	// samples with the agent identity contract and can be snapshotted.
+	if s != nil && !s.HasSystemMessage() {
+		if sys := c.SystemPrompt(); strings.TrimSpace(sys) != "" {
+			msgs := append([]provider.Message{{Role: provider.RoleSystem, Content: sys}}, s.Snapshot()...)
+			s = s.CloneWithMessages(msgs)
+		}
+	}
 	if c.executor != nil {
 		c.executor.SetSession(s)
 	}
@@ -371,6 +382,13 @@ func (c *Controller) resume(s *sessionstore.Session, path string, announceColdRe
 		c.rotateSessionTemp()
 	}
 	c.snapshotMu.Unlock()
+	// Mirror setSessionPath: moving the active session must also move any
+	// frontend write authority (leases/projection) that follows path changes.
+	// Otherwise a mid-turn rollover resumes a child whose saves run without the
+	// controller's held lease.
+	if follow := c.sessionPathChangedHandler(); follow != nil {
+		follow(path)
+	}
 	c.rebindInbox()
 	c.recoverCheckpointTransactions()
 	c.recoverInterruptedTurn(path)

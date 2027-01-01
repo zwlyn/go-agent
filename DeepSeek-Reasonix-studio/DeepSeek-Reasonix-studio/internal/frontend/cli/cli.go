@@ -563,6 +563,12 @@ func runAgent(args []string, version string) int {
 		fmt.Fprintln(os.Stderr, i18n.M.ErrorPrefix, control.SessionInUseMessage(err)+"; "+control.SessionLeaseCloseHint)
 		return 1
 	}
+	// Mid-turn automatic rollover resumes a child inside ctrl.Run, after the
+	// initial BindRun; follow every path change so the child's saves run under
+	// a held lease instead of warning and racing write authority.
+	ctrl.SetOnSessionPathChanged(func(string) {
+		_ = clisession.RebindAuthority(leases, ctrl)
+	})
 	resumePath = rolloverHeadlessResume(ctrl, leases, cfg, resumePath)
 
 	chain.begin(ctrl, version, prompt)

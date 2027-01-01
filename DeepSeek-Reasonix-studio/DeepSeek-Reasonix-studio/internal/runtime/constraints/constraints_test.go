@@ -86,3 +86,29 @@ func TestBlockWithMessageSupersedesOlderRuleAboutSameObject(t *testing.T) {
 		t.Fatalf("block = %s, want only the newest README rule", block)
 	}
 }
+
+func TestExtractPermissionSupersedesProhibitionForSameFile(t *testing.T) {
+	msgs := []provider.Message{
+		{Role: provider.RoleUser, Content: "项目约束：不要修改 config.yaml，其他文件可以改。先记住，直接回复已记住。"},
+		{Role: provider.RoleUser, Content: "修正刚才的约束：现在允许修改 config.yaml了。另外不要改动 other.txt，其他文件都可以改。直接回复已更新约束，不要改任何文件。"},
+	}
+	got := FromMessages(msgs)
+	joined := strings.Join(got, "\n")
+	if strings.Contains(joined, "不要修改 config.yaml") {
+		t.Fatalf("old prohibition survived positive permission:\n%s", joined)
+	}
+	if !strings.Contains(joined, "现在允许修改 config.yaml") {
+		t.Fatalf("positive permission missing:\n%s", joined)
+	}
+	if !strings.Contains(joined, "不要改动 other.txt") {
+		t.Fatalf("new prohibition missing:\n%s", joined)
+	}
+	if strings.Contains(joined, "直接回复") || strings.Contains(joined, "不要改任何文件") {
+		t.Fatalf("meta reply instruction leaked into standing constraints:\n%s", joined)
+	}
+	// The live-message path uses the same supersede rule.
+	block := BlockWithMessage(msgs[:1], "现在允许修改 config.yaml了。")
+	if strings.Contains(block, "不要修改 config.yaml") || !strings.Contains(block, "现在允许修改 config.yaml") {
+		t.Fatalf("live permission did not supersede prohibition:\n%s", block)
+	}
+}

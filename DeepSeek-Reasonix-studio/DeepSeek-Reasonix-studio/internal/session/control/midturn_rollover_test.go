@@ -66,7 +66,7 @@ func TestMidTurnRolloverRotatesAndContinuesSynchronously(t *testing.T) {
 	}, event.Discard)
 	var events []event.Event
 	c := New(Options{
-		Runner: ag, Executor: ag, SessionDir: dir, Label: "test",
+		Runner: ag, Executor: ag, SystemPrompt: "sys", SessionDir: dir, Label: "test",
 		RolloverRatio: 0.5,
 		Sink:          event.FuncSink(func(e event.Event) { events = append(events, e) }),
 	})
@@ -97,6 +97,9 @@ func TestMidTurnRolloverRotatesAndContinuesSynchronously(t *testing.T) {
 	if !foundHandoff || !foundContinue {
 		t.Fatalf("continuation request missing handoff/continuation prompt: handoff=%v continue=%v", foundHandoff, foundContinue)
 	}
+	if len(second) == 0 || second[0].Role != provider.RoleSystem || second[0].Content != "sys" {
+		t.Fatalf("continuation request lost its system prompt: first=%+v", second)
+	}
 	foundNotice := false
 	for _, e := range events {
 		if e.Kind == event.Notice && e.Code == event.NoticeCodeContextRollover {
@@ -105,6 +108,16 @@ func TestMidTurnRolloverRotatesAndContinuesSynchronously(t *testing.T) {
 	}
 	if !foundNotice {
 		t.Fatal("expected a context_rollover notice")
+	}
+	// The continuation turn must also be durable on disk: a handoff-only child
+	// has no copied system prompt, and the controller must re-seed it rather
+	// than silently refusing every snapshot for lack of a system message.
+	saved, err := sessionstore.LoadSession(c.SessionPath())
+	if err != nil {
+		t.Fatalf("load rotated session: %v", err)
+	}
+	if len(saved.Messages) < 3 || saved.Messages[0].Role != provider.RoleSystem || saved.Messages[0].Content != "sys" {
+		t.Fatalf("rotated session transcript not persisted (messages=%d): %+v", len(saved.Messages), saved.Messages)
 	}
 }
 

@@ -7,6 +7,7 @@ package constraints
 
 import (
 	"regexp"
+	"sort"
 	"strings"
 
 	"reasonix/internal/contract/provider"
@@ -124,7 +125,12 @@ func Extract(text string) []string {
 		if strings.ContainsAny(s, "？?") || strings.HasSuffix(s, "吗") || isQuestionLike(s) {
 			continue
 		}
-		if !cueRE.MatchString(s) {
+		// Meta instructions about what to reply are not standing rules; keeping
+		// them would pollute the ledger with transient acknowledgements.
+		if metaReplyRE.MatchString(s) {
+			continue
+		}
+		if !cueRE.MatchString(s) && !(permissionRE.MatchString(s) && pathTokenRE.MatchString(s)) {
 			continue
 		}
 		if r := []rune(s); len(r) > maxConstraintRunes {
@@ -169,12 +175,21 @@ func splitClauses(text string) []string {
 	return out
 }
 
-var cueStripRE = regexp.MustCompile(`(?i)(必须|务必|一定要|只能|只改|只允许|只许|不要|不能|不得|禁止|不允许|别改|别动|不用改|不需要改|修改|改动|删除|移除|触碰|改掉|must not|cannot|can't|do not|don't|never|only|should not|without changing|no changes to|keep|preserve|保持|兼容|compatible|请|把|将|要|改|动)`)
+var cueStripRE = regexp.MustCompile(`(?i)(必须|务必|一定要|只能|只改|只允许|只许|不要|不能|不得|禁止|不允许|别改|别动|不用改|不需要改|修改|改动|删除|移除|触碰|改掉|允许|准许|可以|现在|刚才|已经|must not|cannot|can't|do not|don't|never|only|should not|without changing|no changes to|keep|preserve|保持|兼容|compatible|请|把|将|要|改|动|了)`)
+var permissionRE = regexp.MustCompile(`(?i)(允许|准许|可以|可)(修改|改动|编辑|删除|移除|触碰|处理|改|动|读|读取|访问|使用)`)
+var pathTokenRE = regexp.MustCompile(`(?i)\b[a-z0-9_][a-z0-9_./-]*\.[a-z0-9]{1,8}\b`)
+var metaReplyRE = regexp.MustCompile(`(?i)(直接|只需|只要|先)?回复(已|我|完成|一下|“|")|直接回复|先记住.*回复`)
 
 // dedupeKey names the object a prohibitive / only rule constrains, so a newer
 // rule about the same object replaces the older one. Non-prohibitive
 // sentences get no key and only collapse on exact text.
 func dedupeKey(s string) string {
+	// A rule that names concrete files/directories is keyed by those paths so
+	// a later permission ("现在允许修改 config.yaml了") supersedes an earlier
+	// prohibition about the same file instead of leaving both in the ledger.
+	if paths := pathTokens(s); len(paths) > 0 {
+		return "path:" + strings.Join(paths, ",")
+	}
 	lower := strings.ToLower(s)
 	prohibitive := false
 	for _, cue := range []string{"不要", "不能", "不得", "禁止", "不允许", "别改", "别动", "不用改", "不需要改", "must not", "cannot", "can't", "do not", "don't", "never", "should not"} {
@@ -193,6 +208,25 @@ func dedupeKey(s string) string {
 		return ""
 	}
 	return obj
+}
+
+func pathTokens(s string) []string {
+	matches := pathTokenRE.FindAllString(strings.ToLower(s), -1)
+	if len(matches) == 0 {
+		return nil
+	}
+	seen := map[string]bool{}
+	out := make([]string, 0, len(matches))
+	for _, m := range matches {
+		m = strings.Trim(m, ".,;:")
+		if m == "" || seen[m] {
+			continue
+		}
+		seen[m] = true
+		out = append(out, m)
+	}
+	sort.Strings(out)
+	return out
 }
 
 // Render returns the wrapped standing block, or "" when there is nothing to say.
