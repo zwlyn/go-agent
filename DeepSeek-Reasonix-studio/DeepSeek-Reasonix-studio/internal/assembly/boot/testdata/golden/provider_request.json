@@ -331,7 +331,7 @@
     },
     {
       "name": "recall",
-      "description": "Bring folded conversation back: read the #n positions listed under \"Folded work index\" in a compaction summary, or search the whole folded region by query when no index line names what you need. Prefer re-reading a file over recalling it — a current copy beats a folded one. One budget per compaction covers both, and a request past it is refused whole, not truncated.",
+      "description": "Bring folded conversation back: read the #n positions listed under \"Folded work index\" in a compaction summary, or search the whole folded region by query when no index line names what you need. Set scope:\"workspace\" to search historical records from other sessions in this workspace (they are past records, not current state: re-read files and rerun checks before relying on them). Prefer re-reading a file over recalling it — a current copy beats a folded one. One budget per compaction covers both, and a request past it is refused whole, not truncated.",
       "parameters": {
         "additionalProperties": false,
         "properties": {
@@ -353,6 +353,14 @@
           },
           "query": {
             "description": "Search for these words instead. A tool result matches on its output and is addressed by its call.",
+            "type": "string"
+          },
+          "scope": {
+            "description": "Where query searches: session (default) searches this conversation's folded region; workspace searches historical records of other sessions in the same workspace.",
+            "enum": [
+              "session",
+              "workspace"
+            ],
             "type": "string"
           }
         },
