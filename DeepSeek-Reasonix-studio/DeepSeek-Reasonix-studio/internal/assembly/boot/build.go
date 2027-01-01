@@ -540,6 +540,7 @@ func (b *builder) executor() *agent.Agent {
 		// diagnostics appended to successful edits.
 		VerifyNudge:      true,
 		EffortEscalation: true,
+		RepoMap:          true,
 	}
 	if t.lsp != nil {
 		agentOpts.PostEditDiagnostics = postEditDiagnostics(t.lsp)

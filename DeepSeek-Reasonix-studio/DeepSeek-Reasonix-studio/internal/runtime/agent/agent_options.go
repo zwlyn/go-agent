@@ -177,6 +177,11 @@ type Options struct {
 	// back to the session's chosen effort. Requests only, never the prompt.
 	EffortEscalation bool
 
+	// RepoMap injects a one-time reference-ranked repo map block into the
+	// session's first actual user turn so the model can orient before reading
+	// files. Cached per workspace root for a short TTL; never restated.
+	RepoMap bool
+
 	// PostEditDiagnostics, when set, returns a bounded diagnostic summary for
 	// paths a successful edit/write just changed. The text is appended to that
 	// tool's result so the model fixes new errors in the same round instead of

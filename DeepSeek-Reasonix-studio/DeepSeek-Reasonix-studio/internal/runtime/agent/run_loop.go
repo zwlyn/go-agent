@@ -169,6 +169,9 @@ func (a *Agent) beginRunTurn(ctx context.Context, input string) (rawInput string
 // classified, not a stand-in for it.
 func (a *Agent) openUserTurn(ctx context.Context, providerInput, rawInput string) string {
 	input := a.withTurnPreferences(providerInput)
+	if block := a.maybeRepoMapBlock(ctx); block != "" {
+		input = "<repo_map>\n" + block + "</repo_map>\n\n" + input
+	}
 	// Persist the short execution-policy block in provider Content; keep the
 	// original user text in RawContent for history/title/rewind stripping.
 	if !strings.Contains(input, "<execution-policy") {

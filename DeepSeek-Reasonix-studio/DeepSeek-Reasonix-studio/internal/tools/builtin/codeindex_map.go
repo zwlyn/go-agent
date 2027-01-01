@@ -152,6 +152,24 @@ func (c codeIndex) repoMap(ctx context.Context, root string, budget int) (string
 	return b.String(), nil
 }
 
+// WorkspaceRepoMap renders the compact repo map for an absolute workspace root
+// without needing a tool invocation; used by the runtime to orient a session's
+// first user turn. It returns "" when the root has no indexed symbols.
+func WorkspaceRepoMap(ctx context.Context, root string, budget int) (string, error) {
+	if root == "" {
+		return "", nil
+	}
+	c := codeIndex{workDir: root}
+	out, err := c.repoMap(ctx, root, budget)
+	if err != nil {
+		return "", err
+	}
+	if strings.HasPrefix(out, "(no code symbols found)") {
+		return "", nil
+	}
+	return out, nil
+}
+
 func readBounded(path string, maxBytes int64) ([]byte, error) {
 	f, err := os.Open(path)
 	if err != nil {

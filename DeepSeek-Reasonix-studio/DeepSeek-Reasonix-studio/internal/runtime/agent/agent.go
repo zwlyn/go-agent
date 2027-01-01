@@ -334,6 +334,10 @@ type Agent struct {
 	// host-chosen override that never overwrites the user's session choice.
 	effortEscalation bool
 	autoEffort       atomic.Pointer[string]
+	// repoMap injects a one-time orientation map on the session's first real
+	// user turn; repoMapDone latches after the attempt so it never repeats.
+	repoMap     bool
+	repoMapDone atomic.Bool
 
 	// deliveryProfile enables the runtime-enforced delivery contract. The stable
 	// profile prompt explains intent; this is host state and never enters the
@@ -572,6 +576,7 @@ func (a *Agent) Session() *sessionstore.Session {
 // so the model picks up exactly where it left off. Callers serialise it against a
 // running turn (it only fires while idle); sessMu guards the pointer swap itself.
 func (a *Agent) SetSession(s *sessionstore.Session) {
+	a.repoMapDone.Store(false)
 	a.sess.reset(s)
 	a.replayTouchedPaths(s)
 	// The replaced conversation's task is over, but the ledger and the bill
@@ -726,6 +731,7 @@ func New(prov provider.Provider, tools *tool.Registry, session *sessionstore.Ses
 		strictAlternatingRoles: opts.StrictAlternatingRoles,
 		verifyNudge:            opts.VerifyNudge,
 		effortEscalation:       opts.EffortEscalation,
+		repoMap:                opts.RepoMap,
 	}
 	a.sess.output.outputBudget = outputBudgetOf(prov)
 	if a.sess.path != "" {

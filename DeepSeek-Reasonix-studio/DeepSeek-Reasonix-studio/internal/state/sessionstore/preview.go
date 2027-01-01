@@ -35,6 +35,7 @@ var TransientUserBlockTags = []string{
 	"interrupted-turn-recovery",
 	"execution-policy",
 	"workspace",
+	"repo_map",
 	"scheduled-run",
 	"mcp-prompt-failure",
 	"refused-calls",
