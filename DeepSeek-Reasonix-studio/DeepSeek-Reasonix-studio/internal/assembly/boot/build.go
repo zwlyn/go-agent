@@ -542,12 +542,26 @@ func (b *builder) executor() *agent.Agent {
 		EffortEscalation: true,
 		RepoMap:          true,
 	}
+	if rolloverMode, rolloverRatio := cfg.RolloverPolicy(b.model.ref); rolloverMode == "auto" {
+		agentOpts.RolloverRatio = rolloverRatio
+	}
 	if t.lsp != nil {
 		agentOpts.PostEditDiagnostics = postEditDiagnostics(t.lsp)
 	}
 	ag := agent.New(b.execProv, t.reg, newObservedSession(b.prompt.prompt), agentOpts, b.sink)
 	ag.SetNativeVideo(nativeVideoSource(entry, cfg))
 	return ag
+}
+
+func autoRolloverRatio(cfg *config.Config, model string) float64 {
+	if cfg == nil {
+		return 0
+	}
+	mode, ratio := cfg.RolloverPolicy(model)
+	if mode != "auto" {
+		return 0
+	}
+	return ratio
 }
 
 // postEditDiagnostics adapts the session's language-server manager into the
@@ -655,6 +669,7 @@ func (b *builder) controllerOptions(runner agent.Runner, executor *agent.Agent, 
 		},
 		CapabilityRuntime:      t.caps.runtime,
 		WorkspaceRoot:          root,
+		RolloverRatio:          autoRolloverRatio(cfg, b.model.ref),
 		WorkspaceRepo:          b.repo,
 		Posture:                control.PostureEvidence{WritesConfined: sandbox.IntegrityEnforced(t.env.bash), Home: b.roots.Home()},
 		ExternalFolderToolRefs: t.env.readPaths,

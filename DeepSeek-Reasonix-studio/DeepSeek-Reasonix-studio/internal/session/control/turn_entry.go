@@ -6,6 +6,7 @@ package control
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"reasonix/internal/state/sessionstore"
 	"slices"
@@ -72,12 +73,28 @@ func (c *Controller) RunTurn(ctx context.Context, input string) error {
 
 // RunTurnWithRaw runs a blocking turn with the user's text separate from the composed input.
 func (c *Controller) RunTurnWithRaw(ctx context.Context, input, raw, invokedSkill string) error {
-	return c.runSynchronousTurn(ctx, nil, func(runCtx context.Context) error {
+	body := func(runCtx context.Context) error {
 		if invokedSkill != "" {
 			runCtx = withInvokedSkills(runCtx, []string{invokedSkill})
 		}
 		return c.runTurnLoop(runCtx, orchestratedTurn{input: input, raw: raw})
-	})
+	}
+	for {
+		err := c.runSynchronousTurn(ctx, nil, body)
+		if !errors.Is(err, agent.ErrMidTurnRollover) {
+			return err
+		}
+		ok, rerr := c.rotateForMidTurnRollover()
+		if rerr != nil {
+			c.sink.Emit(event.Event{Kind: event.Notice, Level: event.LevelWarn, Code: event.NoticeCodeContextRollover,
+				Text: "automatic mid-task rollover failed: " + rerr.Error()})
+		}
+		if !ok || rerr != nil {
+			body = c.runMidTurnContinuationInPlace
+		} else {
+			body = c.runMidTurnContinuation
+		}
+	}
 }
 
 // turnTags are what one submission carries into the turn it becomes: its

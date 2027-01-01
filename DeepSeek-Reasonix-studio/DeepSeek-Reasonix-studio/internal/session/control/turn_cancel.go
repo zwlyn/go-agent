@@ -34,7 +34,17 @@ func (c *Controller) spawnGuardedTurn(ctx context.Context, cancel context.Cancel
 			}
 		}()
 		err := body(ctx)
+		rolloverAfter := errors.Is(err, agent.ErrMidTurnRollover) && c.midTurnRolloverRatio > 0.10 && c.midTurnRolloverRatio < 0.95
+		if rolloverAfter {
+			// The interrupted turn ended at a clean tool boundary. Report a
+			// normal turn end; the post-finish hook rotates and resumes the
+			// task automatically in the continuation session.
+			err = nil
+		}
 		c.finishGuardedTurn(explainError(err), completion)
+		if rolloverAfter {
+			go c.resumeAfterMidTurnRollover()
+		}
 	}()
 }
 

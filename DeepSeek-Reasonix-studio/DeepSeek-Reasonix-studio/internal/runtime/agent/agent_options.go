@@ -177,6 +177,11 @@ type Options struct {
 	// back to the session's chosen effort. Requests only, never the prompt.
 	EffortEscalation bool
 
+	// RolloverRatio, when in (0.10, 0.95), lets the tool loop stop at a clean
+	// tool boundary once the context crosses that share of the window so the
+	// host can rotate to a continuation session mid-task. Zero disables it.
+	RolloverRatio float64
+
 	// RepoMap injects a one-time reference-ranked repo map block into the
 	// session's first actual user turn so the model can orient before reading
 	// files. Cached per workspace root for a short TTL; never restated.

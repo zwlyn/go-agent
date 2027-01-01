@@ -115,8 +115,9 @@ type Controller struct {
 	continuationLineage    *continuationLineageCache
 	continuationIndex      *continuationSearchIndex
 
-	runtimeGeneration  uint64 // PublishGate gen; 0 disables
-	lastResumeDecision extension.ResumeDecision
+	runtimeGeneration    uint64 // PublishGate gen; 0 disables
+	midTurnRolloverRatio float64
+	lastResumeDecision   extension.ResumeDecision
 	// extensions is the frozen extension dispatcher for this controller
 	// generation, or nil when no v2 runtime packages are installed (the
 	// universal pre-dispatch fast path). It is installed before the controller
@@ -308,6 +309,9 @@ type Options struct {
 	RecoveryHeadless bool
 	// TaskBudget is the configured spend gate; unset leaves a turn unbounded.
 	TaskBudget agent.TaskBudget
+	// RolloverRatio, when auto rollover is configured, lets the controller
+	// rotate mid-task at a clean tool boundary and resume in the continuation.
+	RolloverRatio float64
 	// GoalTokenBudget bounds an unattended Goal loop by cumulative tokens.
 	GoalTokenBudget int
 	// GoalEvaluator is the optional bounded Goal completion evaluator consulted
@@ -482,16 +486,17 @@ func New(opts Options) *Controller {
 		opts.Hooks.SetSessionID(sessionstore.BranchID(opts.SessionPath))
 	}
 	c := &Controller{
-		controllerDeps:     newControllerDeps(opts, sink, usageTee, runtimeOwner, pluginCtx),
-		guardianPath:       guardian.PathFor(opts.SessionPath),
-		systemPrompt:       opts.SystemPrompt,
-		sessionPath:        opts.SessionPath,
-		commands:           atomic.Pointer[[]command.Command]{},
-		onSessionRecovered: opts.OnSessionRecovered,
-		runtimeProfile:     runtimeProfile,
-		externalFolders:    externalFolders{toolRefs: opts.ExternalFolderToolRefs},
-		providerResolver:   opts.ProviderResolver,
-		runtimeGeneration:  opts.RuntimeGeneration,
+		controllerDeps:       newControllerDeps(opts, sink, usageTee, runtimeOwner, pluginCtx),
+		guardianPath:         guardian.PathFor(opts.SessionPath),
+		systemPrompt:         opts.SystemPrompt,
+		sessionPath:          opts.SessionPath,
+		commands:             atomic.Pointer[[]command.Command]{},
+		onSessionRecovered:   opts.OnSessionRecovered,
+		runtimeProfile:       runtimeProfile,
+		externalFolders:      externalFolders{toolRefs: opts.ExternalFolderToolRefs},
+		providerResolver:     opts.ProviderResolver,
+		runtimeGeneration:    opts.RuntimeGeneration,
+		midTurnRolloverRatio: opts.RolloverRatio,
 	}
 	if c.executor != nil {
 		c.bindProjectionSeer(c.deliveredNewest, c.deliveredSees)

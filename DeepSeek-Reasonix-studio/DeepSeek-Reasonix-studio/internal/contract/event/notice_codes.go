@@ -21,6 +21,7 @@ const (
 	NoticeCodeProgressGuard                                     = "progress_guard"
 	NoticeCodeEvidenceNudge                                     = "evidence_nudge"
 	NoticeCodeReasoningGovernor                                 = "reasoning_governor"
+	NoticeCodeContextRollover                                   = "context_rollover"
 	NoticeCodeWorkspaceLease                                    = "workspace_lease"
 	NoticeCodeHookBlocked                                       = "hook_blocked"
 	NoticeCodeHookWarned                                        = "hook_warned"

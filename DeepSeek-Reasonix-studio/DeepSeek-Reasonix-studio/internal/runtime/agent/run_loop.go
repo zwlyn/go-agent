@@ -3,6 +3,7 @@ package agent
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"math/rand/v2"
 	"reasonix/internal/state/sessionstore"
@@ -19,6 +20,56 @@ import (
 	"reasonix/internal/safety/evidence"
 	"reasonix/internal/tools/jobs"
 )
+
+// ErrMidTurnRollover is returned by Run when the tool loop reaches a clean
+// tool-result boundary and the configured rollover share of the context window
+// has been crossed. The conversation is fully paired at that point; the host
+// owns creating the continuation session and resuming the task there.
+var ErrMidTurnRollover = errors.New("context rollover due at a tool boundary")
+
+// midTurnRolloverDisabledKey lets a host that could not rotate (for example a
+// bound composition or pending inbox) continue the interrupted task in place
+// without immediately tripping the same check every round.
+type midTurnRolloverDisabledKey struct{}
+
+// WithMidTurnRolloverDisabled suppresses the mid-turn rollover sentinel for a
+// single Run continuation.
+func WithMidTurnRolloverDisabled(ctx context.Context) context.Context {
+	return context.WithValue(ctx, midTurnRolloverDisabledKey{}, true)
+}
+
+func midTurnRolloverDisabled(ctx context.Context) bool {
+	v, _ := ctx.Value(midTurnRolloverDisabledKey{}).(bool)
+	return v
+}
+
+// midTurnRolloverDue reports whether the visible request is at or above the
+// configured rollover threshold, leaving a fixed reserve for the next reply.
+func (a *Agent) midTurnRolloverDue() bool {
+	if a == nil || !(a.rolloverRatio > 0.10 && a.rolloverRatio < 0.95) {
+		return false
+	}
+	usage := a.ContextBreakdown()
+	at := RolloverThresholdLocal(usage.Window, usage.CompactAt, a.rolloverRatio)
+	if at == 0 || usage.Total < at {
+		return false
+	}
+	return at-usage.System-usage.Tools >= min(8192, usage.Window/10)
+}
+
+// RolloverThresholdLocal mirrors the controller's rollover threshold: the
+// configured share of the provider-visible window, capped at the emergency
+// compaction boundary.
+func RolloverThresholdLocal(window, compactAt int, ratio float64) int {
+	if window <= 0 || !(ratio > 0.10 && ratio < 0.95) {
+		return 0
+	}
+	at := int(float64(window) * ratio)
+	if compactAt > 0 {
+		at = min(at, compactAt)
+	}
+	return max(1, at)
+}
 
 // streamedTurn is one provider completion collected by stream. Keeping the
 // result together makes the missing-reasoning recovery path explicit: the
@@ -198,6 +249,17 @@ func (a *Agent) openUserTurn(ctx context.Context, providerInput, rawInput string
 func (a *Agent) runToolLoop(ctx context.Context, state *turnRuntime) error {
 	ctx = a.withAgentContext(ctx)
 	for step := 0; state.runMaxSteps <= 0 || step < state.runMaxSteps || state.graceRound || state.recoveryGraceRound; step++ {
+		// Mid-turn rollover: once a tool round has landed (assistant call and
+		// tool results are paired), stop before the next provider request if
+		// the context crossed the configured share. The host rotates the
+		// session and resumes the task from the continuation handoff.
+		if step > 0 && !midTurnRolloverDisabled(ctx) && a.midTurnRolloverDue() {
+			a.svc.sink.Emit(event.Event{
+				Kind: event.Notice, Level: event.LevelInfo, Code: event.NoticeCodeContextRollover,
+				Text: "context reached the rollover threshold mid-task; pausing at a tool boundary for session rotation",
+			})
+			return ErrMidTurnRollover
+		}
 		// Consume a queued steer and persist it to the session so it
 		// survives tab switches and history replay. The model sees it as
 		// guidance (with a prefix), not a new task. One cache miss per

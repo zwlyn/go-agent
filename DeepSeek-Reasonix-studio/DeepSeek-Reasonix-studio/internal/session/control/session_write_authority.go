@@ -7,6 +7,7 @@ import (
 	"time"
 
 	"reasonix/internal/contract/event"
+	"reasonix/internal/runtime/agent"
 )
 
 // BindSessionWriteAuthority issues a generation-bound write authority from
@@ -55,11 +56,27 @@ func (c *Controller) submitCommandOrTurn(trimmed, input, display string, scopedR
 // it waits out one already in flight — after a resume the host may dispatch a
 // job's interruption notice before the caller's first Run.
 func (c *Controller) Run(ctx context.Context, input string) error {
+	body := func(runCtx context.Context) error { return c.runReady(runCtx, input) }
 	for {
 		if err := c.waitTurnIdle(ctx); err != nil {
 			return err
 		}
-		err := c.runSynchronousTurn(ctx, nil, func(runCtx context.Context) error { return c.runReady(runCtx, input) })
+		err := c.runSynchronousTurn(ctx, nil, body)
+		if errors.Is(err, agent.ErrMidTurnRollover) {
+			ok, rerr := c.rotateForMidTurnRollover()
+			if rerr != nil {
+				c.sink.Emit(event.Event{Kind: event.Notice, Level: event.LevelWarn, Code: event.NoticeCodeContextRollover,
+					Text: "automatic mid-task rollover failed: " + rerr.Error()})
+			}
+			if !ok || rerr != nil {
+				// Rotation unavailable: continue the interrupted task in place
+				// with the mid-turn check suppressed for this continuation.
+				body = c.runMidTurnContinuationInPlace
+			} else {
+				body = c.runMidTurnContinuation
+			}
+			continue
+		}
 		if !errors.Is(err, ErrTurnRunning) || !c.turnActive() {
 			return err
 		}

@@ -338,6 +338,8 @@ type Agent struct {
 	// user turn; repoMapDone latches after the attempt so it never repeats.
 	repoMap     bool
 	repoMapDone atomic.Bool
+	// rolloverRatio enables the mid-turn clean-boundary rollover sentinel.
+	rolloverRatio float64
 
 	// deliveryProfile enables the runtime-enforced delivery contract. The stable
 	// profile prompt explains intent; this is host state and never enters the
@@ -732,6 +734,7 @@ func New(prov provider.Provider, tools *tool.Registry, session *sessionstore.Ses
 		verifyNudge:            opts.VerifyNudge,
 		effortEscalation:       opts.EffortEscalation,
 		repoMap:                opts.RepoMap,
+		rolloverRatio:          opts.RolloverRatio,
 	}
 	a.sess.output.outputBudget = outputBudgetOf(prov)
 	if a.sess.path != "" {

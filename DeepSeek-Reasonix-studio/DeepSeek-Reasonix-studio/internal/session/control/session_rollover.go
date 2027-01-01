@@ -1,12 +1,15 @@
 package control
 
 import (
+	"context"
 	"encoding/json"
 	"errors"
 	"fmt"
 	"sort"
 	"strings"
+	"time"
 
+	"reasonix/internal/contract/event"
 	"reasonix/internal/contract/provider"
 	"reasonix/internal/runtime/agent"
 	"reasonix/internal/runtime/constraints"
@@ -30,6 +33,98 @@ const (
 // Opening the returned path is a separate operation owned by the frontend.
 func (c *Controller) Rollover() (string, error) {
 	return c.rollover(0)
+}
+
+// midTurnRolloverContinuePrompt is the bounded synthetic prompt used after a
+// clean tool-boundary rotation; the child handoff already carries the task
+// state, todos and constraints, so the model resumes rather than restarting.
+const midTurnRolloverContinuePrompt = "The host rotated this session at a safe tool boundary because the context reached its rollover threshold. Continue the interrupted task from the Host continuity handoff above. Re-check current file state before editing and keep going; do not ask the user to restate the task."
+
+const midTurnRolloverContinueInPlacePrompt = "The host paused this turn at a safe tool boundary because the context reached its rollover threshold, but session rotation was unavailable. Continue the interrupted task from the conversation above. Re-check current file state before editing and keep going; do not ask the user to restate the task."
+
+// rotateForMidTurnRollover creates the continuation session and adopts it when
+// auto rollover is configured and still due. It never runs while a turn is
+// active; callers invoke it after the interrupted turn has released the gate.
+func (c *Controller) rotateForMidTurnRollover() (bool, error) {
+	ratio := c.midTurnRolloverRatio
+	if !(ratio > 0.10 && ratio < 0.95) {
+		return false, nil
+	}
+	before := c.SessionPath()
+	path, err := c.RolloverIfDue(ratio)
+	if err != nil {
+		return false, err
+	}
+	if path == "" {
+		// Another host (for example the TUI's end-of-turn hook) may have
+		// rotated first; adopt nothing here but report that rotation happened.
+		return c.SessionPath() != before && c.SessionPath() != "", nil
+	}
+	child, err := sessionstore.LoadSession(path)
+	if err != nil {
+		return false, err
+	}
+	if err := c.Resume(child, path); err != nil {
+		return false, err
+	}
+	c.sink.Emit(event.Event{
+		Kind: event.Notice, Level: event.LevelInfo, Code: event.NoticeCodeContextRollover,
+		Text: "context threshold reached mid-task; continuing in a new session",
+	})
+	return true, nil
+}
+
+// runMidTurnContinuation runs the synthetic continuation turn in the rotated
+// session (or in place when rotation was unavailable).
+func (c *Controller) runMidTurnContinuation(ctx context.Context) error {
+	return c.runTurnLoop(ctx, orchestratedTurn{
+		input:     midTurnRolloverContinuePrompt,
+		raw:       midTurnRolloverContinuePrompt,
+		synthetic: true,
+	})
+}
+
+// runMidTurnContinuationInPlace resumes the interrupted task in the same
+// session when rotation is unavailable, with the mid-turn check suppressed so
+// it does not trip again in this continuation.
+func (c *Controller) runMidTurnContinuationInPlace(ctx context.Context) error {
+	ctx = agent.WithMidTurnRolloverDisabled(ctx)
+	return c.runTurnLoop(ctx, orchestratedTurn{
+		input:     midTurnRolloverContinueInPlacePrompt,
+		raw:       midTurnRolloverContinueInPlacePrompt,
+		synthetic: true,
+	})
+}
+
+// resumeAfterMidTurnRollover is the async path's post-turn hook: once the
+// interrupted turn's gate is released it rotates, adopts the child and starts
+// the continuation turn automatically.
+func (c *Controller) resumeAfterMidTurnRollover() {
+	for i := 0; i < 250 && c.turnActive(); i++ {
+		time.Sleep(20 * time.Millisecond)
+	}
+	if c.turnActive() {
+		return
+	}
+	before := c.SessionPath()
+	ok, err := c.rotateForMidTurnRollover()
+	if err != nil {
+		c.sink.Emit(event.Event{Kind: event.Notice, Level: event.LevelWarn, Code: event.NoticeCodeContextRollover,
+			Text: "automatic mid-task rollover failed: " + err.Error()})
+	}
+	if (err != nil || !ok) && c.SessionPath() == before {
+		res := c.runGuarded(func(ctx context.Context) error { return c.runMidTurnContinuationInPlace(ctx) })
+		if res != turnStarted {
+			c.sink.Emit(event.Event{Kind: event.Notice, Level: event.LevelInfo, Code: event.NoticeCodeContextRollover,
+				Text: "mid-task continuation was not started because another input took precedence"})
+		}
+		return
+	}
+	res := c.runGuarded(func(ctx context.Context) error { return c.runMidTurnContinuation(ctx) })
+	if res != turnStarted {
+		c.sink.Emit(event.Event{Kind: event.Notice, Level: event.LevelInfo, Code: event.NoticeCodeContextRollover,
+			Text: "mid-task continuation was not started because another input took precedence"})
+	}
 }
 
 func (c *Controller) RolloverIfDue(ratio float64) (string, error) {
