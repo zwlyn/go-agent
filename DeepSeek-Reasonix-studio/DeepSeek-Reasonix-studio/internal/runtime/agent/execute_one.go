@@ -9,6 +9,7 @@ import (
 	"reasonix/internal/runtime/writeclaim"
 	"reasonix/internal/state/workspacelease"
 	"strings"
+	"unicode/utf8"
 
 	"reasonix/internal/contract/event"
 	"reasonix/internal/contract/planmode"
@@ -714,7 +715,11 @@ func (a *Agent) finishToolExecution(ctx context.Context, plan *toolCallPlan) too
 		if rec, ok := a.task.ledger.LastReceipt(); ok {
 			if diag := a.postEditDiagnosticsText(ctx, rec); diag != "" {
 				if len(diag) > 1600 {
-					diag = diag[:1600] + "\n… diagnostics truncated"
+					diag = diag[:1600]
+					for len(diag) > 0 && !utf8.ValidString(diag[max(0, len(diag)-utf8.UTFMax):]) {
+						diag = diag[:len(diag)-1]
+					}
+					diag += "\n… diagnostics truncated"
 				}
 				result = strings.TrimRight(result, "\n") + "\n\nHost post-edit diagnostics (read-only):\n" + diag
 			}

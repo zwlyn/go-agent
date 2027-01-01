@@ -3,6 +3,7 @@ package delegation
 import (
 	"strings"
 	"testing"
+	"unicode/utf8"
 
 	"reasonix/internal/contract/provider"
 )
@@ -59,5 +60,29 @@ func TestSpawnSchemaAdvertisesForkContext(t *testing.T) {
 	schema := string((&Spawner{}).Schema())
 	if !strings.Contains(schema, `"context"`) || !strings.Contains(schema, `"fork"`) {
 		t.Fatalf("spawn_agents schema missing context/fork:\n%s", schema)
+	}
+}
+
+func TestForkContextBlockByteBudgetWithCJKAndValidUTF8(t *testing.T) {
+	msgs := []provider.Message{}
+	for i := 0; i < 10; i++ {
+		msgs = append(msgs,
+			provider.Message{Role: provider.RoleUser, Content: strings.Repeat("长", 1800)},
+			provider.Message{Role: provider.RoleAssistant, Content: strings.Repeat("答", 1800)},
+		)
+	}
+	msgs = append(msgs, provider.Message{Role: provider.RoleUser, Content: "LATEST-MARKER"})
+	block, total := ForkContextBlock(msgs)
+	if total > ForkTailBudget || len(block) > ForkTailBudget {
+		t.Fatalf("fork block = %d bytes (reported %d), want <= %d", len(block), total, ForkTailBudget)
+	}
+	if !utf8.ValidString(block) {
+		t.Fatal("fork block is not valid UTF-8")
+	}
+	if !strings.Contains(block, "LATEST-MARKER") {
+		t.Fatalf("fork block dropped newest message:\n%.400s", block)
+	}
+	if strings.Count(block, "User: ") >= 10 {
+		t.Fatalf("CJK history was not trimmed to byte budget: %d users", strings.Count(block, "User: "))
 	}
 }

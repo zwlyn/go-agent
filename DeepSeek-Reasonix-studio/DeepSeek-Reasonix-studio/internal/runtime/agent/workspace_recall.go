@@ -101,6 +101,15 @@ func (a *Agent) workspaceRecordRecall(req tool.RecallRequest) (tool.RecallResult
 				continue
 			}
 			content := strings.TrimSpace(m.Content)
+			if m.Role == provider.RoleUser {
+				// Record only what the person actually said: strip controller
+				// blocks (repo map, continuation recall, language prefs, policy)
+				// so searching a host tag neither hits nor leaks markup.
+				if !sessionstore.IsUserAuthoredTurn(m.Content) {
+					continue
+				}
+				content = strings.TrimSpace(sessionstore.UserSaidText(m.Content))
+			}
 			if content == "" {
 				continue
 			}

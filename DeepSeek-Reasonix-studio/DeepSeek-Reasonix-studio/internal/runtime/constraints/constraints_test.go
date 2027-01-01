@@ -63,3 +63,26 @@ func TestPreferencesBecomeCandidatesAndLedgerEntries(t *testing.T) {
 		t.Fatalf("ledger = %q, want durable preference as standing rule", entries)
 	}
 }
+
+func TestExtractSkipsQuestionsEvenWithoutQuestionWords(t *testing.T) {
+	for _, q := range []string{"不要修改 README 文档吗？", "可以改这个文件吗?", "必须保留兼容吗？"} {
+		if got := Extract(q); len(got) != 0 {
+			t.Fatalf("Extract(%q) = %q, want no constraint for a question", q, got)
+		}
+	}
+	got := Extract("不要改 README 吗？\n必须保留 v1 兼容。")
+	if len(got) != 1 || !strings.Contains(got[0], "保留 v1 兼容") {
+		t.Fatalf("mixed question/constraint = %q, want only the constraint", got)
+	}
+}
+
+func TestBlockWithMessageSupersedesOlderRuleAboutSameObject(t *testing.T) {
+	msgs := []provider.Message{{Role: provider.RoleUser, Content: "不要修改 README 文档"}}
+	block := BlockWithMessage(msgs, "不要改动 README 文档")
+	if strings.Contains(block, "修改 README") {
+		t.Fatalf("live constraint must supersede the older rule about README:\n%s", block)
+	}
+	if !strings.Contains(block, "不要改动 README 文档") || strings.Count(block, "\n- ") != 1 {
+		t.Fatalf("block = %s, want only the newest README rule", block)
+	}
+}

@@ -502,3 +502,10 @@ func TestBuildCountsAHostClassifiedBrowserCheck(t *testing.T) {
 		t.Fatalf("gaps = %v: an unclassified browser call counted as a check", gapKinds(rep))
 	}
 }
+
+func TestBuildAcceptsNilContractAndNilLedger(t *testing.T) {
+	rep := Build(nil, nil, nil)
+	if rep.Mutations != 0 || len(rep.Changes) != 0 || len(rep.Criteria) != 0 || len(rep.Gaps) != 0 {
+		t.Fatalf("nil inputs should produce an empty zero report, got %+v", rep)
+	}
+}

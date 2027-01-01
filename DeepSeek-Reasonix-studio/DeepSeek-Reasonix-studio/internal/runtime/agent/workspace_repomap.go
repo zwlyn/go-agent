@@ -43,7 +43,15 @@ func cachedWorkspaceRepoMap(ctx context.Context, root string) string {
 	if err != nil || body == "" {
 		return ""
 	}
-	block := body + "\nNote: auto-generated orientation map for the first turn only; heuristic ranking, verify by reading files before editing.\n"
+	// Keep the note inside the transient <repo_map> block: anything after the
+	// closing tag survives StripTransientUserBlocks and leaks into previews.
+	const note = "Note: auto-generated orientation map for the first turn only; heuristic ranking, verify by reading files before editing."
+	block := body
+	if strings.HasSuffix(block, "</repo_map>") {
+		block = strings.TrimSuffix(block, "</repo_map>") + "\n" + note + "\n</repo_map>"
+	} else {
+		block = "<repo_map>\n" + block + "\n" + note + "\n</repo_map>"
+	}
 	repoMapCacheMu.Lock()
 	if len(repoMapCache) > 64 {
 		repoMapCache = map[string]repoMapCacheEntry{}

@@ -136,7 +136,7 @@ func Extract(text string) []string {
 }
 
 func isQuestionLike(s string) bool {
-	for _, q := range []string{"能不能", "可不可以", "是否", "怎么", "如何", "为什么", "哪个", "是否", "要不要", "行不行"} {
+	for _, q := range []string{"能不能", "可不可以", "是否", "怎么", "如何", "为什么", "哪个", "是否", "要不要", "行不行", "好不好", "好吗", "行吗", "可以吗", "是不是"} {
 		if strings.Contains(s, q) {
 			return true
 		}
@@ -151,7 +151,10 @@ func isQuestionLike(s string) bool {
 }
 
 func splitClauses(text string) []string {
-	repl := strings.NewReplacer("\r\n", "\n", "\r", "\n", "。", "\n", "；", "\n", ";", "\n", "！", "\n", "!", "\n", "？", "\n", "?", "\n")
+	// Keep question marks attached to their clause. Replacing them with a bare
+	// newline dropped the only signal Extract/Preferences use to skip a question,
+	// so "不要改这个文件吗？" became a standing prohibition.
+	repl := strings.NewReplacer("\r\n", "\n", "\r", "\n", "。", "\n", "；", "\n", ";", "\n", "！", "\n", "!", "\n", "？", "？\n", "?", "?\n")
 	text = repl.Replace(text)
 	var out []string
 	for _, line := range strings.Split(text, "\n") {
@@ -213,25 +216,19 @@ func BlockFromMessages(msgs []provider.Message) string {
 }
 
 // BlockFromMessages plus one live user message that has not been appended yet.
+// The live message goes through the same supersede logic as persisted turns, so
+// a newer rule about the same object replaces the older one immediately instead
+// of showing both conflicting rules in the injected block.
 func BlockWithMessage(msgs []provider.Message, text string) string {
-	entries := FromMessages(msgs)
-	for _, c := range Extract(strings.TrimSpace(text)) {
-		entries = appendUnique(entries, c)
+	var ledger []constraint
+	for _, c := range FromMessages(msgs) {
+		ledger = add(ledger, constraint{text: c, subj: dedupeKey(c)})
 	}
-	return Render(entries)
-}
-
-func appendUnique(entries []string, s string) []string {
-	for _, e := range entries {
-		if e == s {
-			return entries
-		}
+	prose := strings.TrimSpace(sessionstore.StripTransientUserBlocks(text))
+	for _, c := range Extract(prose) {
+		ledger = add(ledger, constraint{text: c, subj: dedupeKey(c)})
 	}
-	entries = append(entries, s)
-	if len(entries) > MaxConstraints {
-		entries = entries[len(entries)-MaxConstraints:]
-	}
-	return entries
+	return Render(texts(ledger))
 }
 
 var preferenceCueRE = regexp.MustCompile(`(?i)(以后|今后|从现在起|每次|记住|别忘了|始终|一律|from now on|always\b|remember to|prefer\b|by default)`)

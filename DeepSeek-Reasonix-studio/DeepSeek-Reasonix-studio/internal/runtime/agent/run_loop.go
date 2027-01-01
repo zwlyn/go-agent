@@ -221,7 +221,10 @@ func (a *Agent) beginRunTurn(ctx context.Context, input string) (rawInput string
 func (a *Agent) openUserTurn(ctx context.Context, providerInput, rawInput string) string {
 	input := a.withTurnPreferences(providerInput)
 	if block := a.maybeRepoMapBlock(ctx); block != "" {
-		input = "<repo_map>\n" + block + "</repo_map>\n\n" + input
+		// maybeRepoMapBlock already returns a complete <repo_map ...>...</repo_map>
+		// block; wrapping it again produced nested tags that defeated transient
+		// block stripping and left map markup in user previews.
+		input = block + "\n\n" + input
 	}
 	// Persist the short execution-policy block in provider Content; keep the
 	// original user text in RawContent for history/title/rewind stripping.

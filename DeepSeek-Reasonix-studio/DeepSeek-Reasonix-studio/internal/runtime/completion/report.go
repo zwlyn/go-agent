@@ -180,7 +180,10 @@ func (r Report) WithOutsideObservedWrites(paths []string) Report {
 // are the work product — a probe written to a scratch directory is a change to
 // nothing the turn owes a check or a review for. Nil keeps every path.
 func Build(c *taskcontract.Contract, ledger *evidence.Ledger, inWorkspace func(path string) bool) Report {
-	receipts := ledger.Receipts()
+	var receipts []evidence.Receipt
+	if ledger != nil {
+		receipts = ledger.Receipts()
+	}
 	rep := Report{
 		Mutations:     mutationsOf(receipts, inWorkspace),
 		Criteria:      criteriaOf(c),
@@ -257,7 +260,7 @@ func changesOf(ledger *evidence.Ledger, receipts []evidence.Receipt, inWorkspace
 		// Reading back a file the turn authored end to end reviews the model's
 		// own text against itself. What answers for those is the check that ran
 		// over them, which the report accounts for separately.
-		out[i].Reviewed = authored[path] || ledger.HasHostReviewCoverageAfter(lastWrite[path], []string{path})
+		out[i].Reviewed = authored[path] || (ledger != nil && ledger.HasHostReviewCoverageAfter(lastWrite[path], []string{path}))
 	}
 	return out
 }

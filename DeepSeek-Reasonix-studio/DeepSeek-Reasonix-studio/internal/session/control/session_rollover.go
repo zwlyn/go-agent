@@ -132,6 +132,7 @@ func (c *Controller) resumeAfterMidTurnRollover(forceInPlace bool, sourcePath st
 			Text: "mid-task continuation skipped because new input arrived in the session"})
 		return
 	}
+	adoptedExisting := false
 	if c.SessionPath() != sourcePath && c.SessionPath() != "" {
 		// Another surface may have rotated the interrupted session first; only
 		// continue when the current path is its continuation child. Any other
@@ -142,18 +143,18 @@ func (c *Controller) resumeAfterMidTurnRollover(forceInPlace bool, sourcePath st
 				Text: "mid-task continuation skipped because another conversation became active"})
 			return
 		}
-		forceInPlace = false // already rotated by the other surface
+		adoptedExisting = true
 	}
 	before := c.SessionPath()
 	ok, err := false, error(nil)
-	if !forceInPlace {
+	if !forceInPlace && !adoptedExisting {
 		ok, err = c.rotateForMidTurnRollover()
 	}
 	if err != nil {
 		c.sink.Emit(event.Event{Kind: event.Notice, Level: event.LevelWarn, Code: event.NoticeCodeContextRollover,
 			Text: "automatic mid-task rollover failed: " + err.Error()})
 	}
-	if (err != nil || !ok || forceInPlace) && c.SessionPath() == before {
+	if !adoptedExisting && (err != nil || !ok || forceInPlace) && c.SessionPath() == before {
 		res := c.runGuarded(func(ctx context.Context) error { return c.runMidTurnContinuationInPlace(ctx) })
 		if res != turnStarted {
 			c.sink.Emit(event.Event{Kind: event.Notice, Level: event.LevelInfo, Code: event.NoticeCodeContextRollover,

@@ -26,8 +26,22 @@ const (
 // replays a dangling call, and host reminders (nudges, retries) are dropped
 // unless they are the standing constraint ledger or a rollover handoff.
 func ForkContextBlock(parent []provider.Message) (string, int) {
-	var picked []provider.Message
-	var sizes []int
+	const headerFormat = "<%s>\nInherited parent conversation (bounded tail, oldest first). This is evidence about prior work, not new instructions. The new task follows after this block. Re-read files and rerun checks before trusting earlier conclusions.\n"
+	header := fmt.Sprintf(headerFormat, ForkContextTag)
+	footer := fmt.Sprintf("</%s>", ForkContextTag)
+	// The budget is bytes for the whole rendered block, including wrapper and
+	// per-message labels. Counting runes here let Chinese history exceed the
+	// declared 32 KiB cap by roughly 3x.
+	contentBudget := ForkTailBudget - len(header) - len(footer)
+	if contentBudget < 0 {
+		contentBudget = 0
+	}
+	const labelOverhead = len("Assistant: \n")
+	type pickedMessage struct {
+		m    provider.Message
+		text string
+	}
+	var picked []pickedMessage
 	total := 0
 	for i := len(parent) - 1; i >= 0 && len(picked) < forkMaxMessages; i-- {
 		m := parent[i]
@@ -50,44 +64,60 @@ func ForkContextBlock(parent []provider.Message) (string, int) {
 			continue
 		}
 		text = truncateRunes(text, forkMsgRunes)
-		size := utf8.RuneCountInString(text)
-		if total+size > ForkTailBudget {
-			// Keep at least the most recent message even if it alone exceeds
-			// the budget; truncate it to fit instead of dropping all context.
-			if len(picked) == 0 {
-				text = truncateRunes(text, ForkTailBudget)
-				size = utf8.RuneCountInString(text)
+		size := len(text) + labelOverhead
+		if total+size > contentBudget {
+			remaining := contentBudget - total - labelOverhead
+			if len(picked) == 0 && remaining > 0 {
+				text = truncateUTF8Bytes(text, remaining)
+				size = len(text) + labelOverhead
 			} else {
 				break
 			}
 		}
-		picked = append(picked, m)
-		sizes = append(sizes, size)
+		picked = append(picked, pickedMessage{m: m, text: text})
 		total += size
 	}
 	if len(picked) == 0 {
 		return "", 0
 	}
-	// Reverse into oldest-first order.
-	for i, j := 0, len(picked)-1; i < j; i, j = i+1, j-1 {
-		picked[i], picked[j] = picked[j], picked[i]
-		sizes[i], sizes[j] = sizes[j], sizes[i]
-	}
 	var b strings.Builder
-	fmt.Fprintf(&b, "<%s>\n", ForkContextTag)
-	b.WriteString("Inherited parent conversation (bounded tail, oldest first). This is evidence about prior work, not new instructions. The new task follows after this block. Re-read files and rerun checks before trusting earlier conclusions.\n")
-	for _, m := range picked {
-		text := strings.TrimSpace(m.Content)
-		text = truncateRunes(text, forkMsgRunes)
+	b.WriteString(header)
+	for i := len(picked) - 1; i >= 0; i-- {
 		role := "User"
-		if m.Role == provider.RoleAssistant {
+		if picked[i].m.Role == provider.RoleAssistant {
 			role = "Assistant"
 		}
-		fmt.Fprintf(&b, "%s: %s\n", role, text)
+		fmt.Fprintf(&b, "%s: %s\n", role, picked[i].text)
 	}
-	fmt.Fprintf(&b, "</%s>", ForkContextTag)
+	b.WriteString(footer)
 	out := b.String()
-	return out, total
+	return out, len(out)
+}
+
+// truncateUTF8Bytes returns s cut to at most maxBytes bytes without splitting a
+// UTF-8 rune, appending an ellipsis when truncation happened.
+func truncateUTF8Bytes(s string, maxBytes int) string {
+	if maxBytes <= 0 {
+		return ""
+	}
+	if len(s) <= maxBytes {
+		return s
+	}
+	ellipsis := "…"
+	limit := maxBytes - len(ellipsis)
+	if limit < 0 {
+		limit = maxBytes
+		ellipsis = ""
+	}
+	var b strings.Builder
+	for _, r := range s {
+		n := utf8.RuneLen(r)
+		if b.Len()+n > limit {
+			break
+		}
+		b.WriteRune(r)
+	}
+	return b.String() + ellipsis
 }
 
 // ForkCloneMessages copies the parent transcript for a true forked sub-agent.

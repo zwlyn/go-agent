@@ -49,11 +49,24 @@ func TestRepoMapInjectedOnlyOnceOnFirstUserTurn(t *testing.T) {
 		t.Fatal(err)
 	}
 	injected := 0
-	for _, m := range sess.Snapshot() {
-		if m.Role == provider.RoleUser && strings.Contains(m.Content, "<repo_map>") {
+	for i, m := range sess.Snapshot() {
+		if m.Role == provider.RoleUser && strings.Contains(m.Content, "<repo_map") {
 			injected++
 			if !strings.Contains(m.Content, "core/util.go") || !strings.Contains(m.Content, "SharedHelper") {
 				t.Fatalf("repo map missing expected file/symbol:\n%s", m.Content)
+			}
+			if strings.Count(m.Content, "<repo_map") != 1 || strings.Count(m.Content, "</repo_map>") != 1 {
+				t.Fatalf("repo map wrapped/nested more than once:\n%s", m.Content)
+			}
+			note := strings.Index(m.Content, "Note: auto-generated orientation map")
+			closeTag := strings.Index(m.Content, "</repo_map>")
+			if note < 0 || closeTag < 0 || note > closeTag {
+				t.Fatalf("repo map note must be inside the transient block:\n%s", m.Content)
+			}
+			if i == 1 {
+				if got := sessionstore.StripTransientUserBlocks(m.Content); got != "orient me" {
+					t.Fatalf("stripped user turn = %q, want plain prompt", got)
+				}
 			}
 		}
 	}
@@ -72,7 +85,7 @@ func TestRepoMapDisabledByDefaultAndCacheReusesRoot(t *testing.T) {
 	if err := a.Run(context.Background(), "hi"); err != nil {
 		t.Fatal(err)
 	}
-	if strings.Contains(sess.Snapshot()[1].Content, "<repo_map>") {
+	if strings.Contains(sess.Snapshot()[1].Content, "<repo_map") {
 		t.Fatal("repo map injected when Options.RepoMap is false")
 	}
 	// Cache path: two calls within TTL return the same block and only one entry.
@@ -103,7 +116,7 @@ func TestRepoMapNotConsumedByHostAuthoredTurnOrSuppressedTurn(t *testing.T) {
 	}
 	injected := false
 	for _, m := range sess.Snapshot() {
-		if m.Role == provider.RoleUser && strings.Contains(m.Content, "<repo_map>") {
+		if m.Role == provider.RoleUser && strings.Contains(m.Content, "<repo_map") {
 			injected = true
 		}
 	}
@@ -127,7 +140,7 @@ func TestRepoMapNotConsumedByHostAuthoredTurnOrSuppressedTurn(t *testing.T) {
 	}
 	injected = false
 	for _, m := range sess2.Snapshot() {
-		if m.Role == provider.RoleUser && strings.Contains(m.Content, "<repo_map>") {
+		if m.Role == provider.RoleUser && strings.Contains(m.Content, "<repo_map") {
 			injected = true
 		}
 	}

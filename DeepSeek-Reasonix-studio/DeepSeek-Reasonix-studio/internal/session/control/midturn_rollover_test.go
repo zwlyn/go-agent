@@ -141,3 +141,64 @@ func TestMidTurnRolloverContinuesAsynchronously(t *testing.T) {
 	prov.mu.Unlock()
 	t.Fatalf("async mid-turn rollover did not finish: requests=%d path=%q active=%v", reqs, c.SessionPath(), c.turnActive())
 }
+
+func TestResumeAfterMidTurnRolloverContinuesInAdoptedChildWithoutRotatingAgain(t *testing.T) {
+	dir := testenv.TempDir(t)
+	sourcePath := sessionstore.NewSessionPath(dir, "source")
+	if err := sessionstore.NewSession("sys").Save(sourcePath); err != nil {
+		t.Fatal(err)
+	}
+	childPath := sessionstore.NewSessionPath(dir, "child")
+	child := sessionstore.NewSession("sys")
+	child.Add(provider.Message{Role: provider.RoleUser, Content: "earlier work"})
+	if err := child.Save(childPath); err != nil {
+		t.Fatal(err)
+	}
+	if err := sessionstore.SaveBranchMeta(childPath, sessionstore.BranchMeta{ParentID: sessionstore.BranchID(sourcePath)}); err != nil {
+		t.Fatal(err)
+	}
+	prov := &recordingTurns{turns: [][]provider.Chunk{
+		textTurn("continued in adopted child"),
+	}}
+	ag := agent.New(prov, tool.NewRegistry(), sessionstore.NewSession("sys"), agent.Options{
+		ContextWindow: 4000, CompactRatio: 0.9, RolloverRatio: 0.5,
+	}, event.Discard)
+	c := New(Options{
+		Runner: ag, Executor: ag, SessionDir: dir, Label: "test",
+		RolloverRatio: 0.5, Sink: event.Discard,
+	})
+	if err := c.Resume(child, childPath); err != nil {
+		t.Fatalf("Resume adopted child: %v", err)
+	}
+	c.resumeAfterMidTurnRollover(false, sourcePath, 0)
+	deadline := time.Now().Add(5 * time.Second)
+	for time.Now().Before(deadline) {
+		prov.mu.Lock()
+		n := len(prov.request)
+		prov.mu.Unlock()
+		if n >= 1 && !c.turnActive() {
+			break
+		}
+		time.Sleep(20 * time.Millisecond)
+	}
+	prov.mu.Lock()
+	defer prov.mu.Unlock()
+	if len(prov.request) != 1 {
+		t.Fatalf("provider requests = %d, want 1 continuation in adopted child", len(prov.request))
+	}
+	if c.SessionPath() != childPath {
+		t.Fatalf("session path = %q, want adopted child %q", c.SessionPath(), childPath)
+	}
+	foundContinue := false
+	for _, m := range prov.request[0].Messages {
+		if strings.Contains(m.Content, midTurnRolloverContinuePrompt) {
+			foundContinue = true
+		}
+		if strings.Contains(m.Content, midTurnRolloverContinueInPlacePrompt) {
+			t.Fatalf("adopted child was wrongly treated as rotation-unavailable in-place continuation")
+		}
+	}
+	if !foundContinue {
+		t.Fatal("continuation prompt for an already-rotated child was not delivered")
+	}
+}
