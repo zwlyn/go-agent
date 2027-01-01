@@ -95,6 +95,9 @@ func (r *Runner) Run(ctx context.Context, spec RunSpec) (RunOutput, error) {
 	if strings.TrimSpace(spec.Task) == "" {
 		return RunOutput{}, fmt.Errorf("task is required")
 	}
+	if isForkChild(ctx) {
+		return RunOutput{}, fmt.Errorf("forked sub-agents cannot start further sub-agents")
+	}
 	childDepth := agent.SubagentDepth(ctx) + 1
 	if childDepth > r.MaxDepth {
 		return RunOutput{}, fmt.Errorf("sub-agents cannot start more sub-agents here (max_subagent_depth=%d)", r.MaxDepth)
@@ -104,6 +107,21 @@ func (r *Runner) Run(ctx context.Context, spec RunSpec) (RunOutput, error) {
 	if err != nil {
 		return RunOutput{}, fmt.Errorf("sub-agent model: %w", err)
 	}
+	fork := strings.EqualFold(strings.TrimSpace(spec.Context), "fork")
+	forkParent, hasForkParent := agent.ForkParentFrom(ctx)
+	exactFork := fork && hasForkParent && !readOnlyForSpec(ctx, spec) && forkParent.Registry != nil && forkParent.Provider != nil
+	if fork && hasForkParent {
+		// A fork keeps the parent's provider/model/effort and, when not
+		// read-only restricted, its exact tool registry so the first request
+		// reuses the parent's prompt-cache prefix.
+		if forkParent.Provider != nil {
+			prov = forkParent.Provider
+		}
+		if forkParent.ModelRef != "" {
+			modelRef = forkParent.ModelRef
+		}
+		effortRef = forkParent.Effort
+	}
 	readOnly := spec.ReadOnly || agent.PlanModeFromContext(ctx)
 	var subReg *tool.Registry
 	if readOnly {
@@ -112,6 +130,8 @@ func (r *Runner) Run(ctx context.Context, spec RunSpec) (RunOutput, error) {
 			names = subagentBaseTools
 		}
 		subReg = agent.ReadOnlySubagentToolRegistryForDepthWithRuntime(r.Registry, names, childDepth, r.MaxDepth, r.CapRuntime)
+	} else if exactFork {
+		subReg = forkParent.Registry.Clone()
 	} else {
 		subReg = agent.SubagentToolRegistryForDepthWithRuntime(r.Registry, baseTools(spec.Tools), childDepth, r.MaxDepth, r.CapRuntime)
 	}
@@ -119,16 +139,25 @@ func (r *Runner) Run(ctx context.Context, spec RunSpec) (RunOutput, error) {
 		return RunOutput{}, fmt.Errorf("sub-agent has no tools available")
 	}
 	system := firstNonEmpty(spec.SystemPrompt, r.SystemPrompt)
-	system = agent.ChildCompositionPrompt(ctx, system)
+	if fork && hasForkParent && forkParent.SystemPrompt != "" {
+		system = forkParent.SystemPrompt
+	} else {
+		system = agent.ChildCompositionPrompt(ctx, system)
+	}
 	run, err := r.prepare(ctx, spec, system, subReg, modelRef, effortRef)
 	if err != nil {
 		return RunOutput{}, err
 	}
 	defer run.Release()
+	inherited := false
+	if fork && hasForkParent && len(forkParent.Messages) > 0 {
+		run.Session.Replace(ForkCloneMessages(forkParent.Messages))
+		inherited = true
+	}
 	if err := agent.BindChildComposition(ctx, run.Session, false); err != nil {
 		return RunOutput{}, err
 	}
-	if strings.EqualFold(strings.TrimSpace(spec.Context), "fork") {
+	if fork && !inherited {
 		reader, ok := tool.TranscriptReaderFrom(ctx)
 		if !ok {
 			run.Release()
@@ -148,8 +177,15 @@ func (r *Runner) Run(ctx context.Context, spec RunSpec) (RunOutput, error) {
 	if r.Identity != nil {
 		opts.ModelRef, _ = r.Identity(modelRef, effortRef)
 	}
+	if fork && hasForkParent {
+		opts.ModelRef = forkParent.ModelRef
+		opts.RequestEffort = forkParent.Effort
+	}
 	parentID, parent, _, _ := agent.CallContext(ctx)
 	childCtx := agent.WithUserImages(ctx, agent.SubagentImageCandidates(ctx))
+	if fork {
+		childCtx = withForkChild(childCtx)
+	}
 	runChild := agent.RunSubAgentWithSession
 	if readOnly {
 		runChild = agent.RunReadOnlySubAgentWithSession
@@ -191,7 +227,22 @@ func (r *Runner) prepare(ctx context.Context, spec RunSpec, system string, subRe
 	})
 }
 
+func readOnlyForSpec(ctx context.Context, spec RunSpec) bool {
+	return spec.ReadOnly || agent.PlanModeFromContext(ctx)
+}
+
 var subagentBaseTools = []string{"read_file", "write_file", "bash"}
+
+type forkChildKey struct{}
+
+func withForkChild(ctx context.Context) context.Context {
+	return context.WithValue(ctx, forkChildKey{}, true)
+}
+
+func isForkChild(ctx context.Context) bool {
+	v, _ := ctx.Value(forkChildKey{}).(bool)
+	return v
+}
 
 func baseTools(allowed []string) []string {
 	if len(allowed) == 0 {

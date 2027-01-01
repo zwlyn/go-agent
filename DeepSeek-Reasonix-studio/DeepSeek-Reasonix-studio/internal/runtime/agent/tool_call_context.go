@@ -26,6 +26,7 @@ func (a *Agent) toolCallContext(ctx context.Context, plan *toolCallPlan) context
 	cctx = tool.WithContextRecaller(cctx, a)
 	cctx = tool.WithContextBudgetReporter(cctx, a)
 	cctx = tool.WithTranscriptReader(cctx, a)
+	cctx = WithForkParentSource(cctx, a)
 	cctx = WithSubagentDepth(cctx, a.subagentDepth)
 	cctx = WithRequestEffort(cctx, a.sess.effort.get())
 	if a.task.ledger != nil {

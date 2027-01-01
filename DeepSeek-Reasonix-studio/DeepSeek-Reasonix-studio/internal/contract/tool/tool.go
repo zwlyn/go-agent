@@ -411,6 +411,75 @@ func NewRegistry() *Registry {
 	}
 }
 
+// Clone returns a snapshot copy of the registry preserving tool order, schema
+// cache, visibility and policy. Forked sub-agents use it so they can present
+// the exact same provider-visible tool set as their parent without sharing
+// mutable registry state (Restrict on the clone never touches the parent).
+func (r *Registry) Clone() *Registry {
+	if r == nil {
+		return nil
+	}
+	r.mu.RLock()
+	defer r.mu.RUnlock()
+	out := &Registry{
+		tools:               make(map[string]Tool, len(r.tools)),
+		order:               append([]string(nil), r.order...),
+		canon:               make(map[string]json.RawMessage, len(r.canon)),
+		suspended:           make(map[string]bool, len(r.suspended)),
+		disabledMCP:         make(map[string]bool, len(r.disabledMCP)),
+		disabledTools:       make(map[string]bool, len(r.disabledTools)),
+		disabledMCPByServer: cloneStringBoolMapMap(r.disabledMCPByServer),
+		heldMCP:             make(map[string]map[string]HeldMCP, len(r.heldMCP)),
+		admit:               r.admit,
+		bindMCP:             r.bindMCP,
+	}
+	for k, v := range r.tools {
+		out.tools[k] = v
+	}
+	for k, v := range r.canon {
+		out.canon[k] = append(json.RawMessage(nil), v...)
+	}
+	for k, v := range r.suspended {
+		out.suspended[k] = v
+	}
+	for k, v := range r.disabledMCP {
+		out.disabledMCP[k] = v
+	}
+	for k, v := range r.disabledTools {
+		out.disabledTools[k] = v
+	}
+	for server, held := range r.heldMCP {
+		copied := make(map[string]HeldMCP, len(held))
+		for k, v := range held {
+			copied[k] = v
+		}
+		out.heldMCP[server] = copied
+	}
+	if r.providerVisible != nil {
+		out.providerVisible = make(map[string]bool, len(r.providerVisible))
+		for k, v := range r.providerVisible {
+			out.providerVisible[k] = v
+		}
+	}
+	out.schemaRev.Store(r.schemaRev.Load())
+	return out
+}
+
+func cloneStringBoolMapMap(in map[string]map[string]bool) map[string]map[string]bool {
+	if in == nil {
+		return map[string]map[string]bool{}
+	}
+	out := make(map[string]map[string]bool, len(in))
+	for k, inner := range in {
+		copied := make(map[string]bool, len(inner))
+		for ik, iv := range inner {
+			copied[ik] = iv
+		}
+		out[k] = copied
+	}
+	return out
+}
+
 // SetProviderVisibleTools restricts the provider-visible schema surface to the
 // given names while keeping all registered tools executable via Get. Passing
 // nil clears the restriction. Names are normalized with strings.TrimSpace.

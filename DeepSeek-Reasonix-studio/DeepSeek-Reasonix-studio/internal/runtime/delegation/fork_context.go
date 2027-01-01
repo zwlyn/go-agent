@@ -8,6 +8,8 @@ import (
 	"reasonix/internal/contract/provider"
 )
 
+const forkPlaceholderToolResult = "Host fork checkpoint: this tool call is still running in the parent session; the fork inherits the conversation at this point."
+
 // ForkContextTag names the host-authored block that carries a digest of the
 // parent conversation into a forked sub-agent, bounded to ForkTailBudget bytes.
 const (
@@ -85,4 +87,44 @@ func ForkContextBlock(parent []provider.Message) (string, int) {
 	fmt.Fprintf(&b, "</%s>", ForkContextTag)
 	out := b.String()
 	return out, total
+}
+
+// ForkCloneMessages copies the parent transcript for a true forked sub-agent.
+// The cloned prefix keeps the exact same system message, tool calls and tool
+// results so the child's first request matches the parent's cached prefix. If
+// the parent snapshot ends with assistant tool calls that have no results yet
+// (the fork was spawned from inside one of those calls), matching placeholder
+// tool results are appended so the cloned transcript is a valid provider
+// request; they are identical across sibling forks.
+func ForkCloneMessages(parent []provider.Message) []provider.Message {
+	out := make([]provider.Message, len(parent))
+	copy(out, parent)
+	lastAssistant := -1
+	for i := len(out) - 1; i >= 0; i-- {
+		if out[i].Role == provider.RoleAssistant {
+			lastAssistant = i
+			break
+		}
+	}
+	if lastAssistant < 0 || len(out[lastAssistant].ToolCalls) == 0 {
+		return out
+	}
+	answered := map[string]bool{}
+	for _, m := range out[lastAssistant+1:] {
+		if m.Role == provider.RoleTool && m.ToolCallID != "" {
+			answered[m.ToolCallID] = true
+		}
+	}
+	for _, call := range out[lastAssistant].ToolCalls {
+		if call.ID == "" || answered[call.ID] {
+			continue
+		}
+		out = append(out, provider.Message{
+			Role:       provider.RoleTool,
+			Content:    forkPlaceholderToolResult,
+			ToolCallID: call.ID,
+			Name:       call.Name,
+		})
+	}
+	return out
 }

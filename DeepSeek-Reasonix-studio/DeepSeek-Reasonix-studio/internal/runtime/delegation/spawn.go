@@ -28,7 +28,7 @@ func NewSpawner(runner *Runner) *Spawner { return &Spawner{runner: runner} }
 func (*Spawner) Name() string { return SpawnToolName }
 
 func (*Spawner) Description() string {
-	return "Run independent tasks in parallel. By default each task starts in its own fresh session that does not see this conversation; set context:\"fork\" on a task to inherit a bounded digest of the parent conversation (prior discussion, decisions and standing constraints) as evidence instead of restating everything in the task text. A sub-agent has three tools: read_file, write_file and bash. In plan mode it can only read. Give each task a short title and a clear task; a fresh task must be self-contained. Every sub-agent's full answer is archived; you get back its title, a reference, and the opening of its answer. When an answer is cut off, read the rest with " + spawnReadToolRef + " using the reference. Each result also lists the files the sub-agent read and wrote, so you can open the exact ones yourself. Do not delegate reading a file you are about to edit: read it yourself. Use sub-agents for broad searches, for questions that need only a conclusion, and for independent work that can run in parallel. Sub-agents cannot start sub-agents."
+	return "Run independent tasks in parallel. By default each task starts in its own fresh session that does not see this conversation; set context:\"fork\" on a task to inherit the parent conversation so far with the parent's system prompt, tools, model and history, sharing its prompt-cache prefix (read-only/plan mode forks fall back to a bounded digest). A fresh sub-agent has three tools: read_file, write_file and bash; a forked sub-agent keeps the parent toolset. In plan mode it can only read. Sub-agents cannot start sub-agents. Give each task a short title and a clear task; a fresh task must be self-contained. Every sub-agent's full answer is archived; you get back its title, a reference, and the opening of its answer. When an answer is cut off, read the rest with " + spawnReadToolRef + " using the reference. Each result also lists the files the sub-agent read and wrote, so you can open the exact ones yourself. Do not delegate reading a file you are about to edit: read it yourself. Use sub-agents for broad searches, for questions that need only a conclusion, and for independent work that can run in parallel. Sub-agents cannot start sub-agents."
 }
 
 func (*Spawner) Schema() json.RawMessage {
@@ -46,7 +46,7 @@ func (*Spawner) Schema() json.RawMessage {
         "title":{"type":"string","description":"Short label for the task, shown to the user."},
         "task":{"type":"string","description":"What to find out. Be specific about the evidence or summary to return."},
         "tools":{"type":"array","items":{"type":"string"},"description":"Optional narrowing of the sub-agent tools: any of read_file, write_file, bash."},
-        "context":{"type":"string","enum":["fresh","fork"],"description":"Defaults to fresh (empty session). fork inherits a bounded digest of this conversation as evidence for follow-up analysis tasks."}
+        "context":{"type":"string","enum":["fresh","fork"],"description":"Defaults to fresh (empty session). fork inherits this conversation so far (history, system prompt, tools, model) and shares the parent prompt cache; read-only/plan forks inherit a bounded digest."}
       },
       "required":["title","task"],
       "additionalProperties":false
