@@ -109,7 +109,7 @@ func (r *Runner) Run(ctx context.Context, spec RunSpec) (RunOutput, error) {
 	}
 	fork := strings.EqualFold(strings.TrimSpace(spec.Context), "fork")
 	forkParent, hasForkParent := agent.ForkParentFrom(ctx)
-	exactFork := fork && hasForkParent && !readOnlyForSpec(ctx, spec) && forkParent.Registry != nil && forkParent.Provider != nil
+	exactFork := fork && hasForkParent && !readOnlyForSpec(ctx, spec) && len(spec.Tools) == 0 && forkParent.Registry != nil && forkParent.Provider != nil
 	if fork && hasForkParent {
 		// A fork keeps the parent's provider/model/effort and, when not
 		// read-only restricted, its exact tool registry so the first request

@@ -1,6 +1,7 @@
 package delegation
 
 import (
+	"encoding/json"
 	"fmt"
 	"strings"
 	"unicode/utf8"
@@ -98,7 +99,21 @@ func ForkContextBlock(parent []provider.Message) (string, int) {
 // request; they are identical across sibling forks.
 func ForkCloneMessages(parent []provider.Message) []provider.Message {
 	out := make([]provider.Message, len(parent))
-	copy(out, parent)
+	for i, m := range parent {
+		m.Images = append([]string(nil), m.Images...)
+		m.Videos = append([]provider.VideoRef(nil), m.Videos...)
+		m.UnavailableImages = append([]provider.UnavailableImage(nil), m.UnavailableImages...)
+		m.ToolCalls = append([]provider.ToolCall(nil), m.ToolCalls...)
+		if len(m.ResponsesItems) > 0 {
+			items := make([]json.RawMessage, len(m.ResponsesItems))
+			for j, raw := range m.ResponsesItems {
+				items[j] = append(json.RawMessage(nil), raw...)
+			}
+			m.ResponsesItems = items
+		}
+		m.MemoryCitations = append([]provider.MemoryCitation(nil), m.MemoryCitations...)
+		out[i] = m
+	}
 	lastAssistant := -1
 	for i := len(out) - 1; i >= 0; i-- {
 		if out[i].Role == provider.RoleAssistant {

@@ -132,3 +132,66 @@ func TestForkChildCannotSpawnNestedAgents(t *testing.T) {
 		t.Fatalf("nested fork spawn error = %v", err)
 	}
 }
+
+func TestForkToolsNarrowingDoesNotGrantParentRegistry(t *testing.T) {
+	parentReg := tool.NewRegistry()
+	parentReg.Add(textSchemaTool{name: "read_file"})
+	parentReg.Add(textSchemaTool{name: "write_file"})
+	parentReg.Add(textSchemaTool{name: "bash"})
+	capProv := &captureForkProvider{}
+	fp := agent.ForkParent{
+		Messages:     []provider.Message{{Role: provider.RoleUser, Content: "PRIOR"}},
+		SystemPrompt: "PARENT-SYSTEM",
+		Registry:     parentReg,
+		Provider:     capProv,
+		ModelRef:     "deepseek-chat",
+	}
+	ctx := agent.WithForkParentSource(context.Background(), staticForkParent{fp: fp})
+	runnerReg := tool.NewRegistry()
+	runnerReg.Add(textSchemaTool{name: "read_file"})
+	runnerReg.Add(textSchemaTool{name: "write_file"})
+	runnerReg.Add(textSchemaTool{name: "bash"})
+	r := NewRunner(RunnerOptions{
+		Registry:      runnerReg,
+		Provider:      &captureForkProvider{},
+		ContextWindow: 128000,
+		MaxDepth:      2,
+		MaxSteps:      5,
+		SystemPrompt:  "FRESH-BASE",
+		RunOptions: func(context.Context, int, *provider.Pricing, int, int) agent.Options {
+			return agent.Options{}
+		},
+	})
+	if _, err := r.Run(ctx, RunSpec{Task: "CHILD-TASK", Context: "fork", Tools: []string{"read_file"}, Index: 0}); err != nil {
+		t.Fatalf("narrowed fork run: %v", err)
+	}
+	capProv.mu.Lock()
+	defer capProv.mu.Unlock()
+	if len(capProv.reqs) != 1 {
+		t.Fatalf("captured requests = %d, want 1", len(capProv.reqs))
+	}
+	var names []string
+	for _, s := range capProv.reqs[0].Tools {
+		names = append(names, s.Name)
+	}
+	if strings.Join(names, ",") != "read_file" {
+		t.Fatalf("narrowed fork tools = %v, want only read_file", names)
+	}
+}
+
+func TestForkCloneMessagesDeepCopiesSlices(t *testing.T) {
+	parent := []provider.Message{{
+		Role:            provider.RoleUser,
+		Content:         "hello",
+		Images:          []string{"img-1"},
+		ToolCalls:       []provider.ToolCall{{ID: "c1", Name: "alpha_tool"}},
+		MemoryCitations: []provider.MemoryCitation{{ID: "mem-1"}},
+	}}
+	clone := ForkCloneMessages(parent)
+	clone[0].Images[0] = "img-mutated"
+	clone[0].ToolCalls[0].ID = "c-mutated"
+	clone[0].MemoryCitations[0].ID = "mem-mutated"
+	if parent[0].Images[0] != "img-1" || parent[0].ToolCalls[0].ID != "c1" || parent[0].MemoryCitations[0].ID != "mem-1" {
+		t.Fatalf("clone shares slices with parent: %+v", parent[0])
+	}
+}

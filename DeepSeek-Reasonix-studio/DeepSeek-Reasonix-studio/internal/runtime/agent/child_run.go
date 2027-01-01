@@ -67,13 +67,14 @@ func RunSubAgentWithSession(ctx context.Context, prov provider.Provider, reg *to
 	ctx = WithoutRunTimeSink(ctx)
 	sub := newDelegatedAgent(ctx, prov, reg, sess, opts, sink)
 	sub.SetPlanMode(planWorkflow)
+	answerStart := sess.Len()
 	if err := sub.Run(ctx, prompt); err != nil {
 		// Still merge any partial child evidence so parent gates see real writes.
 		mergeChildEvidence(ctx, sub)
 		return "", fmt.Errorf("sub-agent: %w", err)
 	}
 	mergeChildEvidence(ctx, sub)
-	if answer := latestAssistantAnswer(sess); answer != "" {
+	if answer := latestAssistantAnswerAfter(sess, answerStart); answer != "" {
 		return composeSubagentAnswer(ctx, answer, sub, writeclaim.SubagentWriteClaim(ctx), opts.ClassifierTaskText), nil
 	}
 	return "", fmt.Errorf("sub-agent finished without producing a final answer")
@@ -181,10 +182,24 @@ func strictReadOnlyExecutionRegistry(reg *tool.Registry) *tool.Registry {
 // message with content — that's the sub-agent's final answer. Intermediate
 // assistant messages with tool_calls but no text don't count.
 func latestAssistantAnswer(sess *sessionstore.Session) string {
+	return latestAssistantAnswerAfter(sess, 0)
+}
+
+// latestAssistantAnswerAfter scans only messages added since start. Forked
+// sub-agents inherit the parent transcript, so scanning from 0 would mistake a
+// parent answer for the child's own when the child finishes without text.
+func latestAssistantAnswerAfter(sess *sessionstore.Session, start int) string {
 	if sess == nil {
 		return ""
 	}
-	for _, v := range slices.Backward(sess.Messages) {
+	msgs := sess.Messages
+	if start < 0 {
+		start = 0
+	}
+	if start > len(msgs) {
+		start = len(msgs)
+	}
+	for _, v := range slices.Backward(msgs[start:]) {
 		m := v
 		if m.Role == provider.RoleAssistant && strings.TrimSpace(m.Content) != "" {
 			return m.Content
