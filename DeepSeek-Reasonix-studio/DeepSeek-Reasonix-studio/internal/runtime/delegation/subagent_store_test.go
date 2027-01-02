@@ -1,12 +1,17 @@
 package delegation
 
 import (
+	"bytes"
 	"context"
 	"encoding/json"
+	"log/slog"
+	"os"
+	"path/filepath"
 	"strings"
 	"testing"
 
 	"reasonix/internal/base/testenv"
+	"reasonix/internal/contract/provider"
 	"reasonix/internal/contract/tool"
 	"reasonix/internal/state/sessionstore"
 )
@@ -88,5 +93,43 @@ func TestTruncateRunesKeepsWholeCharacters(t *testing.T) {
 	}
 	if got := truncateRunes("ab", 5); got != "ab" {
 		t.Fatalf("truncateRunes = %q, want ab", got)
+	}
+}
+
+func TestTerminalSubagentSaveHoldsItsOwnSessionLease(t *testing.T) {
+	for _, tc := range []struct {
+		name string
+		save func(*SubagentStore, *SubagentRun) error
+	}{
+		{name: "completed", save: (*SubagentStore).SaveCompleted},
+		{name: "failed", save: (*SubagentStore).SaveFailed},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			var logs bytes.Buffer
+			prev := slog.Default()
+			slog.SetDefault(slog.New(slog.NewTextHandler(&logs, nil)))
+			t.Cleanup(func() { slog.SetDefault(prev) })
+
+			store := NewSubagentStore(testenv.TempDir(t))
+			run, err := store.PrepareFresh(testSubagentSpec(t, "audit"))
+			if err != nil {
+				t.Fatalf("PrepareFresh: %v", err)
+			}
+			defer run.Release()
+			run.Session.Add(provider.Message{Role: provider.RoleUser, Content: "inspect"})
+			if err := tc.save(store, run); err != nil {
+				t.Fatalf("%s: %v", tc.name, err)
+			}
+			if strings.Contains(logs.String(), "save without a held lease") {
+				t.Fatalf("terminal sub-agent save was unleased:\n%s", logs.String())
+			}
+			path := filepath.Join(store.dir, run.Ref+".jsonl")
+			if sessionstore.SessionLeaseHeld(path) {
+				t.Fatal("sub-agent session lease leaked after terminal save")
+			}
+			if _, err := os.Stat(path); err != nil {
+				t.Fatalf("sub-agent transcript missing: %v", err)
+			}
+		})
 	}
 }

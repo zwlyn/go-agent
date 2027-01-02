@@ -145,3 +145,38 @@ func TestSupersedeDropsOlderContinuationRecallBlocks(t *testing.T) {
 		}
 	}
 }
+
+// The constraint ledger is restated on every real user turn. Only the newest
+// rendered block reflects the current ledger; an older copy still says what
+// the user forbade before they superseded it and must not survive into a
+// retained/folded projection beside the new rule.
+func TestSupersedeDropsOlderTaskConstraintBlocks(t *testing.T) {
+	block := func(lines ...string) string {
+		s := "<task-constraints>\nStanding user constraints from this conversation. Treat these as hard requirements; later user instructions supersede earlier ones. Re-check them before finishing.\n"
+		for _, line := range lines {
+			s += "- " + line + "\n"
+		}
+		return s + "</task-constraints>"
+	}
+	kept := []provider.Message{
+		{Role: provider.RoleUser, Content: block("不要修改 config.yaml", "其他文件可以改") + "\n\n先记住"},
+		{Role: provider.RoleUser, Content: block("现在允许修改 config.yaml", "不要改动 other.txt") + "\n\n修正约束"},
+		{Role: provider.RoleUser, Content: block("现在允许修改 config.yaml", "不要改动 other.txt") + "\n\n实际修改"},
+	}
+	got := supersedeStandingState(kept, nil)
+	joined := ""
+	for _, m := range got {
+		joined += m.Content + "\n"
+	}
+	if strings.Contains(joined, "不要修改 config.yaml") {
+		t.Fatalf("the superseded constraint block survived:\n%s", joined)
+	}
+	if strings.Count(joined, "现在允许修改 config.yaml") != 1 || strings.Count(joined, "不要改动 other.txt") != 1 {
+		t.Fatalf("the newest constraint block was not kept exactly once:\n%s", joined)
+	}
+	for i, want := range []string{"先记住", "修正约束", "实际修改"} {
+		if !strings.Contains(got[i].Content, want) {
+			t.Fatalf("message %d lost user text: %q", i, got[i].Content)
+		}
+	}
+}

@@ -64,6 +64,10 @@ var SupersededUserBlockTags = []string{
 	// this entry each turn adds up to 8 KiB (and repeats the same anchors) for
 	// the rest of the session, inflating context and re-triggering rollover.
 	"continuation-context",
+	// The constraint ledger is restated in full on every real user turn; an
+	// older copy in retained history still carries obsolete rules and would
+	// accumulate one duplicate per turn. Keep only the newest rendered block.
+	"task-constraints",
 }
 
 // SupersededUserBlock indexes SupersededUserBlockTags so the two cannot drift.

@@ -316,7 +316,7 @@ func (s *SubagentStore) SaveCompleted(run *SubagentRun) error {
 	if err := s.ensureBranchCreatedAt(run); err != nil {
 		return err
 	}
-	if err := run.Session.Save(s.sessionPath(run.Ref)); err != nil {
+	if err := s.saveRunSession(run); err != nil {
 		return err
 	}
 	meta := run.Meta

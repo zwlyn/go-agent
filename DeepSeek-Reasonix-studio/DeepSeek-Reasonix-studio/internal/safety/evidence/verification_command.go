@@ -261,7 +261,11 @@ func bashSegmentIsVerification(fields []string) bool {
 	case "make", "just":
 		return len(args) > 0 && hasCommandArg(args[:1], "test", "check", "lint", "verify", "ci")
 	case "python", "python3":
-		return len(args) > 1 && args[0] == "-m" && hasCommandArg(args[1:2], "pytest", "unittest")
+		// py_compile is a pure syntax/bytecode check with no arbitrary user code
+		// execution and no explicit report destination; its __pycache__ write is
+		// conventional verifier cache, like go test's build cache. Keep it in
+		// sync with the targeted verification suggestion in verify_suggest.go.
+		return len(args) > 1 && args[0] == "-m" && hasCommandArg(args[1:2], "pytest", "unittest", "py_compile")
 	case "dotnet":
 		return len(args) > 0 && args[0] == "test"
 	case "swift":

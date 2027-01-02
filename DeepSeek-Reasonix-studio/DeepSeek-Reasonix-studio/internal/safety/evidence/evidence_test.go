@@ -932,6 +932,8 @@ func TestToolCallMutatesForDeliveryProfile(t *testing.T) {
 		{name: "jest output file stays opaque", toolName: "bash", args: `{"command":"npm test -- --json --outputFile=result.json"}`, want: true},
 		{name: "mypy report stays opaque", toolName: "bash", args: `{"command":"mypy --txt-report reports src/"}`, want: true},
 		{name: "plain pytest", toolName: "bash", args: `{"command":"pytest"}`},
+		{name: "python syntax compile", toolName: "bash", args: `{"command":"python -m py_compile pkg/a.py"}`},
+		{name: "python3 syntax compile", toolName: "bash", args: `{"command":"python3 -m py_compile a.py b.py"}`},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
@@ -999,6 +1001,8 @@ func TestRunnerWriteOutputFlagsCannotMasqueradeAsVerification(t *testing.T) {
 		"npx jest src/lib/foo.test.ts",
 		"mypy src/",
 		"mypy --strict src/",
+		"python -m py_compile pkg/a.py",
+		"python3 -m py_compile a.py b.py",
 	} {
 		if !bashCommandIsVerification(command) {
 			t.Fatalf("%q should remain a verification command", command)

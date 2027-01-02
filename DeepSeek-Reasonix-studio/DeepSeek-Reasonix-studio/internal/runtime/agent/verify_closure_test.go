@@ -96,3 +96,40 @@ func TestPostEditDiagnosticsAppendToEditResult(t *testing.T) {
 		t.Fatalf("tool result missing post-edit diagnostics:\n%s", res)
 	}
 }
+
+// The host's targeted check suggestion for a Python edit is
+// `python -m py_compile`, so a model that follows that suggestion must clear
+// the verification gap rather than being told the check was not recognized.
+func TestPythonCompileVerificationClearsCompletionGap(t *testing.T) {
+	sink := &phaseSink{}
+	reg := tool.NewRegistry()
+	reg.Add(fakeTool{name: "write_file", readOnly: false, writesPaths: true})
+	reg.Add(fakeTool{name: "bash"})
+	prov := &scriptedProvider{name: "p", turns: [][]provider.Chunk{
+		{toolCallChunk("w1", "write_file", `{"path":"existing.py","content":"value = 2\n"}`), {Type: provider.ChunkDone}},
+		{toolCallChunk("b1", "bash", `{"command":"python3 -m py_compile existing.py"}`), {Type: provider.ChunkDone}},
+		{{Type: provider.ChunkText, Text: "updated and verified"}, {Type: provider.ChunkDone}},
+	}}
+	sess := sessionstore.NewSession("sys")
+	a := New(prov, reg, sess, Options{
+		VerifyNudge:        true,
+		WriteWorkspaceRoot: testenv.TempDir(t),
+		CheckTargetAccess:  allowTestFileAccess,
+		ProjectChecks:      nil,
+	}, sink)
+	if err := a.Run(context.Background(), "change existing.py to value 2"); err != nil {
+		t.Fatalf("Run: %v", err)
+	}
+	if prov.call != 3 {
+		t.Fatalf("provider calls = %d, want 3 (write, compile, final)", prov.call)
+	}
+	if sink.completions != 1 || sink.lastVerdict != "complete" || len(sink.lastGaps) != 0 {
+		t.Fatalf("completion = %d verdict=%q gaps=%v, want complete with no gaps",
+			sink.completions, sink.lastVerdict, sink.lastGaps)
+	}
+	for _, m := range sess.Messages {
+		if m.Role == provider.RoleUser && m.HostAuthored && strings.Contains(m.Content, "Host verification check before finishing") {
+			t.Fatalf("verification nudge was injected after a recognized py_compile check: %q", m.Content)
+		}
+	}
+}
