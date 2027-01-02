@@ -20,7 +20,7 @@ const (
 
 var (
 	goTagListRe = regexp.MustCompile(`(?s)var TransientUserBlockTags = \[\]string\{(.*?)\n\}`)
-	goTagRe     = regexp.MustCompile(`"([a-z-]+)"`)
+	goTagRe     = regexp.MustCompile(`"([a-z_-]+)"`)
 	tsTagListRe = regexp.MustCompile(`(?s)const CONTROL =\s*/<\((.*?)\)\[`)
 )
 
@@ -34,7 +34,7 @@ func checkTransientTagParity(root string) []Finding {
 	if err != nil {
 		return []Finding{{goTagFile, 1, ruleWireParity, err.Error(), 1}}
 	}
-	page, err := tagsIn(root, tsTagFile, tsTagListRe, regexp.MustCompile(`([a-z-]+)`))
+	page, err := tagsIn(root, tsTagFile, tsTagListRe, regexp.MustCompile(`([a-z_-]+)`))
 	if err != nil {
 		return []Finding{{tsTagFile, 1, ruleWireParity, err.Error(), 1}}
 	}

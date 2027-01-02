@@ -100,14 +100,24 @@ context_window = 32000
 	}
 
 	var archive string
+	var injected bool
 	for _, m := range reqs[compacted].Messages {
 		if strings.Contains(m.Content, constraint) {
-			t.Fatalf("a fold retains nothing, yet the post-compaction request still carries the constraint: %s",
-				messageDigest(reqs[compacted].Messages))
+			// The folded transcript no longer carries the early user turn; the
+			// host-owned standing-constraint block is the only place it should
+			// reappear in the post-compaction request.
+			if !strings.Contains(m.Content, "<task-constraints>") || !strings.Contains(m.Content, "</task-constraints>") {
+				t.Fatalf("the post-compaction request carries the constraint outside the standing block: %s",
+					messageDigest(reqs[compacted].Messages))
+			}
+			injected = true
 		}
 		if i := strings.Index(m.Content, "Archive: "); i >= 0 {
 			archive = strings.TrimSpace(strings.SplitN(m.Content[i+len("Archive: "):], "\n", 2)[0])
 		}
+	}
+	if !injected {
+		t.Fatalf("the post-compaction request lost the standing constraint: %s", messageDigest(reqs[compacted].Messages))
 	}
 	if archive == "" {
 		t.Fatalf("the post-compaction request names no archive: %s", messageDigest(reqs[compacted].Messages))
